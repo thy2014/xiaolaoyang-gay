@@ -683,6 +683,27 @@ body.dark .opt span{color:#9dc0e8}
 .ss-code{width:100%;margin-top:9px;padding:9px 11px;border-radius:9px;font:inherit;font-size:11.6px;
   font-family:var(--font-mono);background:rgba(3,10,20,.9);border:1px solid rgba(80,160,255,.3);color:#9fe0ff}
 .ss-msg{min-height:16px;margin:8px 0 0;font-size:12px;color:#6fe8c2}
+
+/* ===== 本机档案：附加样式 ===== */
+.auth-card .auth-note{font-size:12px;line-height:1.75;color:#7fa8d0;margin:14px 0 0;padding:10px 12px;
+  border-left:2px solid rgba(63,225,255,.45);background:rgba(10,28,48,.5);border-radius:0 8px 8px 0}
+.auth-card .auth-note b{color:#cfe9ff}
+.acc-reset{display:block;margin:10px 0 0;background:none;border:0;padding:0;color:#6f93b8;font:inherit;
+  font-size:11.5px;text-decoration:underline;cursor:pointer;font-family:var(--font-mono)}
+.acc-reset:hover{color:#9fd0ff}
+.acc-reset[hidden]{display:none}
+.acc-existing{margin:14px 0 0}
+.acc-hd{margin:0 0 6px;font-size:11.5px;color:#6f93b8;font-family:var(--font-mono);letter-spacing:.05em}
+.acc-list{display:flex;flex-wrap:wrap;gap:6px}
+.acc-chip{font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  background:rgba(20,44,72,.7);border:1px solid rgba(90,180,255,.28);color:#a8cbe8}
+.acc-chip:hover{border-color:rgba(63,225,255,.7);color:#e6f6ff}
+.acc-chip.on{border-color:#3fe1ff;color:#0a1830;background:linear-gradient(120deg,#6fe7ff,#8fb6ff);font-weight:700}
+.flash{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:120;
+  padding:10px 20px;border-radius:999px;font-size:13px;color:#eaf7ff;
+  background:rgba(12,30,52,.94);border:1px solid rgba(63,225,255,.5);
+  box-shadow:0 0 26px rgba(63,225,255,.28);transition:opacity .45s,transform .45s;font-family:var(--font-mono)}
+.flash.out{opacity:0;transform:translate(-50%,10px)}
 </style>
 </head>
 <body class="dark">
@@ -3074,42 +3095,42 @@ fout.close();</pre></div>
 <div class="hud" aria-hidden="true"></div>
 
 <div class="clouddock" id="cloudDock">
-  <span class="dot" id="cloudDot"></span>
-  <span class="who" id="cloudWho">本地模式</span>
+  <span class="dot on" id="cloudDot"></span>
+  <span class="who" id="cloudWho">本地游客</span>
+  <button type="button" id="cloudOpen">档案</button>
   <button type="button" id="cloudBtn">登录 / 注册</button>
 </div>
 
 <div class="auth-mask" id="authMask" hidden>
   <div class="auth-card">
     <button class="auth-x" type="button" id="authClose" aria-label="关闭">×</button>
-    <h3>C++ 云端学习档案</h3>
-    <p class="sub2">CLOUD:// cpp-lexicon · 免费注册 · 进度自动同步</p>
-    <div id="authForm">
-      <div class="auth-tabs">
-        <button type="button" data-mode="signup" class="on">注册</button>
-        <button type="button" data-mode="login">登录</button>
-      </div>
-      <label for="authEmail">邮箱</label>
-      <input id="authEmail" type="email" autocomplete="username" placeholder="you@example.com">
-      <label for="authPass">密码（至少 6 位）</label>
-      <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••">
-      <button class="auth-go" type="button" id="authGo">创建账号并同步</button>
-      <p class="auth-msg" id="authMsg"></p>
+    <h3>本机学习档案</h3>
+    <p class="sub2">LOCAL:// cpp-lexicon · 免费注册 · 自动存档</p>
+    <div class="auth-tabs">
+      <button type="button" data-mode="signup" class="on">注册</button>
+      <button type="button" data-mode="login">登录</button>
     </div>
-    <div id="authSetup" hidden>
-      <p class="auth-setup">
-        云端后端还没接上。三步就能开：<br>
-        1. 打开 <code>supabase.com</code>，用邮箱注册，新建一个免费项目；<br>
-        2. 项目里 Settings → API，复制 <code>Project URL</code> 和 <code>anon public</code> 两个值；<br>
-        3. 回到这里把两个值填进页面顶部的 <code>CLOUD</code> 配置（或直接发给我，我来接）。<br>
-        接好后这个按钮就会变成真正的注册 / 登录，进度存在云端，换电脑也能接着做。
-      </p>
-    </div>
+    <label for="authName">昵称（2–12 个字，随便起）</label>
+    <input id="authName" type="text" autocomplete="username" placeholder="例如：小唐">
+    <label for="authPass">密码（至少 4 位）</label>
+    <input id="authPass" type="password" autocomplete="current-password" placeholder="••••">
+    <button class="auth-go" type="button" id="authGo">创建档案</button>
+    <p class="auth-msg" id="authMsg"></p>
+    <button class="acc-reset" type="button" id="accReset" hidden>密码忘了？清掉这个档案重来</button>
+
+    <div class="acc-existing" id="accExisting" hidden>
+      <p class="acc-hd">这台电脑上已有的档案</p>
+      <div class="acc-list" id="accList"></div>
     </div>
 
+    <p class="auth-note">
+      账号和进度只存在<b>这台电脑的浏览器</b>里：不联网、不上传、不用邮箱，密码也只是防止同学乱改。<br>
+      换电脑、换浏览器或者清理缓存之前，先用下面的<b>存档链接</b>把进度搬走。
+    </p>
+
     <div class="saveline">
-      <h4>不用注册 · 存档链接</h4>
-      <p>进度会编码进网址里，收藏这条链接、或者发给同学，换台设备打开就接着做。不经过任何服务器。</p>
+      <h4>跨设备 · 存档链接</h4>
+      <p>把进度编码进网址里，复制收藏或发给同学，换台设备打开就接着做，不经过任何服务器。</p>
       <div class="ss-row">
         <button type="button" id="saveLink" class="ss-btn">生成存档链接</button>
         <button type="button" id="loadLink" class="ss-btn ghost">从当前链接导入</button>
@@ -3127,7 +3148,6 @@ fout.close();</pre></div>
   <p>页面结构、示例代码、练习题与错题整理由我本人完成，排版借助工具检查；引用内容来自课堂讲义与公开资料。</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <script>
 /* ================= 代码内容 ================= */
 var CODE = {
@@ -4233,195 +4253,249 @@ document.addEventListener('click', function(e){
   var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 220); });
 })();
 
-/* ================= 账户与云端档案 ================= */
-var CLOUD = {
-  url: '',            /* ← 填 Supabase 项目 URL */
-  key: ''             /* ← 填 anon public key */
-};
-
+/* ================= 本机账号 + 自动存档 ================= */
 (function(){
+  var K_USERS = 'cpp_users_v1', K_SES = 'cpp_session_v1';
   var dock = document.getElementById('cloudDock');
-  var dot = document.getElementById('cloudDot');
-  var who = document.getElementById('cloudWho');
-  var btn = document.getElementById('cloudBtn');
+  var dot  = document.getElementById('cloudDot');
+  var who  = document.getElementById('cloudWho');
+  var btn  = document.getElementById('cloudBtn');
   var mask = document.getElementById('authMask');
-  var form = document.getElementById('authForm');
-  var setup = document.getElementById('authSetup');
-  var email = document.getElementById('authEmail');
-  var pass = document.getElementById('authPass');
-  var go = document.getElementById('authGo');
-  var msg = document.getElementById('authMsg');
-  var mode = 'signup';
-  var sb = null, user = null, saving = false, lastSig = '';
+  var elName = document.getElementById('authName');
+  var elPass = document.getElementById('authPass');
+  var go   = document.getElementById('authGo');
+  var msg  = document.getElementById('authMsg');
+  var rst  = document.getElementById('accReset');
+  var existing = document.getElementById('accExisting');
+  var list = document.getElementById('accList');
+  var mode = 'signup', me = '', lastSig = '~', saving = false;
 
-  function configured(){ return !!(CLOUD.url && CLOUD.key && window.supabase && window.supabase.createClient); }
+  function cards(){ return document.querySelectorAll('#bank .q-card'); }
 
-  try {
-    if (configured()) sb = window.supabase.createClient(CLOUD.url, CLOUD.key);
-  } catch (e) { sb = null; }
+  /* ---- 存储 ---- */
+  function readUsers(){
+    try { return JSON.parse(localStorage.getItem(K_USERS) || '{}') || {}; }
+    catch(e){ return {}; }
+  }
+  function writeUsers(o){
+    try { localStorage.setItem(K_USERS, JSON.stringify(o)); } catch(e){}
+  }
+  function pkey(n){ return n ? 'cpp_prog_v1_' + n : 'cpp_prog_v1_guest'; }
+  function readProg(n){
+    try { return JSON.parse(localStorage.getItem(pkey(n)) || 'null'); } catch(e){ return null; }
+  }
+  function writeProg(n, o){
+    try { localStorage.setItem(pkey(n), JSON.stringify(o)); } catch(e){}
+  }
 
+  /* ---- 密码散列（https 下用 SHA-256，file:// 退回简单散列）---- */
+  function hex(a){
+    var s = '';
+    for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+    return s;
+  }
+  function djb2(t){
+    var h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return 'd' + h.toString(16) + t.length.toString(16);
+  }
+  function newSalt(){
+    try {
+      var a = new Uint8Array(8);
+      crypto.getRandomValues(a);
+      return hex(a);
+    } catch(e){ return String(Date.now()) + Math.random().toString(16).slice(2, 8); }
+  }
+  function hashOf(pw, salt){
+    var t = salt + '::' + pw;
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))
+        .then(function(b){ return hex(new Uint8Array(b)); })
+        .catch(function(){ return djb2(t); });
+    }
+    return Promise.resolve(djb2(t));
+  }
+
+  /* ---- 进度读写 ---- */
+  function snapshot(){
+    var l = cards(), done = [], ans = {};
+    for (var i = 0; i < l.length; i++) {
+      if (l[i].classList.contains('done')) done.push(i);
+      var inp = l[i].querySelector('.q-in');
+      if (inp && inp.value) ans[i] = inp.value.slice(0, 80);
+    }
+    return { v: 1, at: Date.now(), by: me || '', done: done, ans: ans };
+  }
+  function signature(s){
+    return (s.by || '') + '|' + s.done.join(',') + '|' + JSON.stringify(s.ans);
+  }
+  function apply(data){
+    var l = cards(), n = 0;
+    for (var i = 0; i < l.length; i++) {
+      l[i].classList.remove('done');
+      var b = l[i].querySelector('[data-act="done"]');
+      if (b) { b.textContent = '标记完成'; b.classList.remove('ok'); }
+    }
+    if (!data) { if (window.updateChips) window.updateChips(); return 0; }
+    (data.done || data.d || []).forEach(function(i){
+      if (!l[i]) return;
+      l[i].classList.add('done');
+      var b = l[i].querySelector('[data-act="done"]');
+      if (b) { b.textContent = '已完成 ✓'; b.classList.add('ok'); }
+      n++;
+    });
+    var A = data.ans || data.a || {};
+    Object.keys(A).forEach(function(k){
+      var c = l[k]; if (!c) return;
+      var inp = c.querySelector('.q-in');
+      if (inp && !inp.value) inp.value = A[k];
+    });
+    if (window.updateChips) window.updateChips();
+    return n;
+  }
+  function save(force){
+    if (saving) return;
+    var s = snapshot(), sg = signature(s);
+    if (!force && sg === lastSig) return;
+    lastSig = sg; saving = true;
+    writeProg(me, s);
+    saving = false;
+  }
+
+  /* ---- 界面 ---- */
+  function paint(){
+    if (me) {
+      who.textContent = me;
+      dot.classList.add('on');
+      btn.textContent = '退出';
+    } else {
+      who.textContent = '本地游客';
+      dot.classList.remove('on');
+      btn.textContent = '登录 / 注册';
+    }
+  }
   function say(t, ok){
     msg.textContent = t || '';
     msg.className = 'auth-msg' + (ok ? ' ok' : '');
   }
-
-  function openMask(){
-    mask.hidden = false;
-    if (sb) { form.hidden = false; setup.hidden = true; email.focus(); }
-    else { form.hidden = true; setup.hidden = false; }
-  }
-  function closeMask(){ mask.hidden = true; }
-
-  btn.addEventListener('click', function(){
-    if (user) { signOut(); } else { openMask(); }
-  });
-  document.getElementById('authClose').addEventListener('click', closeMask);
-  mask.addEventListener('click', function(e){ if (e.target === mask) closeMask(); });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(b){
-    b.addEventListener('click', function(){
-      mode = b.getAttribute('data-mode');
-      Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(x){
-        x.classList.toggle('on', x === b);
+  function refreshList(){
+    var u = readUsers(), ns = Object.keys(u);
+    list.innerHTML = '';
+    existing.hidden = !ns.length;
+    ns.forEach(function(n){
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'acc-chip' + (n === me ? ' on' : '');
+      c.textContent = n;
+      c.addEventListener('click', function(){
+        elName.value = n;
+        if (n === me) { closeMask(); return; }
+        setMode('login');
+        elPass.focus();
+        say('输入密码就能进这个档案');
       });
-      go.textContent = mode === 'signup' ? '创建账号并同步' : '登录并拉取进度';
-      say('');
+      list.appendChild(c);
     });
-  });
-
-  function cards(){ return document.querySelectorAll('#bank .q-card'); }
-
-  function snapshot(){
-    var list = cards(), done = [], ans = {};
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].classList.contains('done')) done.push(i);
-      var inp = list[i].querySelector('.q-in');
-      if (inp && inp.value) ans[i] = inp.value.slice(0, 60);
-    }
-    return { v: 1, at: Date.now(), done: done, ans: ans };
   }
+  function setMode(m){
+    mode = m;
+    Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(x){
+      x.classList.toggle('on', x.getAttribute('data-mode') === m);
+    });
+    go.textContent = m === 'signup' ? '创建档案' : '登录并载入进度';
+    rst.hidden = (m !== 'login');
+    say('');
+  }
+  function openMask(){
+    refreshList();
+    mask.hidden = false;
+    setMode(mode);
+    elName.focus();
+  }
+  function closeMask(){ mask.hidden = true; say(''); }
 
-  function apply(data){
-    if (!data) return;
-    var list = cards();
-    for (var i = 0; i < list.length; i++) list[i].classList.remove('done');
-    (data.done || []).forEach(function(i){
-      if (list[i]) {
-        list[i].classList.add('done');
-        var b = list[i].querySelector('[data-act="done"]');
-        if (b) { b.textContent = '已完成'; b.classList.add('ok'); }
+  /* ---- 注册 / 登录 ---- */
+  function doRegister(){
+    var n = (elName.value || '').trim(), p = (elPass.value || '').trim();
+    if (n.length < 2 || n.length > 12) { say('昵称要 2–12 个字'); return; }
+    if (/[\s\/\\]/.test(n)) { say('昵称里不要有空格和斜杠'); return; }
+    if (p.length < 4) { say('密码至少 4 位'); return; }
+    var u = readUsers();
+    if (u[n]) { say('这台电脑上已经有「' + n + '」了，切到登录吧'); return; }
+    go.disabled = true; say('正在创建档案…');
+    var salt = newSalt();
+    hashOf(p, salt).then(function(h){
+      var us = readUsers();
+      us[n] = { s: salt, h: h, t: Date.now() };
+      writeUsers(us);
+      var guest = readProg('');
+      me = n;
+      try { localStorage.setItem(K_SES, me); } catch(e){}
+      var has = readProg(me);
+      if (!has && guest && ((guest.done || []).length || Object.keys(guest.ans || {}).length)) {
+        writeProg(me, guest);   /* 游客进度搬进新档案 */
       }
-    });
-    if (data.ans) Object.keys(data.ans).forEach(function(k){
-      var c = list[k]; if (!c) return;
-      var inp = c.querySelector('.q-in');
-      if (inp && !inp.value) inp.value = data.ans[k];
-    });
-    if (window.updateChips) window.updateChips();
-  }
-
-  function paint(){
-    if (!sb) { who.textContent = '本地模式'; dot.classList.remove('on'); btn.textContent = '登录 / 注册'; return; }
-    if (user) {
-      var name = (user.email || '').split('@')[0] || '同学';
-      who.textContent = name;
-      dot.classList.add('on');
-      btn.textContent = '退出';
-      btn.classList.add('ghost');
-    } else {
-      who.textContent = '未登录 · 本地存档';
-      dot.classList.remove('on');
-      btn.textContent = '登录 / 注册';
-      btn.classList.remove('ghost');
-    }
-  }
-
-  function pull(){
-    if (!user) return;
-    sb.auth.getUser().then(function(r){
-      var meta = (r && r.data && r.data.user && r.data.user.user_metadata) || {};
-      apply(meta.cpp_progress);
-      lastSig = JSON.stringify(snapshot().done);
-    });
-  }
-
-  function push(){
-    if (!user || saving) return;
-    var snap = snapshot();
-    var sig = JSON.stringify(snap.done) + '|' + Object.keys(snap.ans).length;
-    if (sig === lastSig) return;
-    saving = true; lastSig = sig;
-    sb.auth.updateUser({ data: { cpp_progress: snap } }).then(function(r){
-      saving = false;
-      if (r && r.error) say('同步失败：' + r.error.message);
-    }).catch(function(){ saving = false; });
-  }
-
-  function signOut(){
-    if (!sb) return;
-    sb.auth.signOut().then(function(){ user = null; paint(); say(''); });
-  }
-
-  go.addEventListener('click', function(){
-    if (!sb) { openMask(); return; }
-    var e = (email.value || '').trim(), p = (pass.value || '').trim();
-    if (!e || p.length < 6) { say('邮箱要填，密码至少 6 位'); return; }
-    go.disabled = true; say('连接中…');
-    var job = mode === 'signup'
-      ? sb.auth.signUp({ email: e, password: p })
-      : sb.auth.signInWithPassword({ email: e, password: p });
-    job.then(function(r){
+      apply(readProg(me));
+      lastSig = signature(snapshot());
       go.disabled = false;
-      if (r.error) { say(r.error.message); return; }
-      if (mode === 'signup' && r.data && r.data.session === null) {
-        say('注册成功，请去邮箱点确认链接后再登录', true); return;
-      }
-      user = r.data.user || (r.data.session && r.data.session.user) || null;
-      paint(); closeMask(); say('');
-      pull();
-    }).catch(function(err){
-      go.disabled = false; say('出错了：' + (err.message || err));
+      paint(); closeMask();
+      save(true);
+      flash('档案「' + n + '」已创建，进度会自动保存');
     });
-  });
-
-  if (sb) {
-    sb.auth.getSession().then(function(r){
-      user = r && r.data && r.data.session ? r.data.session.user : null;
-      paint(); if (user) pull();
-    });
-    sb.auth.onAuthStateChange(function(ev, session){
-      user = session ? session.user : null; paint();
-      if (user) pull();
-    });
-    setInterval(push, 2500);
-    addEventListener('beforeunload', function(){ if (user) push(); });
   }
-  paint();
-})();
-
-
-/* ================= 零后端：存档链接 ================= */
-(function(){
-  var out = document.getElementById('saveOut');
-  var msg = document.getElementById('ssMsg');
-  var cs = document.getElementById('saveLink');
-  var cl = document.getElementById('loadLink');
-
-  function cards(){ return document.querySelectorAll('#bank .q-card'); }
-
-  function collect(){
-    var list = cards(), d = [];
-    for (var i = 0; i < list.length; i++) if (list[i].classList.contains('done')) d.push(i);
-    return { v: 1, d: d };
+  function doLogin(){
+    var n = (elName.value || '').trim(), p = (elPass.value || '').trim();
+    if (!n || !p) { say('昵称和密码都要填'); return; }
+    var u = readUsers(), rec = u[n];
+    if (!rec) { say('这台电脑上没有「' + n + '」这个档案，先注册一个吧'); return; }
+    go.disabled = true; say('正在核对…');
+    hashOf(p, rec.s).then(function(h){
+      go.disabled = false;
+      if (h !== rec.h) { say('密码不对，再试一次'); return; }
+      me = n;
+      try { localStorage.setItem(K_SES, me); } catch(e){}
+      apply(readProg(me));
+      lastSig = signature(snapshot());
+      paint(); closeMask();
+      save(true);
+      flash('欢迎回来，' + n);
+    });
+  }
+  function signOut(){
+    save(true);
+    me = '';
+    try { localStorage.removeItem(K_SES); } catch(e){}
+    apply(readProg(''));
+    lastSig = signature(snapshot());
+    paint(); closeMask();
+    flash('已退出，当前是游客进度');
+  }
+  function resetAccount(){
+    var n = (elName.value || '').trim();
+    if (!n) { say('先填昵称'); return; }
+    if (!readUsers()[n]) { say('这台电脑上没有「' + n + '」这个档案'); return; }
+    if (!confirm('清掉「' + n + '」的密码和进度？清掉后找不回来。')) return;
+    var u = readUsers(); delete u[n]; writeUsers(u);
+    try { localStorage.removeItem(pkey(n)); } catch(e){}
+    if (me === n) { me = ''; try { localStorage.removeItem(K_SES); } catch(e){} apply(readProg('')); paint(); }
+    refreshList(); say('已清掉「' + n + '」', true);
   }
 
+  function flash(t){
+    var el = document.createElement('div');
+    el.className = 'flash';
+    el.textContent = t;
+    document.body.appendChild(el);
+    setTimeout(function(){ el.classList.add('out'); }, 1600);
+    setTimeout(function(){ el.remove(); }, 2200);
+  }
+
+  /* ---- 存档链接 ---- */
   function b64u(str){
-    var bytes = new TextEncoder().encode(str);
-    var bin = '';
+    var bytes = new TextEncoder().encode(str), bin = '';
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
-
   function unb64u(code){
     var b = code.replace(/-/g, '+').replace(/_/g, '/');
     while (b.length % 4) b += '=';
@@ -4429,50 +4503,73 @@ var CLOUD = {
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
-
-  function apply(data){
-    if (!data || !data.d) return 0;
-    var list = cards(), n = 0;
-    for (var i = 0; i < data.d.length; i++) {
-      var card = list[data.d[i]];
-      if (card) {
-        card.classList.add('done');
-        var b = card.querySelector('[data-act="done"]');
-        if (b) { b.textContent = '已完成'; b.classList.add('ok'); }
-        n++;
-      }
-    }
-    if (window.updateChips) window.updateChips();
-    return n;
-  }
-
-  cs.addEventListener('click', function(){
-    var code = b64u(JSON.stringify(collect()));
-    var url = location.href.split('#')[0] + '#s=' + code;
+  var out = document.getElementById('saveOut');
+  var ssMsg = document.getElementById('ssMsg');
+  document.getElementById('saveLink').addEventListener('click', function(){
+    var s = snapshot();
+    var pack = { v: 1, d: s.done, a: s.ans };
+    var url = location.href.split('#')[0] + '#s=' + b64u(JSON.stringify(pack));
     out.value = url;
     out.select();
     try {
       navigator.clipboard.writeText(url).then(function(){
-        msg.textContent = '已复制到剪贴板，收藏或发给同学都行';
-      }, function(){ msg.textContent = '链接已生成，手动复制一下'; });
-    } catch (e) { msg.textContent = '链接已生成，手动复制一下'; }
+        ssMsg.textContent = '已复制，' + s.done.length + ' 道题的进度都在链接里了';
+      }, function(){ ssMsg.textContent = '链接已生成（' + url.length + ' 字符），手动复制一下'; });
+    } catch(e){ ssMsg.textContent = '链接已生成，手动复制一下'; }
   });
-
-  cl.addEventListener('click', function(){
+  document.getElementById('loadLink').addEventListener('click', function(){
     var m = location.hash.match(/^#s=(.+)$/);
-    if (!m) { msg.textContent = '当前地址里没有存档信息，先把带 #s= 的链接打开'; return; }
+    if (!m) { ssMsg.textContent = '当前地址里没有存档信息，先把带 #s= 的链接打开'; return; }
     try {
       var n = apply(JSON.parse(unb64u(m[1])));
-      msg.textContent = '已导入 ' + n + ' 道题的进度';
-    } catch (e) { msg.textContent = '这段存档解不开，可能被截断了'; }
+      lastSig = ''; save(true);
+      ssMsg.textContent = '已导入 ' + n + ' 道题的进度' + (me ? '，存在「' + me + '」里' : '');
+    } catch(e){ ssMsg.textContent = '这段存档解不开，可能被截断了'; }
   });
+
+  /* ---- 事件 ---- */
+  btn.addEventListener('click', function(){ if (me) signOut(); else openMask(); });
+  document.getElementById('cloudOpen').addEventListener('click', openMask);
+  document.getElementById('authClose').addEventListener('click', closeMask);
+  mask.addEventListener('click', function(e){ if (e.target === mask) closeMask(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !mask.hidden) closeMask();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(b){
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+  });
+  go.addEventListener('click', function(){ if (mode === 'signup') doRegister(); else doLogin(); });
+  rst.addEventListener('click', resetAccount);
+  elPass.addEventListener('keydown', function(e){ if (e.key === 'Enter') go.click(); });
+  elName.addEventListener('keydown', function(e){ if (e.key === 'Enter') elPass.focus(); });
+
+  /* 做题时自动存 */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('#bank .q-card')) setTimeout(function(){ save(); }, 80);
+  });
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('q-in')) save();
+  });
+  addEventListener('beforeunload', function(){ save(true); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) save(true); });
+  setInterval(function(){ save(); }, 2000);
+
+  /* ---- 启动：恢复上次登录 + 进度 ---- */
+  try { me = localStorage.getItem(K_SES) || ''; } catch(e){ me = ''; }
+  if (me && !readUsers()[me]) me = '';
+  apply(readProg(me));
+  lastSig = signature(snapshot());
+  paint();
 
   var hm = location.hash.match(/^#s=(.+)$/);
   if (hm) {
     try {
-      var n = apply(JSON.parse(unb64u(hm[1])));
-      setTimeout(function(){ if (msg) msg.textContent = '已从链接导入 ' + n + ' 道题的进度'; }, 600);
-    } catch (e) {}
+      var n0 = apply(JSON.parse(unb64u(hm[1])));
+      lastSig = ''; save(true);
+      setTimeout(function(){ if (ssMsg) ssMsg.textContent = '已从链接导入 ' + n0 + ' 道题的进度'; }, 700);
+    } catch(e){}
   }
 })();
 
