@@ -671,6 +671,18 @@ body.dark .filter{background:transparent}
 body.dark pre.mini{background:rgba(3,10,20,.85);border:1px solid rgba(70,150,230,.3);color:#c8ecff}
 body.dark .q-text pre,body.dark .q-ans pre,body.dark .sample pre{color:#c8ecff}
 body.dark .opt span{color:#9dc0e8}
+
+.saveline{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(90,170,255,.32)}
+.saveline h4{margin:0 0 6px;font-size:14px;color:#cfe9ff;letter-spacing:.04em}
+.saveline p{margin:0 0 10px;font-size:12.4px;color:#8fb4d8;line-height:1.8}
+.ss-row{display:flex;gap:8px}
+.ss-btn{flex:1;font:inherit;font-size:12.6px;padding:9px 0;border-radius:10px;cursor:pointer;
+  border:1px solid rgba(80,160,255,.4);background:rgba(20,52,92,.7);color:#bfe0ff}
+.ss-btn:hover{border-color:rgba(96,200,255,.75);color:#fff}
+.ss-btn.ghost{background:transparent}
+.ss-code{width:100%;margin-top:9px;padding:9px 11px;border-radius:9px;font:inherit;font-size:11.6px;
+  font-family:var(--font-mono);background:rgba(3,10,20,.9);border:1px solid rgba(80,160,255,.3);color:#9fe0ff}
+.ss-msg{min-height:16px;margin:8px 0 0;font-size:12px;color:#6fe8c2}
 </style>
 </head>
 <body class="dark">
@@ -3093,6 +3105,18 @@ fout.close();</pre></div>
         接好后这个按钮就会变成真正的注册 / 登录，进度存在云端，换电脑也能接着做。
       </p>
     </div>
+    </div>
+
+    <div class="saveline">
+      <h4>不用注册 · 存档链接</h4>
+      <p>进度会编码进网址里，收藏这条链接、或者发给同学，换台设备打开就接着做。不经过任何服务器。</p>
+      <div class="ss-row">
+        <button type="button" id="saveLink" class="ss-btn">生成存档链接</button>
+        <button type="button" id="loadLink" class="ss-btn ghost">从当前链接导入</button>
+      </div>
+      <input type="text" id="saveOut" class="ss-code" readonly placeholder="点「生成存档链接」后，链接会出现在这里">
+      <p class="ss-msg" id="ssMsg"></p>
+    </div>
   </div>
 </div>
 
@@ -4373,6 +4397,83 @@ var CLOUD = {
     addEventListener('beforeunload', function(){ if (user) push(); });
   }
   paint();
+})();
+
+
+/* ================= 零后端：存档链接 ================= */
+(function(){
+  var out = document.getElementById('saveOut');
+  var msg = document.getElementById('ssMsg');
+  var cs = document.getElementById('saveLink');
+  var cl = document.getElementById('loadLink');
+
+  function cards(){ return document.querySelectorAll('#bank .q-card'); }
+
+  function collect(){
+    var list = cards(), d = [];
+    for (var i = 0; i < list.length; i++) if (list[i].classList.contains('done')) d.push(i);
+    return { v: 1, d: d };
+  }
+
+  function b64u(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function unb64u(code){
+    var b = code.replace(/-/g, '+').replace(/_/g, '/');
+    while (b.length % 4) b += '=';
+    var bin = atob(b), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function apply(data){
+    if (!data || !data.d) return 0;
+    var list = cards(), n = 0;
+    for (var i = 0; i < data.d.length; i++) {
+      var card = list[data.d[i]];
+      if (card) {
+        card.classList.add('done');
+        var b = card.querySelector('[data-act="done"]');
+        if (b) { b.textContent = '已完成'; b.classList.add('ok'); }
+        n++;
+      }
+    }
+    if (window.updateChips) window.updateChips();
+    return n;
+  }
+
+  cs.addEventListener('click', function(){
+    var code = b64u(JSON.stringify(collect()));
+    var url = location.href.split('#')[0] + '#s=' + code;
+    out.value = url;
+    out.select();
+    try {
+      navigator.clipboard.writeText(url).then(function(){
+        msg.textContent = '已复制到剪贴板，收藏或发给同学都行';
+      }, function(){ msg.textContent = '链接已生成，手动复制一下'; });
+    } catch (e) { msg.textContent = '链接已生成，手动复制一下'; }
+  });
+
+  cl.addEventListener('click', function(){
+    var m = location.hash.match(/^#s=(.+)$/);
+    if (!m) { msg.textContent = '当前地址里没有存档信息，先把带 #s= 的链接打开'; return; }
+    try {
+      var n = apply(JSON.parse(unb64u(m[1])));
+      msg.textContent = '已导入 ' + n + ' 道题的进度';
+    } catch (e) { msg.textContent = '这段存档解不开，可能被截断了'; }
+  });
+
+  var hm = location.hash.match(/^#s=(.+)$/);
+  if (hm) {
+    try {
+      var n = apply(JSON.parse(unb64u(hm[1])));
+      setTimeout(function(){ if (msg) msg.textContent = '已从链接导入 ' + n + ' 道题的进度'; }, 600);
+    } catch (e) {}
+  }
 })();
 
 </script>
