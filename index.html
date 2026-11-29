@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>唐怀宇 · C++ 1–5 级知识星图</title>
-<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、68 道分级练习、内置代码工坊与本地学习档案，纯静态单文件网页。">
+<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、68 道分级练习、内置可运行的代码工坊与自动记录进度，纯静态单文件网页。">
 <meta name="theme-color" content="#07223c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="C++ 1–5 级知识星图 · 唐怀宇">
-<meta property="og:description" content="五个等级的知识点 + 68 道分级练习 + 内置代码工坊 + 本地档案，单文件静态页面。">
+<meta property="og:description" content="五个等级的知识点 + 68 道分级练习 + 内置可运行的代码工坊，单文件静态页面。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307223c'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='26' font-weight='bold' fill='%235da3fb' text-anchor='middle'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -365,6 +365,11 @@ ol.dsteps li:first-child{color:var(--blue-600)}
   box-shadow:0 8px 20px rgba(37,99,235,.26)}
 .fbtn .fc{font-family:var(--font-mono);font-size:11.5px;opacity:.75}
 .f-count{margin-left:auto;font-size:12.8px;color:var(--muted);font-family:var(--font-mono)}
+.f-reset{font:inherit;font-size:12.4px;padding:6px 12px;border-radius:999px;cursor:pointer;margin-left:10px;
+  background:transparent;border:1px dashed rgba(70,140,220,.45);color:#5b86b5}
+.f-reset:hover{border-style:solid;border-color:#ef4444;color:#ef4444}
+body.dark .f-reset{color:#7fa8d0;border-color:rgba(90,180,255,.32)}
+body.dark .f-reset:hover{border-color:#ff8b8b;color:#ff9c9c}
 .q-card.hide{display:none}
 
 /* 翻页 */
@@ -584,46 +589,7 @@ body.dark .cta,body.dark .tabbar-in{color:var(--ink)}
 /* 标题动效 */
 body.dark .hero h1,body.dark h2{text-shadow:0 0 24px rgba(80,180,255,.28)}
 
-/* 账户坞 */
-.clouddock{position:fixed;right:22px;top:18px;z-index:70;display:flex;align-items:center;gap:10px;
-  padding:7px 8px 7px 14px;border-radius:999px;border:1px solid rgba(90,180,255,.35);
-  background:rgba(5,14,26,.82);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45);
-  font-size:13px;color:#bfe0ff}
-.clouddock .dot{width:8px;height:8px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 10px #ff6b6b}
-.clouddock .dot.on{background:#3fe1ff;box-shadow:0 0 12px #3fe1ff}
-.clouddock .who{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-mono);font-size:12px}
-.clouddock button{font:inherit;font-size:12.5px;padding:6px 14px;border-radius:999px;cursor:pointer;
-  background:linear-gradient(135deg,#1f6fe0,#3fb6ff);color:#fff;border:0}
-.clouddock button.ghost{background:transparent;border:1px solid rgba(90,180,255,.45);color:#9fd0ff}
-
-/* 登录弹层 */
-.auth-mask{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
-  background:rgba(2,8,16,.72);backdrop-filter:blur(6px);padding:20px}
-.auth-mask[hidden]{display:none}
-.auth-card{width:min(420px,100%);padding:26px 26px 22px;border-radius:18px;
-  border:1px solid rgba(90,190,255,.4);background:linear-gradient(180deg,rgba(10,24,44,.97),rgba(6,14,26,.98));
-  box-shadow:0 0 60px rgba(50,150,255,.25),0 30px 70px rgba(0,0,0,.6);color:#d9ecff}
-.auth-card h3{margin:0 0 4px;font-size:17px;letter-spacing:.06em}
-.auth-card .sub2{color:#7fa8d0;font-size:12.5px;margin:0 0 16px;font-family:var(--font-mono)}
-.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
-.auth-tabs button{flex:1;font:inherit;font-size:13px;padding:8px 0;border-radius:10px;cursor:pointer;
-  background:rgba(16,40,70,.7);border:1px solid rgba(80,160,255,.3);color:#a9cdf0}
-.auth-tabs button.on{background:linear-gradient(135deg,#1f6fe0,#3fb6ff);color:#fff;border-color:transparent}
-.auth-card label{display:block;font-size:12px;color:#8fb4d8;margin:10px 0 4px;font-family:var(--font-mono)}
-.auth-card input{width:100%;padding:10px 12px;border-radius:10px;font:inherit;font-size:14px;
-  background:rgba(3,10,20,.9);border:1px solid rgba(80,160,255,.32);color:#e6f4ff}
-.auth-card input:focus{outline:0;border-color:rgba(96,200,255,.8);box-shadow:0 0 0 3px rgba(60,160,255,.16)}
-.auth-go{width:100%;margin-top:16px;padding:11px 0;border-radius:11px;border:0;cursor:pointer;font:inherit;
-  font-weight:600;background:linear-gradient(135deg,#1f6fe0,#3fb6ff);color:#fff}
-.auth-go:disabled{opacity:.5;cursor:default}
-.auth-msg{min-height:18px;font-size:12.5px;color:#ff9db1;margin:10px 0 0}
-.auth-msg.ok{color:#6fe8c2}
-.auth-setup{font-size:12.6px;color:#9dc0e8;line-height:1.9;margin:6px 0 0}
-.auth-setup code{background:rgba(0,0,0,.4);padding:1px 5px;border-radius:5px;font-size:11.6px;color:#9fe0ff}
-.auth-x{position:absolute;right:14px;top:12px;background:none;border:0;color:#7fa8d0;font-size:20px;cursor:pointer}
-
 @media (max-width:860px){
-  .clouddock{right:10px;top:10px;font-size:12px;padding:6px 6px 6px 10px}
   body.dark .hud{inset:6px}
 }
 
@@ -672,33 +638,6 @@ body.dark pre.mini{background:rgba(3,10,20,.85);border:1px solid rgba(70,150,230
 body.dark .q-text pre,body.dark .q-ans pre,body.dark .sample pre{color:#c8ecff}
 body.dark .opt span{color:#9dc0e8}
 
-.saveline{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(90,170,255,.32)}
-.saveline h4{margin:0 0 6px;font-size:14px;color:#cfe9ff;letter-spacing:.04em}
-.saveline p{margin:0 0 10px;font-size:12.4px;color:#8fb4d8;line-height:1.8}
-.ss-row{display:flex;gap:8px}
-.ss-btn{flex:1;font:inherit;font-size:12.6px;padding:9px 0;border-radius:10px;cursor:pointer;
-  border:1px solid rgba(80,160,255,.4);background:rgba(20,52,92,.7);color:#bfe0ff}
-.ss-btn:hover{border-color:rgba(96,200,255,.75);color:#fff}
-.ss-btn.ghost{background:transparent}
-.ss-code{width:100%;margin-top:9px;padding:9px 11px;border-radius:9px;font:inherit;font-size:11.6px;
-  font-family:var(--font-mono);background:rgba(3,10,20,.9);border:1px solid rgba(80,160,255,.3);color:#9fe0ff}
-.ss-msg{min-height:16px;margin:8px 0 0;font-size:12px;color:#6fe8c2}
-
-/* ===== 本机档案：附加样式 ===== */
-.auth-card .auth-note{font-size:12px;line-height:1.75;color:#7fa8d0;margin:14px 0 0;padding:10px 12px;
-  border-left:2px solid rgba(63,225,255,.45);background:rgba(10,28,48,.5);border-radius:0 8px 8px 0}
-.auth-card .auth-note b{color:#cfe9ff}
-.acc-reset{display:block;margin:10px 0 0;background:none;border:0;padding:0;color:#6f93b8;font:inherit;
-  font-size:11.5px;text-decoration:underline;cursor:pointer;font-family:var(--font-mono)}
-.acc-reset:hover{color:#9fd0ff}
-.acc-reset[hidden]{display:none}
-.acc-existing{margin:14px 0 0}
-.acc-hd{margin:0 0 6px;font-size:11.5px;color:#6f93b8;font-family:var(--font-mono);letter-spacing:.05em}
-.acc-list{display:flex;flex-wrap:wrap;gap:6px}
-.acc-chip{font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;
-  background:rgba(20,44,72,.7);border:1px solid rgba(90,180,255,.28);color:#a8cbe8}
-.acc-chip:hover{border-color:rgba(63,225,255,.7);color:#e6f6ff}
-.acc-chip.on{border-color:#3fe1ff;color:#0a1830;background:linear-gradient(120deg,#6fe7ff,#8fb6ff);font-weight:700}
 .flash{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:120;
   padding:10px 20px;border-radius:999px;font-size:13px;color:#eaf7ff;
   background:rgba(12,30,52,.94);border:1px solid rgba(63,225,255,.5);
@@ -1917,6 +1856,7 @@ xiaogang 85
     <button class="fbtn" type="button" data-f="5">五级<b class="fc">0/7</b></button>
     <label class="opt"><input type="checkbox" id="autoAns" checked><span>答错 3 次自动显示答案</span></label>
     <span class="f-count" id="bankCount">已完成 0 / 68</span>
+    <button class="f-reset" id="fReset" type="button" title="清空这台电脑上的做题记录">清空记录</button>
   </div>
 
   <div class="practice bank" id="bank">
@@ -3542,53 +3482,6 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="hud" aria-hidden="true"></div>
 
-<div class="clouddock" id="cloudDock">
-  <span class="dot on" id="cloudDot"></span>
-  <span class="who" id="cloudWho">本地游客</span>
-  <button type="button" id="cloudOpen">档案</button>
-  <button type="button" id="cloudBtn">登录 / 注册</button>
-</div>
-
-<div class="auth-mask" id="authMask" hidden>
-  <div class="auth-card">
-    <button class="auth-x" type="button" id="authClose" aria-label="关闭">×</button>
-    <h3>本机学习档案</h3>
-    <p class="sub2">LOCAL:// cpp-lexicon · 免费注册 · 自动存档</p>
-    <div class="auth-tabs">
-      <button type="button" data-mode="signup" class="on">注册</button>
-      <button type="button" data-mode="login">登录</button>
-    </div>
-    <label for="authName">昵称（1–12 个字，随便起）</label>
-    <input id="authName" type="text" autocomplete="username" placeholder="例如：小唐">
-    <label for="authPass">密码（至少 4 位）</label>
-    <input id="authPass" type="password" autocomplete="current-password" placeholder="••••">
-    <button class="auth-go" type="button" id="authGo">创建档案</button>
-    <p class="auth-msg" id="authMsg"></p>
-    <button class="acc-reset" type="button" id="accReset" hidden>密码忘了？清掉这个档案重来</button>
-
-    <div class="acc-existing" id="accExisting" hidden>
-      <p class="acc-hd">这台电脑上已有的档案</p>
-      <div class="acc-list" id="accList"></div>
-    </div>
-
-    <p class="auth-note">
-      账号和进度只存在<b>这台电脑的浏览器</b>里：不联网、不上传、不用邮箱，密码也只是防止同学乱改。<br>
-      换电脑、换浏览器或者清理缓存之前，先用下面的<b>存档链接</b>把进度搬走。
-    </p>
-
-    <div class="saveline">
-      <h4>跨设备 · 存档链接</h4>
-      <p>把进度编码进网址里，复制收藏或发给同学，换台设备打开就接着做，不经过任何服务器。</p>
-      <div class="ss-row">
-        <button type="button" id="saveLink" class="ss-btn">生成存档链接</button>
-        <button type="button" id="loadLink" class="ss-btn ghost">从当前链接导入</button>
-      </div>
-      <input type="text" id="saveOut" class="ss-code" readonly placeholder="点「生成存档链接」后，链接会出现在这里">
-      <p class="ss-msg" id="ssMsg"></p>
-    </div>
-  </div>
-</div>
-
 <button id="totop" type="button" aria-label="回到顶部">↑</button>
 
 <footer class="foot">
@@ -4701,70 +4594,21 @@ document.addEventListener('click', function(e){
   var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 220); });
 })();
 
-/* ================= 本机账号 + 自动存档 ================= */
+/* ================= 本机进度：静默自动保存（无账号） ================= */
 (function(){
-  var K_USERS = 'cpp_users_v1', K_SES = 'cpp_session_v1';
-  var dock = document.getElementById('cloudDock');
-  var dot  = document.getElementById('cloudDot');
-  var who  = document.getElementById('cloudWho');
-  var btn  = document.getElementById('cloudBtn');
-  var mask = document.getElementById('authMask');
-  var elName = document.getElementById('authName');
-  var elPass = document.getElementById('authPass');
-  var go   = document.getElementById('authGo');
-  var msg  = document.getElementById('authMsg');
-  var rst  = document.getElementById('accReset');
-  var existing = document.getElementById('accExisting');
-  var list = document.getElementById('accList');
-  var mode = 'signup', me = '', lastSig = '~', saving = false;
+  var KEY = 'cpp_prog_v1_local';
+  var lastSig = '~', saving = false;
 
   function cards(){ return document.querySelectorAll('#bank .q-card'); }
-
-  /* ---- 存储 ---- */
-  function readUsers(){
-    try { return JSON.parse(localStorage.getItem(K_USERS) || '{}') || {}; }
-    catch(e){ return {}; }
+  function readProg(){
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; }
   }
-  function writeUsers(o){
-    try { localStorage.setItem(K_USERS, JSON.stringify(o)); } catch(e){}
-  }
-  function pkey(n){ return n ? 'cpp_prog_v1_' + n : 'cpp_prog_v1_guest'; }
-  function readProg(n){
-    try { return JSON.parse(localStorage.getItem(pkey(n)) || 'null'); } catch(e){ return null; }
-  }
-  function writeProg(n, o){
-    try { localStorage.setItem(pkey(n), JSON.stringify(o)); } catch(e){}
-  }
-
-  /* ---- 密码散列（https 下用 SHA-256，file:// 退回简单散列）---- */
-  function hex(a){
-    var s = '';
-    for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
-    return s;
-  }
-  function djb2(t){
-    var h = 5381;
-    for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
-    return 'd' + h.toString(16) + t.length.toString(16);
-  }
-  function newSalt(){
+  function writeProg(o){
     try {
-      var a = new Uint8Array(8);
-      crypto.getRandomValues(a);
-      return hex(a);
-    } catch(e){ return String(Date.now()) + Math.random().toString(16).slice(2, 8); }
+      if (o) localStorage.setItem(KEY, JSON.stringify(o));
+      else localStorage.removeItem(KEY);
+    } catch(e){}
   }
-  function hashOf(pw, salt){
-    var t = salt + '::' + pw;
-    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
-      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))
-        .then(function(b){ return hex(new Uint8Array(b)); })
-        .catch(function(){ return djb2(t); });
-    }
-    return Promise.resolve(djb2(t));
-  }
-
-  /* ---- 进度读写 ---- */
   function snapshot(){
     var l = cards(), done = [], ans = {};
     for (var i = 0; i < l.length; i++) {
@@ -4772,11 +4616,9 @@ document.addEventListener('click', function(e){
       var inp = l[i].querySelector('.q-in');
       if (inp && inp.value) ans[i] = inp.value.slice(0, 80);
     }
-    return { v: 1, at: Date.now(), by: me || '', done: done, ans: ans };
+    return { v: 1, at: Date.now(), done: done, ans: ans };
   }
-  function signature(s){
-    return (s.by || '') + '|' + s.done.join(',') + '|' + JSON.stringify(s.ans);
-  }
+  function signature(x){ return x.done.join(',') + '|' + JSON.stringify(x.ans); }
   function apply(data){
     var l = cards(), n = 0;
     for (var i = 0; i < l.length; i++) {
@@ -4784,15 +4626,22 @@ document.addEventListener('click', function(e){
       var b = l[i].querySelector('[data-act="done"]');
       if (b) { b.textContent = '标记完成'; b.classList.remove('ok'); }
     }
-    if (!data) { if (window.updateChips) window.updateChips(); return 0; }
-    (data.done || data.d || []).forEach(function(i){
+    if (!data) {
+      for (var k = 0; k < l.length; k++) {
+        var ip = l[k].querySelector('.q-in');
+        if (ip) ip.value = '';
+      }
+      if (window.updateChips) window.updateChips();
+      return 0;
+    }
+    (data.done || []).forEach(function(i){
       if (!l[i]) return;
       l[i].classList.add('done');
       var b = l[i].querySelector('[data-act="done"]');
       if (b) { b.textContent = '已完成 ✓'; b.classList.add('ok'); }
       n++;
     });
-    var A = data.ans || data.a || {};
+    var A = data.ans || {};
     Object.keys(A).forEach(function(k){
       var c = l[k]; if (!c) return;
       var inp = c.querySelector('.q-in');
@@ -4803,193 +4652,22 @@ document.addEventListener('click', function(e){
   }
   function save(force){
     if (saving) return;
-    var s = snapshot(), sg = signature(s);
+    var x = snapshot(), sg = signature(x);
     if (!force && sg === lastSig) return;
     lastSig = sg; saving = true;
-    writeProg(me, s);
+    writeProg(x);
     saving = false;
   }
 
-  /* ---- 界面 ---- */
-  function paint(){
-    if (me) {
-      who.textContent = me;
-      dot.classList.add('on');
-      btn.textContent = '退出';
-    } else {
-      who.textContent = '本地游客';
-      dot.classList.remove('on');
-      btn.textContent = '登录 / 注册';
-    }
-  }
-  function say(t, ok){
-    msg.textContent = t || '';
-    msg.className = 'auth-msg' + (ok ? ' ok' : '');
-  }
-  function refreshList(){
-    var u = readUsers(), ns = Object.keys(u);
-    list.innerHTML = '';
-    existing.hidden = !ns.length;
-    ns.forEach(function(n){
-      var c = document.createElement('button');
-      c.type = 'button';
-      c.className = 'acc-chip' + (n === me ? ' on' : '');
-      c.textContent = n;
-      c.addEventListener('click', function(){
-        elName.value = n;
-        if (n === me) { closeMask(); return; }
-        setMode('login');
-        elPass.focus();
-        say('输入密码就能进这个档案');
-      });
-      list.appendChild(c);
-    });
-  }
-  function setMode(m){
-    mode = m;
-    Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(x){
-      x.classList.toggle('on', x.getAttribute('data-mode') === m);
-    });
-    go.textContent = m === 'signup' ? '创建档案' : '登录并载入进度';
-    rst.hidden = (m !== 'login');
-    say('');
-  }
-  function openMask(){
-    refreshList();
-    mask.hidden = false;
-    setMode(mode);
-    elName.focus();
-  }
-  function closeMask(){ mask.hidden = true; say(''); }
-
-  /* ---- 注册 / 登录 ---- */
-  function doRegister(){
-    var n = (elName.value || '').trim(), p = (elPass.value || '').trim();
-    if (n.length < 1 || n.length > 12) { say('昵称要 1–12 个字'); return; }
-    if (/[\s\/\\]/.test(n)) { say('昵称里不要有空格和斜杠'); return; }
-    if (p.length < 4) { say('密码至少 4 位'); return; }
-    var u = readUsers();
-    if (u[n]) { say('这台电脑上已经有「' + n + '」了，切到登录吧'); return; }
-    go.disabled = true; say('正在创建档案…');
-    var salt = newSalt();
-    hashOf(p, salt).then(function(h){
-      var us = readUsers();
-      us[n] = { s: salt, h: h, t: Date.now() };
-      writeUsers(us);
-      var guest = readProg('');
-      me = n;
-      try { localStorage.setItem(K_SES, me); } catch(e){}
-      var has = readProg(me);
-      if (!has && guest && ((guest.done || []).length || Object.keys(guest.ans || {}).length)) {
-        writeProg(me, guest);   /* 游客进度搬进新档案 */
-      }
-      apply(readProg(me));
-      lastSig = signature(snapshot());
-      go.disabled = false;
-      paint(); closeMask();
-      save(true);
-      flash('档案「' + n + '」已创建，进度会自动保存');
-    });
-  }
-  function doLogin(){
-    var n = (elName.value || '').trim(), p = (elPass.value || '').trim();
-    if (!n || !p) { say('昵称和密码都要填'); return; }
-    var u = readUsers(), rec = u[n];
-    if (!rec) { say('这台电脑上没有「' + n + '」这个档案，先注册一个吧'); return; }
-    go.disabled = true; say('正在核对…');
-    hashOf(p, rec.s).then(function(h){
-      go.disabled = false;
-      if (h !== rec.h) { say('密码不对，再试一次'); return; }
-      me = n;
-      try { localStorage.setItem(K_SES, me); } catch(e){}
-      apply(readProg(me));
-      lastSig = signature(snapshot());
-      paint(); closeMask();
-      save(true);
-      flash('欢迎回来，' + n);
-    });
-  }
-  function signOut(){
-    save(true);
-    me = '';
-    try { localStorage.removeItem(K_SES); } catch(e){}
-    apply(readProg(''));
-    lastSig = signature(snapshot());
-    paint(); closeMask();
-    flash('已退出，当前是游客进度');
-  }
-  function resetAccount(){
-    var n = (elName.value || '').trim();
-    if (!n) { say('先填昵称'); return; }
-    if (!readUsers()[n]) { say('这台电脑上没有「' + n + '」这个档案'); return; }
-    if (!confirm('清掉「' + n + '」的密码和进度？清掉后找不回来。')) return;
-    var u = readUsers(); delete u[n]; writeUsers(u);
-    try { localStorage.removeItem(pkey(n)); } catch(e){}
-    if (me === n) { me = ''; try { localStorage.removeItem(K_SES); } catch(e){} apply(readProg('')); paint(); }
-    refreshList(); say('已清掉「' + n + '」', true);
-  }
-
-  function flash(t){
-    var el = document.createElement('div');
-    el.className = 'flash';
-    el.textContent = t;
-    document.body.appendChild(el);
-    setTimeout(function(){ el.classList.add('out'); }, 1600);
-    setTimeout(function(){ el.remove(); }, 2200);
-  }
-
-  /* ---- 存档链接 ---- */
-  function b64u(str){
-    var bytes = new TextEncoder().encode(str), bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-  function unb64u(code){
-    var b = code.replace(/-/g, '+').replace(/_/g, '/');
-    while (b.length % 4) b += '=';
-    var bin = atob(b), bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
-  }
-  var out = document.getElementById('saveOut');
-  var ssMsg = document.getElementById('ssMsg');
-  document.getElementById('saveLink').addEventListener('click', function(){
-    var s = snapshot();
-    var pack = { v: 1, d: s.done, a: s.ans };
-    var url = location.href.split('#')[0] + '#s=' + b64u(JSON.stringify(pack));
-    out.value = url;
-    out.select();
-    try {
-      navigator.clipboard.writeText(url).then(function(){
-        ssMsg.textContent = '已复制，' + s.done.length + ' 道题的进度都在链接里了';
-      }, function(){ ssMsg.textContent = '链接已生成（' + url.length + ' 字符），手动复制一下'; });
-    } catch(e){ ssMsg.textContent = '链接已生成，手动复制一下'; }
+  /* 清空这台电脑上的做题记录 */
+  var rst = document.getElementById('fReset');
+  if (rst) rst.addEventListener('click', function(){
+    if (!confirm('清空这台电脑上的做题记录？标记和填写的答案都会清掉，清掉后找不回来。')) return;
+    apply(null);
+    lastSig = '~~';
+    writeProg(null);
+    if (window.updateChips) window.updateChips();
   });
-  document.getElementById('loadLink').addEventListener('click', function(){
-    var m = location.hash.match(/^#s=(.+)$/);
-    if (!m) { ssMsg.textContent = '当前地址里没有存档信息，先把带 #s= 的链接打开'; return; }
-    try {
-      var n = apply(JSON.parse(unb64u(m[1])));
-      lastSig = ''; save(true);
-      ssMsg.textContent = '已导入 ' + n + ' 道题的进度' + (me ? '，存在「' + me + '」里' : '');
-    } catch(e){ ssMsg.textContent = '这段存档解不开，可能被截断了'; }
-  });
-
-  /* ---- 事件 ---- */
-  btn.addEventListener('click', function(){ if (me) signOut(); else openMask(); });
-  document.getElementById('cloudOpen').addEventListener('click', openMask);
-  document.getElementById('authClose').addEventListener('click', closeMask);
-  mask.addEventListener('click', function(e){ if (e.target === mask) closeMask(); });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !mask.hidden) closeMask();
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(b){
-    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
-  });
-  go.addEventListener('click', function(){ if (mode === 'signup') doRegister(); else doLogin(); });
-  rst.addEventListener('click', resetAccount);
-  elPass.addEventListener('keydown', function(e){ if (e.key === 'Enter') go.click(); });
-  elName.addEventListener('keydown', function(e){ if (e.key === 'Enter') elPass.focus(); });
 
   /* 做题时自动存 */
   document.addEventListener('click', function(e){
@@ -5004,21 +4682,9 @@ document.addEventListener('click', function(e){
   document.addEventListener('visibilitychange', function(){ if (document.hidden) save(true); });
   setInterval(function(){ save(); }, 2000);
 
-  /* ---- 启动：恢复上次登录 + 进度 ---- */
-  try { me = localStorage.getItem(K_SES) || ''; } catch(e){ me = ''; }
-  if (me && !readUsers()[me]) me = '';
-  apply(readProg(me));
+  /* ---- 启动：恢复上次进度 ---- */
+  apply(readProg());
   lastSig = signature(snapshot());
-  paint();
-
-  var hm = location.hash.match(/^#s=(.+)$/);
-  if (hm) {
-    try {
-      var n0 = apply(JSON.parse(unb64u(hm[1])));
-      lastSig = ''; save(true);
-      setTimeout(function(){ if (ssMsg) ssMsg.textContent = '已从链接导入 ' + n0 + ' 道题的进度'; }, 700);
-    } catch(e){}
-  }
 })();
 
 </script>
