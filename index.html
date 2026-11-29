@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>唐怀宇 · C++ 1–3 级学习地图</title>
-<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–3 级学习地图：三个等级的知识点、48 道分级练习与错题复盘，纯静态单文件网页。">
+<title>唐怀宇 · C++ 1–5 级知识星图</title>
+<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、58 道分级练习、云端学习档案，纯静态单文件网页。">
 <meta name="theme-color" content="#07223c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="C++ 1–3 级学习地图 · 唐怀宇">
-<meta property="og:description" content="三个等级的知识点 + 48 道分级练习，单文件静态页面。">
+<meta property="og:title" content="C++ 1–5 级知识星图 · 唐怀宇">
+<meta property="og:description" content="五个等级的知识点 + 58 道分级练习 + 云端档案，单文件静态页面。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307223c'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='26' font-weight='bold' fill='%235da3fb' text-anchor='middle'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -150,6 +150,7 @@ code{font-family:var(--font-mono)}
   box-shadow:0 10px 24px rgba(37,99,235,.30)}
 .tab.active i{background:#fff;opacity:.92}
 .tab.t2{--tcol:#1a63d4}.tab.t3{--tcol:#123f8f}.tab.t4{--tcol:#0d7f9c}
+.tab.t5{--tcol:#2d4fa6}.tab.t6{--tcol:#0a6b7d}
 .tab-ind{position:absolute;left:0;bottom:5px;height:2px;width:0;border-radius:2px;
   background:linear-gradient(90deg,#38bdf8,#2563eb);
   transition:transform .36s cubic-bezier(.2,.85,.25,1),width .36s}
@@ -486,9 +487,193 @@ textarea.q-in{resize:vertical;height:auto;min-height:58px;padding:8px 12px;line-
   color:var(--ink-2);cursor:pointer;user-select:none;padding-top:2px}
 .opt input{width:15px;height:15px;accent-color:#2563eb;margin:0;cursor:pointer}
 .opt span{white-space:nowrap}
+
+/* ==================== 科幻皮肤（深空 + 全息） ==================== */
+body.dark{
+  --bg:#040a16;
+  --surface:rgba(9,20,38,.82);
+  --surface-2:rgba(7,16,30,.7);
+  --line:rgba(64,140,220,.28);
+  --line-strong:rgba(96,180,255,.5);
+  --ink:#dbecff;
+  --ink-2:#9dc0e8;
+  --muted:#6b8db6;
+  --blue:#4da9ff;
+  --blue-600:#2f8dff;
+  --blue-400:#8fd0ff;
+  --cyan:#3fe1ff;
+  --navy:#03101f;
+  --code-bg:#04101e;
+  --code-ink:#cfeeff;
+  --shadow-sm:0 2px 12px rgba(0,0,0,.5);
+  --shadow:0 14px 40px rgba(0,0,0,.55);
+  --shadow-lg:0 30px 70px rgba(0,0,0,.65);
+  background:
+    radial-gradient(1200px 700px at 82% -10%,rgba(63,225,255,.10),transparent 60%),
+    radial-gradient(900px 600px at 8% 10%,rgba(77,169,255,.10),transparent 62%),
+    #040a16;
+  color:var(--ink);
+}
+/* 星野与扫描线 */
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body.dark::after{
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(180deg,rgba(120,200,255,.045) 0 1px,transparent 1px 3px);
+  opacity:.5;
+}
+body.dark .stage,body.dark .tabbar{position:relative;z-index:1}
+
+/* 全息取景框 */
+body.dark .hud{position:fixed;inset:14px;z-index:61;pointer-events:none}
+body.dark .hud::before,body.dark .hud::after{
+  content:"";position:absolute;width:88px;height:88px;
+  border:1px solid rgba(63,225,255,.34);border-radius:6px;
+  box-shadow:inset 0 0 24px rgba(63,225,255,.12);
+}
+body.dark .hud::before{left:0;top:0;border-right:0;border-bottom:0}
+body.dark .hud::after{right:0;bottom:0;border-left:0;border-top:0}
+
+/* 组件：卡面玻璃化 */
+body.dark .acc{background:linear-gradient(180deg,rgba(12,26,46,.88),rgba(8,18,34,.92));
+  border:1px solid rgba(72,150,230,.3);box-shadow:0 0 0 1px rgba(30,90,160,.25),0 18px 40px rgba(0,0,0,.45)}
+body.dark .acc:hover{border-color:rgba(96,180,255,.55)}
+body.dark .acc[open]{border-color:rgba(96,180,255,.6);box-shadow:0 0 28px rgba(52,140,255,.18),0 20px 46px rgba(0,0,0,.5)}
+body.dark .acc>summary{color:var(--ink)}
+body.dark .acc>summary:hover{background:rgba(30,80,150,.18)}
+body.dark .tip{background:linear-gradient(90deg,rgba(20,60,110,.55),rgba(10,24,44,.2) 80%);
+  border-left:3px solid var(--ac);color:var(--ink)}
+body.dark .tip code{background:rgba(0,0,0,.35);color:#9fe0ff}
+body.dark .tip b{color:#cfe9ff}
+body.dark table{background:rgba(6,14,26,.65);border:1px solid rgba(70,140,220,.25)}
+body.dark table th{background:rgba(18,44,80,.85);color:#a8d4ff;border-bottom:1px solid rgba(90,170,255,.35)}
+body.dark table td{color:var(--ink-2);border-bottom:1px solid rgba(60,120,190,.16)}
+body.dark table td:first-child{color:#cfe6ff}
+body.dark table.err th{background:linear-gradient(180deg,rgba(120,30,60,.75),rgba(80,18,40,.8));color:#ffc6d4}
+body.dark table.err td:first-child{background:rgba(70,14,34,.35);color:#ff9db1}
+body.dark table.err td:nth-child(2){color:#9fd8ff}
+body.dark .samples .sample,body.dark .sample{background:rgba(7,16,30,.7);border:1px solid rgba(70,140,220,.25)}
+body.dark .sample h5{color:#7fd0ff}
+body.dark .sample pre{color:#bfe3ff}
+body.dark .steps li{color:var(--ink-2)}
+body.dark .steps li::before{color:#5fb4ff}
+body.dark .note{background:linear-gradient(90deg,rgba(20,60,110,.5),rgba(8,18,34,.2));color:var(--ink)}
+body.dark .q-card{background:rgba(8,18,34,.78);border:1px solid rgba(70,140,220,.28);
+  box-shadow:inset 0 0 30px rgba(20,80,160,.12)}
+body.dark .q-card .q-text{color:var(--ink)}
+body.dark .q-in{background:rgba(3,10,20,.85);border:1px solid rgba(80,160,255,.3);color:#d8efff}
+body.dark .q-in:focus{border-color:rgba(96,200,255,.75);box-shadow:0 0 0 3px rgba(60,160,255,.18)}
+body.dark .qbtn{background:rgba(16,40,70,.8);border:1px solid rgba(80,160,255,.32);color:#bfe0ff}
+body.dark .qbtn:hover{border-color:rgba(96,200,255,.7);color:#fff;box-shadow:0 0 16px rgba(60,160,255,.25)}
+body.dark .qbtn.go{background:linear-gradient(135deg,rgba(40,120,220,.9),rgba(60,190,255,.85));color:#fff;border-color:transparent}
+body.dark .q-hint,body.dark .q-ans{color:var(--ink-2)}
+body.dark .q-ans b{color:#8fd8ff}
+body.dark .fbtn{background:rgba(9,22,40,.8);border:1px solid rgba(70,140,220,.3);color:#a9cdf0}
+body.dark .fbtn:hover{border-color:rgba(96,200,255,.6);color:#e6f5ff}
+body.dark .fbtn.on{background:linear-gradient(135deg,#1f6fe0,#3fb6ff);color:#fff;border-color:transparent;
+  box-shadow:0 8px 24px rgba(45,140,255,.35)}
+body.dark .tabbar{background:rgba(4,10,20,.86);border-bottom:1px solid rgba(63,225,255,.18);
+  backdrop-filter:blur(18px) saturate(1.2)}
+body.dark .tab{background:rgba(12,28,50,.7);border:1px solid rgba(70,140,220,.28);color:#a9cdf0}
+body.dark .tab:hover{background:rgba(24,58,100,.85);color:#fff}
+body.dark .tab.active{color:#fff;box-shadow:0 0 22px rgba(60,170,255,.45)}
+body.dark .level,body.dark .sub,body.dark .appendix{color:var(--ink)}
+body.dark .lx-head h2,body.dark .lv-head h2{color:#eaf5ff}
+body.dark .foot{color:var(--muted)}
+body.dark .cta,body.dark .tabbar-in{color:var(--ink)}
+
+/* 标题动效 */
+body.dark .hero h1,body.dark h2{text-shadow:0 0 24px rgba(80,180,255,.28)}
+
+/* 账户坞 */
+.clouddock{position:fixed;right:22px;top:18px;z-index:70;display:flex;align-items:center;gap:10px;
+  padding:7px 8px 7px 14px;border-radius:999px;border:1px solid rgba(90,180,255,.35);
+  background:rgba(5,14,26,.82);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45);
+  font-size:13px;color:#bfe0ff}
+.clouddock .dot{width:8px;height:8px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 10px #ff6b6b}
+.clouddock .dot.on{background:#3fe1ff;box-shadow:0 0 12px #3fe1ff}
+.clouddock .who{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-mono);font-size:12px}
+.clouddock button{font:inherit;font-size:12.5px;padding:6px 14px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg,#1f6fe0,#3fb6ff);color:#fff;border:0}
+.clouddock button.ghost{background:transparent;border:1px solid rgba(90,180,255,.45);color:#9fd0ff}
+
+/* 登录弹层 */
+.auth-mask{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+  background:rgba(2,8,16,.72);backdrop-filter:blur(6px);padding:20px}
+.auth-mask[hidden]{display:none}
+.auth-card{width:min(420px,100%);padding:26px 26px 22px;border-radius:18px;
+  border:1px solid rgba(90,190,255,.4);background:linear-gradient(180deg,rgba(10,24,44,.97),rgba(6,14,26,.98));
+  box-shadow:0 0 60px rgba(50,150,255,.25),0 30px 70px rgba(0,0,0,.6);color:#d9ecff}
+.auth-card h3{margin:0 0 4px;font-size:17px;letter-spacing:.06em}
+.auth-card .sub2{color:#7fa8d0;font-size:12.5px;margin:0 0 16px;font-family:var(--font-mono)}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+.auth-tabs button{flex:1;font:inherit;font-size:13px;padding:8px 0;border-radius:10px;cursor:pointer;
+  background:rgba(16,40,70,.7);border:1px solid rgba(80,160,255,.3);color:#a9cdf0}
+.auth-tabs button.on{background:linear-gradient(135deg,#1f6fe0,#3fb6ff);color:#fff;border-color:transparent}
+.auth-card label{display:block;font-size:12px;color:#8fb4d8;margin:10px 0 4px;font-family:var(--font-mono)}
+.auth-card input{width:100%;padding:10px 12px;border-radius:10px;font:inherit;font-size:14px;
+  background:rgba(3,10,20,.9);border:1px solid rgba(80,160,255,.32);color:#e6f4ff}
+.auth-card input:focus{outline:0;border-color:rgba(96,200,255,.8);box-shadow:0 0 0 3px rgba(60,160,255,.16)}
+.auth-go{width:100%;margin-top:16px;padding:11px 0;border-radius:11px;border:0;cursor:pointer;font:inherit;
+  font-weight:600;background:linear-gradient(135deg,#1f6fe0,#3fb6ff);color:#fff}
+.auth-go:disabled{opacity:.5;cursor:default}
+.auth-msg{min-height:18px;font-size:12.5px;color:#ff9db1;margin:10px 0 0}
+.auth-msg.ok{color:#6fe8c2}
+.auth-setup{font-size:12.6px;color:#9dc0e8;line-height:1.9;margin:6px 0 0}
+.auth-setup code{background:rgba(0,0,0,.4);padding:1px 5px;border-radius:5px;font-size:11.6px;color:#9fe0ff}
+.auth-x{position:absolute;right:14px;top:12px;background:none;border:0;color:#7fa8d0;font-size:20px;cursor:pointer}
+
+@media (max-width:860px){
+  .clouddock{right:10px;top:10px;font-size:12px;padding:6px 6px 6px 10px}
+  body.dark .hud{inset:6px}
+}
+
+/* ==================== 科幻皮肤 · 第二层（浅色区块转暗） ==================== */
+body.dark .lv-head{
+  background:linear-gradient(180deg,rgba(12,28,50,.92),rgba(6,16,30,.94));
+  border:1px solid rgba(72,150,230,.32);
+  box-shadow:0 0 40px rgba(40,120,220,.12),0 20px 46px rgba(0,0,0,.5);
+}
+body.dark .lv-head h2{color:#ecf6ff}
+body.dark .lv-head p{color:#9fc2e6}
+body.dark .lv-kicker{color:#5cd0ff}
+body.dark .lv-water{color:rgba(90,170,255,.10)}
+body.dark .lv-head::before{background:linear-gradient(180deg,#3fb6ff,#1f6fe0);
+  box-shadow:0 0 18px rgba(63,182,255,.7)}
+body.dark .lv-goals span{background:rgba(24,70,120,.5);color:#a8d8ff;
+  border:1px solid rgba(80,170,255,.28)}
+body.dark .quick button{background:rgba(10,24,44,.85);border:1px solid rgba(70,140,220,.3);
+  color:#a9cdf0;box-shadow:none}
+body.dark .quick button:hover{border-color:rgba(96,200,255,.65);color:#eaf7ff;
+  box-shadow:0 0 18px rgba(60,160,255,.25)}
+body.dark .quick button b{color:#5cd0ff}
+body.dark .level,body.dark .sub,body.dark .appendix{
+  background:linear-gradient(180deg,rgba(10,22,40,.86),rgba(6,14,26,.9));
+  border:1px solid rgba(72,150,230,.26);box-shadow:0 18px 46px rgba(0,0,0,.45);
+}
+body.dark .level .lv-head,body.dark .sub .lv-head{box-shadow:none}
+body.dark .pager button{background:rgba(10,24,44,.8);border:1px solid rgba(70,140,220,.32);color:#a9cdf0}
+body.dark .pager button:hover{color:#eaf7ff;border-color:rgba(96,200,255,.7)}
+body.dark #totop{background:rgba(10,26,46,.9);border:1px solid rgba(90,190,255,.4);color:#9fe0ff;
+  box-shadow:0 0 20px rgba(60,170,255,.28)}
+body.dark .bank h2,body.dark .sub h2,body.dark .sub h3,body.dark h3{color:#e8f4ff}
+body.dark .bank>p,body.dark .sub>p{color:#9dc0e8}
+body.dark .f-count{color:#8fb4dc}
+body.dark .qno,body.dark .qtype{color:#7fa8d0}
+body.dark .q-hint b,body.dark .q-ans b{color:#8fd8ff}
+body.dark .tag,body.dark .s-tag{background:rgba(24,70,120,.55);color:#9fe0ff}
+body.dark .s-note{color:#7fa8d0}
+body.dark .codebox{border-color:rgba(70,150,230,.3)}
+body.dark .foot{background:transparent}
+
+body.dark .practice{background:linear-gradient(180deg,rgba(10,22,40,.86),rgba(6,14,26,.9));
+  border:1px solid rgba(72,150,230,.26);box-shadow:0 18px 46px rgba(0,0,0,.45)}
+body.dark .filter{background:transparent}
+body.dark pre.mini{background:rgba(3,10,20,.85);border:1px solid rgba(70,150,230,.3);color:#c8ecff}
+body.dark .q-text pre,body.dark .q-ans pre,body.dark .sample pre{color:#c8ecff}
+body.dark .opt span{color:#9dc0e8}
 </style>
 </head>
-<body>
+<body class="dark">
 
 <div id="progress"><span></span></div>
 
@@ -497,12 +682,12 @@ textarea.q-in{resize:vertical;height:auto;min-height:58px;padding:8px 12px;line-
   <canvas id="fx"></canvas>
   <div class="hero-inner">
     <p class="eyebrow">期末成果展示 · 电子作品</p>
-    <h1>C++ <em>1–3 级</em> 学习地图</h1>
-    <p class="lead">四个标签页：一级、二级、三级讲知识点，第四个是<b>练习题库</b>。48 道题可以按等级筛着做，每题下面都能直接写答案检查。</p>
+    <h1>C++ <em>1–5 级</em> 知识星图</h1>
+    <p class="lead">六个标签页：五个等级的知识讲解 + 一个练习题库。58 道题可以按等级筛着做，每题下面都能直接写答案检查；登录后进度存到云端，换台电脑也能接着做。</p>
     <div class="meta">
       <span class="chip">作者：<b>唐怀宇</b></span>
       <span class="chip">六年级 6 班</span>
-      <span class="chip">3 个等级 · 48 道练习</span>
+      <span class="chip">5 个等级 · 58 道练习</span>
       <span class="chip">2026 年 12 月 15 日提交</span>
     </div>
     <div class="ladder" aria-hidden="true">
@@ -528,7 +713,9 @@ textarea.q-in{resize:vertical;height:auto;min-height:58px;padding:8px 12px;line-
     <button class="tab active t1" data-tab="p1" role="tab" aria-selected="true"><i></i>一级 · 入门</button>
     <button class="tab t2" data-tab="p2" role="tab" aria-selected="false"><i></i>二级 · 数组与字符串</button>
     <button class="tab t3" data-tab="p3" role="tab" aria-selected="false"><i></i>三级 · 函数与算法</button>
-    <button class="tab t4" data-tab="px" role="tab" aria-selected="false"><i></i>练习 · 48 题题库</button>
+    <button class="tab t5" data-tab="p4" role="tab" aria-selected="false"><i></i>四级 · 指针与结构体</button>
+    <button class="tab t6" data-tab="p5" role="tab" aria-selected="false"><i></i>五级 · 类与 STL</button>
+    <button class="tab t4" data-tab="px" role="tab" aria-selected="false"><i></i>练习 · 58 题题库</button>
     <span class="tab-ind" id="tabInd"></span>
   </div>
 </nav>
@@ -541,7 +728,7 @@ textarea.q-in{resize:vertical;height:auto;min-height:58px;padding:8px 12px;line-
     <div class="lv-water">01</div>
     <p class="lv-kicker">Level 1 · 入门</p>
     <h2>一级：先把话说清楚</h2>
-    <p>这一级只解决一件事——让程序能读进来、算得对、说出去。六个知识点从骨架排到循环，全是后面两级的地基。</p>
+    <p>这一级只解决一件事——让程序能读进来、算得对、说出去。六个知识点从骨架排到循环，全是后面四级的地基。</p>
     <div class="lv-goals">
       <span>✓ 能写出完整的程序骨架</span>
       <span>✓ 会用 5 种基本类型</span>
@@ -589,7 +776,7 @@ textarea.q-in{resize:vertical;height:auto;min-height:58px;padding:8px 12px;line-
         <li><b>预处理</b>：<code>#include</code> 把 <code>iostream</code> 的内容“复制”到开头，等于先把工具箱搬过来。</li>
         <li><b>编译</b>：检查语法，把代码翻译成电脑能执行的指令；语法错就停在这一步。</li>
         <li><b>运行</b>：系统找到 <code>main</code>，从这里往下走。</li>
-        <li><b>执行 cout</code>：把文字送到屏幕，<code>endl</code> 负责换行。</li>
+        <li><b>执行 cout</b>：把文字送到屏幕，<code>endl</code> 负责换行。</li>
         <li><b>return 0</b>：告诉系统“我正常做完了”。</li>
       </ol>
       <h4 class="blk">容易写错的地方</h4>
@@ -1268,8 +1455,6 @@ textarea.q-in{resize:vertical;height:auto;min-height:58px;padding:8px 12px;line-
         <tr><td>对 list 用 L[i]</td><td>用迭代器，或改用 vector</td><td>链表不能按下标跳，只支持一个个走</td></tr>
         <tr><td>边遍历 map 边插新键</td><td>先收集，遍历完再改</td><td>插入可能让迭代器失效，程序乱掉</td></tr>
       </table>
-      <h4 class="blk">我的总结</h4>
-      <div class="note">数组是固定座位；vector 是会自动加座的排；set 是会自动去重、自动排好队的名单；map 是字典，按词查解释；stack 是一摞盘子，后放先拿；queue 是排队打饭，先来先走；list 是一串珠子，中间抽换方便，但没法直接数“第几颗”。做题前先问自己一句：这题要“查重”“按名字查”“后进先出”还是“随便插删”，容器就选出来了。</div>
     </div>
   </details>
 
@@ -1280,26 +1465,276 @@ textarea.q-in{resize:vertical;height:auto;min-height:58px;padding:8px 12px;line-
 </section>
 
 <!-- ==================== 练习题库 ==================== -->
+<!-- ==================== 四级 ==================== -->
+<section class="panel t5" id="p4" role="tabpanel">
+  <div class="lv-head reveal">
+    <div class="lv-water">04</div>
+    <p class="lv-kicker">Level 4 · 指针与结构体</p>
+    <h2>四级：看见内存，学会打包数据</h2>
+    <p>这一级开始碰“地址”。指针让你直接找到内存里的那个格子，引用是它的温和版本；结构体把几个相关的数据捆成一个整体，位运算则是在一个字节里做文章。</p>
+    <div class="lv-goals">
+      <span>✓ 会用 &amp; 和 *</span>
+      <span>✓ 会用引用修改实参</span>
+      <span>✓ 会定义结构体并排序</span>
+      <span>✓ 会写位运算</span>
+    </div>
+  </div>
+
+  <div class="quick">
+    <button data-open="s41"><b>4.1</b>指针与引用</button>
+    <button data-open="s42"><b>4.2</b>结构体与位运算</button>
+  </div>
+
+  <!-- 4.1 -->
+  <details class="acc" id="s41" open>
+    <summary><span class="s-tag">4.1</span><span class="s-title">指针与引用</span><span class="s-note">地址 · 解引用 · 别名</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <div class="tip"><b>一句话记住：</b>指针是“写着门牌号的纸条”，引用是“同一个人的外号”——一个要按门牌号找过去，一个直接就是本人。</div>
+      <h4 class="blk">知识介绍</h4>
+      <p>每个变量在内存里都有自己的位置，这个位置的编号叫<b>地址</b>。用 <code>&amp;a</code> 可以取出 a 的地址，把地址存进 <code>int *p</code> 里，p 就是<b>指针</b>；用 <code>*p</code> 表示“顺着这个地址找过去，操作那个格子”，叫<b>解引用</b>。</p>
+      <p><b>引用</b>写起来像 <code>int &amp;r = a;</code>，之后 r 就是 a 的另一个名字，改 r 等于改 a，不复制、不占新空间。函数参数写成引用，就能把改动带回主函数，比指针更安全。</p>
+      <h4 class="blk">语法速查</h4>
+      <table>
+        <tr><th style="width:42%">写法</th><th>说明</th></tr>
+        <tr><td>int a = 5; int *p = &amp;a;</td><td>p 里存的是 a 的地址</td></tr>
+        <tr><td>*p = 8;</td><td>顺着地址改那个格子，a 也变成 8</td></tr>
+        <tr><td>cout &lt;&lt; *p;</td><td>读那个格子里的值</td></tr>
+        <tr><td>int &amp;r = a;</td><td>r 是 a 的别名，必须初始化</td></tr>
+        <tr><td>void f(int &amp;x)</td><td>引用传参，函数里改 x 就是改实参</td></tr>
+        <tr><td>int *p = nullptr;</td><td>空指针，表示“还没指向任何东西”</td></tr>
+        <tr><td>a[i] 等价于 *(a + i)</td><td>数组名就是首元素地址</td></tr>
+      </table>
+      <h4 class="blk">示例代码</h4>
+      <div class="codebox">
+        <div class="codebox-bar"><div class="dots"><i></i><i></i><i></i></div><span class="ver">C++</span><button class="copy" type="button">复制</button></div>
+        <pre class="code" data-code="ptr"><code></code></pre>
+      </div>
+      <div class="samples">
+        <div class="sample"><h5>样例输入</h5><pre>3 9</pre></div>
+        <div class="sample"><h5>样例输出</h5><pre>9 3
+9 3</pre></div>
+      </div>
+      <h4 class="blk">程序执行过程</h4>
+      <ol class="steps">
+        <li>读入 a = 3、b = 9，两个地址不同的格子各存一个值。</li>
+        <li><code>swapPtr(&amp;a, &amp;b)</code> 把两个地址复制给形参 p、q，形参里装的是“门牌号”。</li>
+        <li>函数里 <code>*p</code> 顺着门牌号找到 a，暂存 3；<code>*p = *q</code> 把 9 写进 a 的格子。</li>
+        <li><code>*q = t</code> 把 3 写进 b 的格子——改的是主函数里那两个变量本身。</li>
+        <li>回到 main，再调用引用版本 <code>swapRef(a, b)</code>，r、s 是 a、b 的外号，同样是原地交换。</li>
+        <li>两次输出都是 <code>9 3</code>，说明两种写法都真的改到了原变量。</li>
+      </ol>
+      <h4 class="blk">容易写错的地方</h4>
+      <table class="err">
+        <tr><th style="width:28%">常见错误</th><th style="width:30%">正确做法</th><th>为什么</th></tr>
+        <tr><td>只声明 int *p; 就直接 *p = 5</td><td>先让 p 指向一个真实变量</td><td>野指针指向随机地址，写进去程序就崩</td></tr>
+        <tr><td>把 p 和 *p 混着用</td><td>p 是地址，*p 是那个值</td><td>cout &lt;&lt; p 打出来是一串地址，不是数据</td></tr>
+        <tr><td>引用写成 int &amp;r; 不初始化</td><td>int &amp;r = a; 定义时就绑好</td><td>引用必须一开始就指向某个变量</td></tr>
+        <tr><td>函数返回局部变量的地址</td><td>返回全局变量、static 或 new 出来的</td><td>局部变量出了函数就销毁，地址变野</td></tr>
+        <tr><td>以为数组名能自增 a++</td><td>用 int *p = a; p++;</td><td>数组名是常量地址，不能改</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <!-- 4.2 -->
+  <details class="acc" id="s42">
+    <summary><span class="s-tag">4.2</span><span class="s-title">结构体与位运算</span><span class="s-note">打包 · 比较 · 二进制</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <div class="tip"><b>一句话记住：</b>结构体把“一个东西的几项信息”装进一个盒子；位运算是在一个字节的 8 个格子里逐个开关。</div>
+      <h4 class="blk">知识介绍</h4>
+      <p>一个学生有姓名、分数、学号，如果各存一个数组，改起来要对三个下标；用<b>结构体</b>把它们捆在一起，一个 <code>Student s</code> 就代表完整的一条记录，写 <code>s.score</code> 就能取到分数。结构体还能放进数组，配合自定义比较规则一起排序。</p>
+      <p><b>位运算</b>直接把整数按二进制来操作：<code>&amp;</code> 与、<code>|</code> 或、<code>^</code> 异或、<code>~</code> 取反、<code>&lt;&lt;</code> 左移、<code>&gt;&gt;</code> 右移。判断奇偶用 <code>x &amp; 1</code>，左移 k 位等于乘 2 的 k 次方，状态压缩题全靠它。</p>
+      <h4 class="blk">语法速查</h4>
+      <table>
+        <tr><th style="width:44%">写法</th><th>说明</th></tr>
+        <tr><td>struct Student { string name; int score; };</td><td>定义结构体，结尾的分号不能丢</td></tr>
+        <tr><td>Student s = {"小明", 92};</td><td>按成员顺序初始化</td></tr>
+        <tr><td>s.score</td><td>用点号访问成员</td></tr>
+        <tr><td>Student a[10];</td><td>结构体数组，一条记录一个元素</td></tr>
+        <tr><td>sort(a, a + n, cmp)</td><td>cmp 自己写，按分数从高到低</td></tr>
+        <tr><td>x &amp; 1</td><td>1 是奇数，0 是偶数</td></tr>
+        <tr><td>x &lt;&lt; k / x &gt;&gt; k</td><td>左移 k 位乘 2^k，右移相当于整除 2^k</td></tr>
+      </table>
+      <h4 class="blk">示例代码</h4>
+      <div class="codebox">
+        <div class="codebox-bar"><div class="dots"><i></i><i></i><i></i></div><span class="ver">C++</span><button class="copy" type="button">复制</button></div>
+        <pre class="code" data-code="struct"><code></code></pre>
+      </div>
+      <div class="samples">
+        <div class="sample"><h5>样例输入</h5><pre>3
+xiaoming 92
+xiaohong 97
+xiaogang 85</pre></div>
+        <div class="sample"><h5>样例输出</h5><pre>xiaohong 97
+xiaoming 92
+xiaogang 85
+13 1 0 6</pre></div>
+      </div>
+      <h4 class="blk">程序执行过程</h4>
+      <ol class="steps">
+        <li>读入 n = 3，三个 Student 依次读进姓名和分数。</li>
+        <li><code>sort(a, a + n, cmp)</code> 反复比较两个元素：cmp 返回 <code>x.score &gt; y.score</code>，分数高的排前面。</li>
+        <li>排序结束后数组顺序变成 97、92、85，循环输出时就是样例里的三行。</li>
+        <li>位运算部分：<code>6 &lt;&lt; 1</code> 把二进制 110 左移成 1100，也就是 12；再和 1 做或，得到 13。</li>
+        <li><code>13 &amp; 1</code> 只看最后一位，是 1，说明奇数；<code>13 &gt;&gt; 1</code> 是 6，相当于除以 2 取整。</li>
+      </ol>
+      <h4 class="blk">容易写错的地方</h4>
+      <table class="err">
+        <tr><th style="width:28%">常见错误</th><th style="width:30%">正确做法</th><th>为什么</th></tr>
+        <tr><td>结构体定义完忘了分号</td><td>右大括号后面加分号</td><td>少了它就是语法错误，报错行常在下一行</td></tr>
+        <tr><td>以为 sort 会自动按分数排</td><td>写 cmp，或重载小于号</td><td>默认只认“小于”，不知道怎么比两条记录</td></tr>
+        <tr><td>把 ^ 当成乘方</td><td>乘方用 pow 或自己循环乘</td><td>^ 是按位异或，2^3 得到的是 1</td></tr>
+        <tr><td>移位位数写成变量却超范围</td><td>保证 0 ≤ k &lt; 32</td><td>移超了是未定义行为，结果不可预测</td></tr>
+        <tr><td>比较函数返回 &lt;= 而不是 &lt;</td><td>严格小于，相等返回 false</td><td>违反严格弱序，sort 可能越界崩溃</td></tr>
+      </table>
+    </div>
+  </details>
+</section>
+
+
+
+<!-- ==================== 五级 ==================== -->
+<section class="panel t6" id="p5" role="tabpanel">
+  <div class="lv-head reveal">
+    <div class="lv-water">05</div>
+    <p class="lv-kicker">Level 5 · 类与 STL</p>
+    <h2>五级：把数据和功能装进对象</h2>
+    <p>最后一层是“组织”。类把数据和操作绑在一起，文件让程序能记住结果，STL 的进阶工具（pair、优先队列、字符串函数）让复杂题目变简单。</p>
+    <div class="lv-goals">
+      <span>✓ 会写类和成员函数</span>
+      <span>✓ 会用构造函数</span>
+      <span>✓ 会读写文件</span>
+      <span>✓ 会用 pair / priority_queue</span>
+    </div>
+  </div>
+
+  <div class="quick">
+    <button data-open="s51"><b>5.1</b>类与对象</button>
+    <button data-open="s52"><b>5.2</b>文件与 STL 进阶</button>
+  </div>
+
+  <!-- 5.1 -->
+  <details class="acc" id="s51" open>
+    <summary><span class="s-tag">5.1</span><span class="s-title">类与对象</span><span class="s-note">封装 · 构造 · 成员函数</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <div class="tip"><b>一句话记住：</b>结构体只是“装数据的盒子”，类还能把“怎么操作这些数据”一起装进去，并且可以锁上盖子。</div>
+      <h4 class="blk">知识介绍</h4>
+      <p><b>类</b>是一种自定义类型：里面既有<b>成员变量</b>（数据），也有<b>成员函数</b>（能对这些数据做的事）。用类创建出来的个体叫<b>对象</b>，比如 <code>Counter c;</code> 就是造了一个计数器。</p>
+      <p><b>public</b> 后面的成员外面能直接用；<b>private</b> 后面的只有类自己能用，外面只能通过公开的函数间接操作——这就是<b>封装</b>，好处是别人不会乱改你的数据。<b>构造函数</b>名字和类名一样、没有返回类型，对象一创建就自动执行，用来给成员设初值。</p>
+      <h4 class="blk">语法速查</h4>
+      <table>
+        <tr><th style="width:44%">写法</th><th>说明</th></tr>
+        <tr><td>class Counter { ... };</td><td>定义类，结尾同样要有分号</td></tr>
+        <tr><td>private: int n;</td><td>私有成员，外部不能直接访问</td></tr>
+        <tr><td>public: void add(int k)</td><td>公开的成员函数，外部可以调用</td></tr>
+        <tr><td>Counter() : n(0) { }</td><td>构造函数，用初始化列表给 n 赋 0</td></tr>
+        <tr><td>Counter c;</td><td>创建对象，构造函数自动执行</td></tr>
+        <tr><td>c.add(5); c.get()</td><td>用点号调用成员函数</td></tr>
+      </table>
+      <h4 class="blk">示例代码</h4>
+      <div class="codebox">
+        <div class="codebox-bar"><div class="dots"><i></i><i></i><i></i></div><span class="ver">C++</span><button class="copy" type="button">复制</button></div>
+        <pre class="code" data-code="cls"><code></code></pre>
+      </div>
+      <div class="samples">
+        <div class="sample"><h5>样例输入</h5><pre>5
+1 2 3 4 5</pre></div>
+        <div class="sample"><h5>样例输出</h5><pre>15
+3</pre></div>
+      </div>
+      <h4 class="blk">程序执行过程</h4>
+      <ol class="steps">
+        <li><code>Counter c;</code> 创建对象，构造函数把 sum 和 cnt 都设成 0。</li>
+        <li>循环读入 5 个数，每读一个就调用 <code>c.add(x)</code>，函数内部把 sum 累加、cnt 加一。</li>
+        <li>外部代码根本碰不到 sum 和 cnt，只能通过 add 和 get 来用，这就是封装。</li>
+        <li>最后 <code>c.get()</code> 返回 15，<code>c.count()</code> 返回 3（这里取的是大于 2 的个数），两个结果分别输出。</li>
+      </ol>
+      <h4 class="blk">容易写错的地方</h4>
+      <table class="err">
+        <tr><th style="width:28%">常见错误</th><th style="width:30%">正确做法</th><th>为什么</th></tr>
+        <tr><td>没写 public: 就想在 main 里访问成员</td><td>把要用的成员放到 public 下</td><td>class 默认全是 private，外部完全看不见</td></tr>
+        <tr><td>构造函数写了返回类型</td><td>只写类名加括号</td><td>构造函数没有返回值，写了就变成普通函数</td></tr>
+        <tr><td>类定义完漏分号</td><td>右大括号后加 ;</td><td>这是最常见的编译错误之一</td></tr>
+        <tr><td>成员函数里直接写 n，忘了 this</td><td>c.add(...) 用对象调用</td><td>成员函数属于某个对象，要用对象来调</td></tr>
+        <tr><td>在类里定义成员时用 cin 读</td><td>读数据放到 main 或单独的 input 函数</td><td>类定义只是模板，不该做输入输出</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <!-- 5.2 -->
+  <details class="acc" id="s52">
+    <summary><span class="s-tag">5.2</span><span class="s-title">文件与 STL 进阶</span><span class="s-note">ifstream · pair · 优先队列</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <div class="tip"><b>一句话记住：</b>文件让程序“记得住”，pair 帮你把两个值捆一起，priority_queue 永远把最大的放在最上面。</div>
+      <h4 class="blk">知识介绍</h4>
+      <p>程序跑完内存就清空，想留下结果要写进<b>文件</b>。<code>ofstream</code> 负责写，<code>ifstream</code> 负责读，用法和 cin、cout 几乎一样，只是要先 <code>#include &lt;fstream&gt;</code>，并且检查文件有没有打开成功。</p>
+      <p>STL 里还有几个好用的工具：<b>pair</b> 把两个值合成一个整体，排序时先比 first 再比 second；<b>priority_queue</b> 是优先队列，默认每次取出的都是最大值；<b>string</b> 自带 <code>substr</code>、<code>find</code>、<code>length</code> 这些函数，处理文本比字符数组省事得多。</p>
+      <h4 class="blk">语法速查</h4>
+      <table>
+        <tr><th style="width:44%">写法</th><th>说明</th></tr>
+        <tr><td>ifstream fin("in.txt");</td><td>打开文件读，记得判 fin.is_open()</td></tr>
+        <tr><td>ofstream fout("out.txt");</td><td>打开文件写，没有就新建</td></tr>
+        <tr><td>fin &gt;&gt; x; fout &lt;&lt; x;</td><td>和 cin / cout 一样的用法</td></tr>
+        <tr><td>pair&lt;int,int&gt; p = {3, 5};</td><td>p.first 是 3，p.second 是 5</td></tr>
+        <tr><td>priority_queue&lt;int&gt; q;</td><td>默认大顶堆，q.top() 是最大值</td></tr>
+        <tr><td>s.substr(1, 3)</td><td>从下标 1 开始取 3 个字符</td></tr>
+        <tr><td>s.find("ab")</td><td>找不到返回 string::npos</td></tr>
+      </table>
+      <h4 class="blk">示例代码</h4>
+      <div class="codebox">
+        <div class="codebox-bar"><div class="dots"><i></i><i></i><i></i></div><span class="ver">C++</span><button class="copy" type="button">复制</button></div>
+        <pre class="code" data-code="file"><code></code></pre>
+      </div>
+      <div class="samples">
+        <div class="sample"><h5>样例输出</h5><pre>最大值：97 来自 xiaohong
+词：hello 长度 5 截取 ell</pre></div>
+      </div>
+      <h4 class="blk">程序执行过程</h4>
+      <ol class="steps">
+        <li>用 ofstream 把三条记录写进 score.txt，关闭文件——写完必须关，否则内容可能还在缓冲区里。</li>
+        <li>用 ifstream 重新打开同一个文件，一条条读回姓名和分数，装进结构体数组。</li>
+        <li>把每个分数推进 priority_queue，队列里始终只把最大的放到 top。</li>
+        <li>最后取 q.top() 得到 97，再遍历一遍数组找出是谁，输出“最大值 + 姓名”。</li>
+        <li>string 部分：<code>s.substr(1, 3)</code> 从第 1 个字符开始取 3 个，得到 ell。</li>
+      </ol>
+      <h4 class="blk">容易写错的地方</h4>
+      <table class="err">
+        <tr><th style="width:28%">常见错误</th><th style="width:30%">正确做法</th><th>为什么</th></tr>
+        <tr><td>打开文件后不判断是否成功</td><td>if (!fin.is_open()) return 0;</td><td>路径错了后面读到的全是空值</td></tr>
+        <tr><td>用 cin 读完整行后再用 getline</td><td>中间加一次 getchar() 吃掉换行</td><td>cin 把换行留在缓冲区，getline 会读到空行</td></tr>
+        <tr><td>以为 priority_queue 是小顶堆</td><td>要小顶堆写 greater&lt;int&gt;</td><td>默认按“大”优先</td></tr>
+        <tr><td>substr 第二个参数当成结束下标</td><td>它是“取几个字符”</td><td>含义不同，取出来长度会错</td></tr>
+        <tr><td>写完文件不 close</td><td>作用域结束或显式 close()</td><td>缓冲区没落盘，文件可能是空的</td></tr>
+      </table>
+    </div>
+  </details>
+</section>
+
+
+
 <section class="panel t4" id="px" role="tabpanel">
   <div class="lv-head reveal">
     <div class="lv-water">Q</div>
     <p class="lv-kicker">Question Bank · 题库</p>
-    <h2>练习题库：48 道题，按等级挑着做</h2>
-    <p>练习从三个等级里独立出来放在这里。上面的按钮可以按等级筛选：填空和阅读题考“看得懂”，编程题考“写得出”。每题下面都有一个答题框，写完点「检查答案」；同一题答错 3 次会自动把答案摊开（这个开关在下面筛选栏最右边）。答对或点「标记完成」都会记进进度。</p>
+    <h2>练习题库：58 道题，按等级挑着做</h2>
+    <p>练习从五个等级里独立抽出来放在这里。上面的按钮可以按等级筛选：填空和阅读题考“看得懂”，编程题考“写得出”。每题下面都有一个答题框，写完点「检查答案」；同一题答错 3 次会自动把答案摊开（这个开关在下面筛选栏最右边）。答对或点「标记完成」都会记进进度。</p>
     <div class="lv-goals">
       <span>一级 15 题 · 基础</span>
       <span>二级 15 题 · 数组</span>
       <span>三级 15 题 · 算法</span>
+      <span>四级 5 题 · 指针</span>
+      <span>五级 5 题 · 类与 STL</span>
     </div>
   </div>
 
   <div class="filter" id="filters">
-    <button class="fbtn on" type="button" data-f="all">全部<b class="fc">0/48</b></button>
+    <button class="fbtn on" type="button" data-f="all">全部<b class="fc">0/58</b></button>
     <button class="fbtn" type="button" data-f="1">一级<b class="fc">0/15</b></button>
     <button class="fbtn" type="button" data-f="2">二级<b class="fc">0/15</b></button>
     <button class="fbtn" type="button" data-f="3">三级<b class="fc">0/18</b></button>
+    <button class="fbtn" type="button" data-f="4">四级<b class="fc">0/5</b></button>
+    <button class="fbtn" type="button" data-f="5">五级<b class="fc">0/5</b></button>
     <label class="opt"><input type="checkbox" id="autoAns" checked><span>答错 3 次自动显示答案</span></label>
-    <span class="f-count" id="bankCount">已完成 0 / 48</span>
+    <span class="f-count" id="bankCount">已完成 0 / 58</span>
   </div>
 
   <div class="practice bank" id="bank">
@@ -2318,6 +2753,207 @@ add(a);</pre>
         <div class="q-ans">输出 <b>32</b>。top() 先看到栈顶 3，pop() 把它弹掉，栈顶就变成 2，所以第二次输出 2，连起来是 32。</div>
       </div>
     </div>
+
+    <div class="q-card" data-lv="4" data-ok="8">
+      <div class="q-top"><span class="qlv">L4</span><span class="qtype">阅读程序</span><span class="qno">第 49 题</span></div>
+      <p class="q-text">下面这段程序输出什么？<br><code>int a = 5;</code><br><code>int *p = &amp;a;</code><br><code>*p = 8;</code><br><code>cout &lt;&lt; a;</code></p>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">p 存的是 a 的地址，*p 就是 a 本身。</div>
+        <div class="q-ans">输出 <b>8</b>。<code>*p = 8</code> 顺着地址改的是 a 那个格子，所以 a 从 5 变成 8。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="4" data-ok="6">
+      <div class="q-top"><span class="qlv">L4</span><span class="qtype">阅读程序</span><span class="qno">第 50 题</span></div>
+      <p class="q-text">下面这段程序输出什么？<br><code>void f(int &amp;x) { x *= 2; }</code><br><code>int a = 3;</code><br><code>f(a);</code><br><code>cout &lt;&lt; a;</code></p>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">参数是引用，改的是外面那个 a，不是副本。</div>
+        <div class="q-ans">输出 <b>6</b>。x 是 a 的别名，x *= 2 等于 a *= 2。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="4" data-ok="3">
+      <div class="q-top"><span class="qlv">L4</span><span class="qtype">阅读程序</span><span class="qno">第 51 题</span></div>
+      <p class="q-text">下面这段程序输出什么？<br><code>int a[5] = {1, 2, 3, 4, 5};</code><br><code>int *p = a;</code><br><code>cout &lt;&lt; *(p + 2);</code></p>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">p 指向 a[0]，往后挪 2 格就是 a[2]。</div>
+        <div class="q-ans">输出 <b>3</b>。<code>*(p + 2)</code> 等价于 <code>a[2]</code>，下标从 0 开始数。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="4" data-ok="18">
+      <div class="q-top"><span class="qlv">L4</span><span class="qtype">阅读程序</span><span class="qno">第 52 题</span></div>
+      <p class="q-text">下面这段程序输出什么？<br><code>cout &lt;&lt; (7 &amp; 1);</code><br><code>cout &lt;&lt; (1 &lt;&lt; 3);</code></p>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果（两个数字连着写）" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">7 &amp; 1 只看最后一位；1 &lt;&lt; 3 是 2 的 3 次方。</div>
+        <div class="q-ans">输出 <b>18</b>。7 是奇数所以 7 &amp; 1 = 1；1 &lt;&lt; 3 = 8；两个数字连着打出来就是 18。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="4" data-kw="struct|Point">
+      <div class="q-top"><span class="qlv">L4</span><span class="qtype">编程</span><span class="qno">第 53 题</span></div>
+      <p class="q-text">定义一个结构体 <code>Point</code>，包含两个 int 成员 <code>x</code>、<code>y</code>，再在 main 里创建一个变量并给 x 赋 3、y 赋 4。</p>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="写出关键代码（检查会看关键字）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">结构体定义以分号结尾，创建变量后可以用 {3, 4} 初始化。</div>
+        <div class="q-ans">参考代码：
+          <pre class="mini">struct Point {
+    int x, y;
+};
+
+int main() {
+    Point p = {3, 4};
+    return 0;
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="5" data-ok="2">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">阅读程序</span><span class="qno">第 54 题</span></div>
+      <p class="q-text">下面这段程序输出什么？<br><code>class A {</code><br><code>&nbsp;&nbsp;int n;</code><br><code>public:</code><br><code>&nbsp;&nbsp;A() : n(0) {}</code><br><code>&nbsp;&nbsp;void inc() { n++; }</code><br><code>&nbsp;&nbsp;int get() { return n; }</code><br><code>};</code><br><code>A a; a.inc(); a.inc();</code><br><code>cout &lt;&lt; a.get();</code></p>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">构造函数把 n 设成 0，inc 调了两次。</div>
+        <div class="q-ans">输出 <b>2</b>。每次 inc 让 n 加 1，调两次就是 2。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="5" data-ok="ell">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">阅读程序</span><span class="qno">第 55 题</span></div>
+      <p class="q-text">下面这段程序输出什么？<br><code>string s = "hello";</code><br><code>cout &lt;&lt; s.substr(1, 3);</code></p>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出内容" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">第一个参数是开始下标，第二个是“取几个字符”。</div>
+        <div class="q-ans">输出 <b>ell</b>。下标 1 是 e，往后取 3 个：e、l、l。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="5" data-ok="9">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">阅读程序</span><span class="qno">第 56 题</span></div>
+      <p class="q-text">下面这段程序输出什么？<br><code>priority_queue&lt;int&gt; q;</code><br><code>q.push(3); q.push(9); q.push(5);</code><br><code>cout &lt;&lt; q.top();</code></p>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">默认是大顶堆，top 永远给最大值。</div>
+        <div class="q-ans">输出 <b>9</b>。压进去的三个数里 9 最大，所以 q.top() 是 9。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="5" data-kw="ofstream|close">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">编程</span><span class="qno">第 57 题</span></div>
+      <p class="q-text">用 <code>ofstream</code> 打开 <code>out.txt</code>，往里面写一行 <code>hello</code>，然后正确关闭文件。</p>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="写出关键代码（检查会看关键字）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">写文件用 ofstream，用完一定要 close()。</div>
+        <div class="q-ans">参考代码：
+          <pre class="mini">ofstream fout("out.txt");
+fout << "hello" << endl;
+fout.close();</pre></div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="5" data-ok="1">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">阅读程序</span><span class="qno">第 58 题</span></div>
+      <p class="q-text">下面这段程序输出什么？<br><code>pair&lt;int, int&gt; p = {3, 5};</code><br><code>pair&lt;int, int&gt; q = {3, 4};</code><br><code>cout &lt;&lt; (q &lt; p);</code></p>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">pair 先比 first，first 相同再比 second。</div>
+        <div class="q-ans">输出 <b>1</b>。两个 first 都是 3，接着比 second：4 &lt; 5，所以 q &lt; p 成立，输出 1。</div>
+      </div>
+    </div>
   </div>
 
   <div class="pager">
@@ -2381,8 +3017,8 @@ add(a);</pre>
   <section class="level lv3" id="sum">
     <div class="lv-head reveal">
       <div class="lv-water">05</div>
-      <p class="lv-kicker">Appendix · 我的收获</p>
-      <h2>附录二：我的总结</h2>
+      <p class="lv-kicker">Appendix · 收获与展示</p>
+      <h2>附录二：我的收获与展示稿</h2>
       <p>唐怀宇 · 六年级 6 班 —— 学完 1 到 3 级，我最大的感受和三件还没弄明白的事。</p>
     </div>
     <div class="sub reveal">
@@ -2407,7 +3043,7 @@ add(a);</pre>
 
       <h4 class="blk">展示时的一分钟讲解稿</h4>
       <p class="note">
-        “大家好，我是六年级 6 班的唐怀宇。我把学过的 C++ 内容按等级做成了三个标签页，点一下就能切换：一级讲程序骨架、变量、输入输出、运算符、分支和循环，二级讲数组、字符串和双重循环，三级讲函数、二维数组和几个简单算法。<br>
+        “大家好，我是六年级 6 班的唐怀宇。我把学过的 C++ 内容按等级做成了五个标签页，点一下就能切换：一级讲程序骨架、变量、输入输出、运算符、分支和循环，二级讲数组、字符串和双重循环，三级讲函数、二维数组和几个简单算法。<br>
         每个知识点都可以折叠展开，里面按同一顺序讲：介绍、语法、代码、样例输入输出、执行过程、容易写错的地方。每个等级我还配了 5 道练习，有填空、阅读程序、编程题，点「看提示」和「看答案」就能对照。<br>
         我最想分享的是循环那一节：输入一个 n，就能一步步看到 sum 怎么变。因为我觉得循环最难的不是语法，而是‘第几轮、变量变成了多少’这种过程感。<br>
         做完这个页面，我发现很多错误其实是同一类：下标从 0 开始、整数除法、边界差一位。把坑集中写成一张表，比零散地记有用得多。”
@@ -2421,16 +3057,174 @@ add(a);</pre>
 
 </div><!-- /stage -->
 
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="hud" aria-hidden="true"></div>
+
+<div class="clouddock" id="cloudDock">
+  <span class="dot" id="cloudDot"></span>
+  <span class="who" id="cloudWho">本地模式</span>
+  <button type="button" id="cloudBtn">登录 / 注册</button>
+</div>
+
+<div class="auth-mask" id="authMask" hidden>
+  <div class="auth-card">
+    <button class="auth-x" type="button" id="authClose" aria-label="关闭">×</button>
+    <h3>C++ 云端学习档案</h3>
+    <p class="sub2">CLOUD:// cpp-lexicon · 免费注册 · 进度自动同步</p>
+    <div id="authForm">
+      <div class="auth-tabs">
+        <button type="button" data-mode="signup" class="on">注册</button>
+        <button type="button" data-mode="login">登录</button>
+      </div>
+      <label for="authEmail">邮箱</label>
+      <input id="authEmail" type="email" autocomplete="username" placeholder="you@example.com">
+      <label for="authPass">密码（至少 6 位）</label>
+      <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••">
+      <button class="auth-go" type="button" id="authGo">创建账号并同步</button>
+      <p class="auth-msg" id="authMsg"></p>
+    </div>
+    <div id="authSetup" hidden>
+      <p class="auth-setup">
+        云端后端还没接上。三步就能开：<br>
+        1. 打开 <code>supabase.com</code>，用邮箱注册，新建一个免费项目；<br>
+        2. 项目里 Settings → API，复制 <code>Project URL</code> 和 <code>anon public</code> 两个值；<br>
+        3. 回到这里把两个值填进页面顶部的 <code>CLOUD</code> 配置（或直接发给我，我来接）。<br>
+        接好后这个按钮就会变成真正的注册 / 登录，进度存在云端，换电脑也能接着做。
+      </p>
+    </div>
+  </div>
+</div>
+
 <button id="totop" type="button" aria-label="回到顶部">↑</button>
 
 <footer class="foot">
-  <p><b>期末成果展示 · 电子作品</b> ｜ 唐怀宇 · 六年级 6 班 ｜ 主题：C++ 1–3 级核心知识讲解</p>
+  <p><b>期末成果展示 · 电子作品</b> ｜ 唐怀宇 · 六年级 6 班 ｜ 主题：C++ 1–5 级核心知识讲解</p>
   <p>页面结构、示例代码、练习题与错题整理由我本人完成，排版借助工具检查；引用内容来自课堂讲义与公开资料。</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <script>
 /* ================= 代码内容 ================= */
 var CODE = {
+ptr: `#include <iostream>
+using namespace std;
+
+// 指针版本：p、q 里存的是地址
+void swapPtr(int *p, int *q) {
+    int t = *p;      // 顺着 p 找到那个格子，取出值
+    *p = *q;
+    *q = t;
+}
+
+// 引用版本：r、s 就是外面那两个变量本身
+void swapRef(int &r, int &s) {
+    int t = r;
+    r = s;
+    s = t;
+}
+
+int main() {
+    int a = 3, b = 9;
+    swapPtr(&a, &b);   // 传地址进去
+    cout << a << " " << b << endl;
+    swapRef(a, b);     // 传变量本身，不写 &
+    cout << a << " " << b << endl;
+    return 0;
+}`,
+struct: `#include <iostream>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+struct Student {
+    string name;
+    int score;
+};                     // 这个分号不能少
+
+bool cmp(Student x, Student y) {
+    return x.score > y.score;   // 分数高的排前面
+}
+
+int main() {
+    int n;
+    cin >> n;
+    Student a[105];
+    for (int i = 0; i < n; i++) cin >> a[i].name >> a[i].score;
+
+    sort(a, a + n, cmp);
+    for (int i = 0; i < n; i++)
+        cout << a[i].name << " " << a[i].score << endl;
+
+    int x = 6;
+    cout << (x << 1 | 1) << " ";   // 左移一位再或 1
+    cout << (13 & 1) << " ";       // 只看最后一位
+    cout << (13 >> 1) << endl;     // 右移一位
+    return 0;
+}`,
+cls: `#include <iostream>
+using namespace std;
+
+class Counter {
+private:                 // 外面碰不到这两个成员
+    int sum;
+    int cnt;
+public:
+    Counter() : sum(0), cnt(0) { }   // 构造函数，自动执行
+
+    void add(int x) {                 // 公开的操作接口
+        sum += x;
+        cnt++;
+    }
+    int get() { return sum; }
+    int count() { return cnt; }
+};
+
+int main() {
+    int n;
+    cin >> n;
+    Counter c;             // 创建对象，构造函数把成员清零
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        c.add(x);
+    }
+    cout << c.get() << endl;
+    cout << c.count() << endl;
+    return 0;
+}`,
+file: `#include <iostream>
+#include <fstream>
+#include <string>
+#include <queue>
+using namespace std;
+
+struct Student { string name; int score; };
+
+int main() {
+    Student a[3] = {{"xiaoming", 92}, {"xiaohong", 97}, {"xiaogang", 85}};
+
+    ofstream fout("score.txt");           // 写文件
+    for (int i = 0; i < 3; i++)
+        fout << a[i].name << " " << a[i].score << endl;
+    fout.close();                          // 关掉才真正落盘
+
+    ifstream fin("score.txt");             // 读回来
+    if (!fin.is_open()) return 0;
+    string name;
+    int score;
+    priority_queue<int> q;                 // 默认大顶堆
+    while (fin >> name >> score) q.push(score);
+    fin.close();
+
+    int best = q.top();
+    for (int i = 0; i < 3; i++)
+        if (a[i].score == best) cout << "最大值：" << best << " 来自 " << a[i].name << endl;
+
+    string s = "hello";
+    cout << "词：" << s << " 长度 " << s.length() << " 截取 " << s.substr(1, 3) << endl;
+    return 0;
+}`,
 stlset: `#include <iostream>
 #include <set>
 #include <map>
@@ -3372,6 +4166,213 @@ document.addEventListener('click', function(e){
     var b = t.closest('.q-card') && t.closest('.q-card').querySelector('[data-act="check"]');
     if (b) b.click();
   });
+})();
+
+
+/* ================= 星野背景 ================= */
+(function(){
+  var cv = document.getElementById('stars');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, ps = [];
+  function build(){
+    W = cv.width = Math.floor(innerWidth * dpr);
+    H = cv.height = Math.floor(innerHeight * dpr);
+    ps.length = 0;
+    var n = Math.min(140, Math.floor(innerWidth / 9));
+    for (var i = 0; i < n; i++) {
+      ps.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: (Math.random() * 1.3 + .3) * dpr,
+        s: (Math.random() * .22 + .05) * dpr,
+        a: Math.random() * .55 + .18,
+        tw: Math.random() * 6.28
+      });
+    }
+  }
+  function draw(t){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      p.y += p.s; p.tw += 0.02;
+      if (p.y > H) { p.y = -4; p.x = Math.random() * W; }
+      var al = p.a + Math.sin(p.tw) * 0.14;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, 6.283);
+      ctx.fillStyle = 'rgba(150,215,255,' + (al > 0 ? al : 0) + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  build(); draw(0);
+  var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 220); });
+})();
+
+/* ================= 账户与云端档案 ================= */
+var CLOUD = {
+  url: '',            /* ← 填 Supabase 项目 URL */
+  key: ''             /* ← 填 anon public key */
+};
+
+(function(){
+  var dock = document.getElementById('cloudDock');
+  var dot = document.getElementById('cloudDot');
+  var who = document.getElementById('cloudWho');
+  var btn = document.getElementById('cloudBtn');
+  var mask = document.getElementById('authMask');
+  var form = document.getElementById('authForm');
+  var setup = document.getElementById('authSetup');
+  var email = document.getElementById('authEmail');
+  var pass = document.getElementById('authPass');
+  var go = document.getElementById('authGo');
+  var msg = document.getElementById('authMsg');
+  var mode = 'signup';
+  var sb = null, user = null, saving = false, lastSig = '';
+
+  function configured(){ return !!(CLOUD.url && CLOUD.key && window.supabase && window.supabase.createClient); }
+
+  try {
+    if (configured()) sb = window.supabase.createClient(CLOUD.url, CLOUD.key);
+  } catch (e) { sb = null; }
+
+  function say(t, ok){
+    msg.textContent = t || '';
+    msg.className = 'auth-msg' + (ok ? ' ok' : '');
+  }
+
+  function openMask(){
+    mask.hidden = false;
+    if (sb) { form.hidden = false; setup.hidden = true; email.focus(); }
+    else { form.hidden = true; setup.hidden = false; }
+  }
+  function closeMask(){ mask.hidden = true; }
+
+  btn.addEventListener('click', function(){
+    if (user) { signOut(); } else { openMask(); }
+  });
+  document.getElementById('authClose').addEventListener('click', closeMask);
+  mask.addEventListener('click', function(e){ if (e.target === mask) closeMask(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(b){
+    b.addEventListener('click', function(){
+      mode = b.getAttribute('data-mode');
+      Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(x){
+        x.classList.toggle('on', x === b);
+      });
+      go.textContent = mode === 'signup' ? '创建账号并同步' : '登录并拉取进度';
+      say('');
+    });
+  });
+
+  function cards(){ return document.querySelectorAll('#bank .q-card'); }
+
+  function snapshot(){
+    var list = cards(), done = [], ans = {};
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].classList.contains('done')) done.push(i);
+      var inp = list[i].querySelector('.q-in');
+      if (inp && inp.value) ans[i] = inp.value.slice(0, 60);
+    }
+    return { v: 1, at: Date.now(), done: done, ans: ans };
+  }
+
+  function apply(data){
+    if (!data) return;
+    var list = cards();
+    for (var i = 0; i < list.length; i++) list[i].classList.remove('done');
+    (data.done || []).forEach(function(i){
+      if (list[i]) {
+        list[i].classList.add('done');
+        var b = list[i].querySelector('[data-act="done"]');
+        if (b) { b.textContent = '已完成'; b.classList.add('ok'); }
+      }
+    });
+    if (data.ans) Object.keys(data.ans).forEach(function(k){
+      var c = list[k]; if (!c) return;
+      var inp = c.querySelector('.q-in');
+      if (inp && !inp.value) inp.value = data.ans[k];
+    });
+    if (window.updateChips) window.updateChips();
+  }
+
+  function paint(){
+    if (!sb) { who.textContent = '本地模式'; dot.classList.remove('on'); btn.textContent = '登录 / 注册'; return; }
+    if (user) {
+      var name = (user.email || '').split('@')[0] || '同学';
+      who.textContent = name;
+      dot.classList.add('on');
+      btn.textContent = '退出';
+      btn.classList.add('ghost');
+    } else {
+      who.textContent = '未登录 · 本地存档';
+      dot.classList.remove('on');
+      btn.textContent = '登录 / 注册';
+      btn.classList.remove('ghost');
+    }
+  }
+
+  function pull(){
+    if (!user) return;
+    sb.auth.getUser().then(function(r){
+      var meta = (r && r.data && r.data.user && r.data.user.user_metadata) || {};
+      apply(meta.cpp_progress);
+      lastSig = JSON.stringify(snapshot().done);
+    });
+  }
+
+  function push(){
+    if (!user || saving) return;
+    var snap = snapshot();
+    var sig = JSON.stringify(snap.done) + '|' + Object.keys(snap.ans).length;
+    if (sig === lastSig) return;
+    saving = true; lastSig = sig;
+    sb.auth.updateUser({ data: { cpp_progress: snap } }).then(function(r){
+      saving = false;
+      if (r && r.error) say('同步失败：' + r.error.message);
+    }).catch(function(){ saving = false; });
+  }
+
+  function signOut(){
+    if (!sb) return;
+    sb.auth.signOut().then(function(){ user = null; paint(); say(''); });
+  }
+
+  go.addEventListener('click', function(){
+    if (!sb) { openMask(); return; }
+    var e = (email.value || '').trim(), p = (pass.value || '').trim();
+    if (!e || p.length < 6) { say('邮箱要填，密码至少 6 位'); return; }
+    go.disabled = true; say('连接中…');
+    var job = mode === 'signup'
+      ? sb.auth.signUp({ email: e, password: p })
+      : sb.auth.signInWithPassword({ email: e, password: p });
+    job.then(function(r){
+      go.disabled = false;
+      if (r.error) { say(r.error.message); return; }
+      if (mode === 'signup' && r.data && r.data.session === null) {
+        say('注册成功，请去邮箱点确认链接后再登录', true); return;
+      }
+      user = r.data.user || (r.data.session && r.data.session.user) || null;
+      paint(); closeMask(); say('');
+      pull();
+    }).catch(function(err){
+      go.disabled = false; say('出错了：' + (err.message || err));
+    });
+  });
+
+  if (sb) {
+    sb.auth.getSession().then(function(r){
+      user = r && r.data && r.data.session ? r.data.session.user : null;
+      paint(); if (user) pull();
+    });
+    sb.auth.onAuthStateChange(function(ev, session){
+      user = session ? session.user : null; paint();
+      if (user) pull();
+    });
+    setInterval(push, 2500);
+    addEventListener('beforeunload', function(){ if (user) push(); });
+  }
+  paint();
 })();
 
 </script>
