@@ -811,6 +811,64 @@ body.work-open{overflow:hidden}
 .gal-btns button:hover{color:#eafaff;border-color:rgba(63,225,255,.7)}
 .gal-btns button.pri{color:#04121f;background:linear-gradient(120deg,#6fe7ff,#8fb6ff);border:0;font-weight:700}
 
+
+.ed-hdr{font-size:11px;font-family:var(--font-mono);color:#7ff0b0;border:1px solid rgba(90,230,180,.3);
+  background:rgba(6,40,32,.55);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.ed-hdr[hidden]{display:none}
+/* 我的头文件 */
+.hdr-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:0 4px 12px}
+.hdr-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.hdr-h{margin:0;font-size:15px;color:#e9f8ff;letter-spacing:.04em;font-weight:600}
+.hdr-count{font-family:var(--font-mono);font-size:11.5px;color:#7fa8d0;font-weight:400;margin-left:6px}
+.hdr-sub{margin:6px 0 0;font-size:12.6px;line-height:1.8;color:#8fb4d8;max-width:640px}
+.hdr-sub b{color:#9fe8ff}
+.hdr-up{font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  color:#04121f;background:linear-gradient(120deg,#6fe7ff,#8fb6ff);border:0;box-shadow:0 0 18px rgba(80,210,255,.3)}
+.hdr-up:hover{filter:brightness(1.08)}
+.hdr-repo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;
+  border:1px solid rgba(63,225,255,.2);background:rgba(8,22,38,.7)}
+.hdr-repo-t{font-family:var(--font-mono);font-size:11px;color:#04121f;background:linear-gradient(120deg,#9fe8ff,#c9d8ff);
+  padding:3px 8px;border-radius:5px;font-weight:700;letter-spacing:.04em}
+.hdr-repo input{flex:1 1 260px;min-width:0;font:inherit;font-size:12.5px;padding:8px 11px;border-radius:8px;
+  background:#04101c;color:#bfe2ff;border:1px solid rgba(90,180,255,.28);outline:none;font-family:var(--font-mono)}
+.hdr-repo input:focus{border-color:rgba(63,225,255,.7)}
+.hdr-repo button{font:inherit;font-size:12.5px;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;
+  color:#bfe2ff;background:rgba(20,52,88,.8);border:1px solid rgba(90,180,255,.35)}
+.hdr-repo button:hover{color:#eafaff;border-color:rgba(63,225,255,.75)}
+.hdr-repo button:disabled{opacity:.55;cursor:default}
+.hdr-msg{flex:1 1 100%;margin:0;font-size:11.8px;color:#6d92b8;line-height:1.7;font-family:var(--font-mono)}
+.hdr-msg.err{color:#ff9c9c}
+.hdr-msg.ok{color:#7ff0b0}
+.hdr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;align-content:start}
+.hdr-item{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:11px 12px;
+  border:1px solid rgba(63,225,255,.2);border-radius:12px;background:linear-gradient(180deg,rgba(10,28,48,.85),rgba(6,16,28,.9));min-width:0}
+.hdr-item:hover{border-color:rgba(63,225,255,.45)}
+.hdr-item.off{opacity:.55}
+.hdr-sw{display:flex;align-items:center;cursor:pointer}
+.hdr-sw input{width:15px;height:15px;accent-color:#3fe1ff;cursor:pointer}
+.hdr-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+.hdr-name{font-size:13px;color:#d9edff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-mono)}
+.hdr-size{font-size:11px;color:#6d92b8;font-family:var(--font-mono)}
+.hdr-btns{display:flex;gap:6px}
+.hdr-btns button{font:inherit;font-size:11.5px;padding:5px 9px;border-radius:7px;cursor:pointer;
+  color:#a9cdf0;background:rgba(20,48,80,.6);border:1px solid rgba(90,180,255,.28)}
+.hdr-btns button:hover{color:#eafaff;border-color:rgba(63,225,255,.7)}
+.hdr-btns button.del:hover{color:#ff9c9c;border-color:rgba(255,120,120,.7)}
+.hdr-code{grid-column:1 / -1;margin:0;max-height:180px;overflow:auto;padding:9px 10px;border-radius:8px;
+  background:#04101c;border:1px solid rgba(63,225,255,.12);font-family:var(--font-mono);font-size:11.5px;
+  line-height:1.6;color:#a9c9e6;white-space:pre}
+.hdr-empty{padding:26px 16px;text-align:center;font-size:12.8px;color:#6d92b8;border:1px dashed rgba(90,180,255,.28);
+  border-radius:12px;line-height:1.9}
+.hdr-demo{display:inline-block;margin-top:10px;font:inherit;font-size:12px;padding:7px 13px;border-radius:8px;cursor:pointer;
+  color:#04121f;background:linear-gradient(120deg,#6fe7ff,#8fb6ff);border:0;font-weight:700}
+.hdr-demo:hover{filter:brightness(1.06)}
+.hdr-note{margin:0;font-size:11.6px;color:#5f7f9f;line-height:1.8}
+.hdr-note b{color:#8fb4d8}
+@media (max-width:700px){
+  .hdr-list{grid-template-columns:1fr}
+  .hdr-up{width:100%;text-align:center}
+}
+
 /* 能力表 */
 .cap-wrap{flex:1;overflow:auto;padding:0 4px 12px}
 .cap-note{border-left:2px solid rgba(255,196,80,.6);background:rgba(48,34,10,.4);padding:10px 14px;border-radius:0 10px 10px 0;
@@ -3473,6 +3531,7 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
       <div class="work-tabs">
         <button type="button" data-wt="edit" class="on">编辑器</button>
         <button type="button" data-wt="gal">万能头图鉴</button>
+        <button type="button" data-wt="hdr">我的头文件</button>
         <button type="button" data-wt="cap">能力表</button>
       </div>
       <button class="work-x" type="button" id="workClose" aria-label="关闭">×</button>
@@ -3487,6 +3546,7 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
           <button class="ed-run" type="button" id="edRun">▶ 运行<kbd>Ctrl+↵</kbd></button>
           <button class="ed-mini" type="button" id="edBean">整理缩进</button>
           <button class="ed-mini" type="button" id="edClear">清空</button>
+          <span class="ed-hdr" id="edHdrTip" hidden></span>
           <span class="ed-state" id="edState">就绪 · 0 行</span>
         </div>
         <div class="ed-scroll" id="edScroll">
@@ -3513,6 +3573,30 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
       <div class="gal-wrap">
         <p class="gal-tip">这里每一张卡片都是一段<b>能直接跑</b>的代码，按头文件分类。想改着玩就点「载入编辑器」。</p>
         <div class="gal-groups" id="galList"></div>
+      </div>
+    </div>
+
+    <div class="work-body" data-wp="hdr" hidden>
+      <div class="hdr-wrap">
+        <div class="hdr-top">
+          <div>
+            <h3 class="hdr-h">我的头文件 <span class="hdr-count" id="hdrCount">0 / 20</span></h3>
+            <p class="hdr-sub">上传 <b>.txt</b>：<b>文件名就是头名</b>，里面只写函数和结构体，<b>不写 main</b>。上传完不用刷新，直接在编辑器里调用。</p>
+          </div>
+          <button class="hdr-up" type="button" id="hdrUp">＋ 上传 txt 头文件</button>
+          <input type="file" id="hdrFile" accept=".txt,text/plain" multiple hidden>
+        </div>
+
+        <div class="hdr-repo">
+          <span class="hdr-repo-t">GitHub</span>
+          <input id="hdrRepo" type="text" placeholder="仓库名，例如 thy2014/xiaolaoyang-gay" autocomplete="off" spellcheck="false">
+          <button id="hdrPull" type="button">从仓库导入 txt</button>
+          <p class="hdr-msg" id="hdrMsg">只读仓库根目录里的 .txt，子文件夹里的会跳过；不填用户名默认用 thy2014 的仓库。</p>
+        </div>
+
+        <div class="hdr-list" id="hdrList"></div>
+
+        <p class="hdr-note">头文件跟账号走：没登录也能用（存在这台电脑的浏览器里），注册后改成跟着<b>你的账号</b>，别人登录同一个页面看不到你的。最多 <b>20</b> 个，单个 20 KB 以内。</p>
       </div>
     </div>
 
@@ -4827,7 +4911,9 @@ document.addEventListener('click', function(e){
       dot.classList.remove('on');
       btn.textContent = '登录 / 注册';
     }
+    try { window.dispatchEvent(new CustomEvent('cpp-acct', { detail: { me: me } })); } catch(e){}
   }
+  window.CPP_ACCOUNT = { me: function(){ return me; } };
   function say(t, ok){
     msg.textContent = t || '';
     msg.className = 'auth-msg' + (ok ? ' ok' : '');
@@ -4889,6 +4975,10 @@ document.addEventListener('click', function(e){
       if (!has && guest && ((guest.done || []).length || Object.keys(guest.ans || {}).length)) {
         writeProg(me, guest);   /* 游客进度搬进新档案 */
       }
+      try {   /* 游客的头文件也搬进新档案 */
+        var gh = localStorage.getItem('cpp_hdr_v1_guest');
+        if (gh && !localStorage.getItem('cpp_hdr_v1_' + n)) localStorage.setItem('cpp_hdr_v1_' + n, gh);
+      } catch(e){}
       apply(readProg(me));
       lastSig = signature(snapshot());
       go.disabled = false;
@@ -6494,14 +6584,42 @@ document.addEventListener('click', function(e){
   Interp.prototype.builtinObj = {};
 
   /* ---- 入口 ---- */
-  function runCode(source, input) {
+  function runCode(source, input, hdrs) {
     var prog;
+    var hp = [];
     try {
+      /* 先解析自定义头文件（只有函数和结构体，没有 main） */
+      var preCls = {};
+      if (hdrs && hdrs.length) {
+        for (var hi = 0; hi < hdrs.length; hi++) {
+          var h = hdrs[hi];
+          if (!h || !h.code) continue;
+          try {
+            var ph = new Parser(lex(h.code));
+            ph.classes = preCls;                 /* 头文件里的结构体登记到公共表 */
+            hp.push({ name: h.name || ('header' + (hi + 1)), prog: ph.parseProgram(), classes: ph.classes });
+          } catch (he) {
+            return { out: '', error: '头文件「' + (h.name || ('header' + (hi + 1))) + '」有问题：' + (he.message || String(he)), phase: 'parse' };
+          }
+        }
+      }
       var p = new Parser(lex(source));
+      p.classes = preCls;                        /* 主程序也能用头文件里的结构体 */
       prog = p.parseProgram();
       prog.classes = p.classes;
+      /* 头文件里的函数/结构体合并进来：函数本来就是提前登记的，所以在哪儿定义都能调用 */
+      if (hp.length) {
+        var hf = [], hb = [];
+        hp.forEach(function(x){
+          Object.keys(x.classes || {}).forEach(function(k){ if (!prog.classes[k]) prog.classes[k] = x.classes[k]; });
+          hf = hf.concat(x.prog.funcs || []);
+          hb = hb.concat(x.prog.body || []);
+        });
+        prog.funcs = hf.concat(prog.funcs || []);
+        prog.body = hb.concat(prog.body || []);
+      }
       // 给用到的自定义类型补 cls 引用
-      linkClasses(prog, p.classes);
+      linkClasses(prog, prog.classes);
     } catch (err) {
       return { out: '', error: err.message || String(err), phase: 'parse' };
     }
@@ -6602,13 +6720,15 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   function run(){
     if (!window.CppMini) { outEl.className = 'io-out err'; outEl.textContent = '解释器没加载成功，刷新一下页面。'; return; }
     var t0 = performance.now();
-    var r = window.CppMini.run(ta.value, inEl.value);
+    var hds = (window.CPP_HDRS ? window.CPP_HDRS.active() : null);
+    var r = window.CppMini.run(ta.value, inEl.value, hds);
+    var hTag = (hds && hds.length) ? ' · 头文件 ' + hds.length : '';
     var ms = Math.max(1, Math.round(performance.now() - t0));
     timeEl.textContent = ms + ' ms';
     if (r.error) {
       outEl.className = 'io-out err';
       outEl.textContent = '✗ ' + (r.phase === 'parse' ? '编译没通过：' : '运行出错：') + r.error;
-      stateEl.textContent = '出错 · ' + ms + ' ms';
+      stateEl.textContent = '出错 · ' + ms + ' ms' + hTag;
       return;
     }
     outEl.className = 'io-out';
@@ -6618,7 +6738,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       outEl.textContent = r.out;
       outEl.scrollTop = outEl.scrollHeight;
     }
-    stateEl.textContent = '跑完 · ' + ms + ' ms · 共 ' + r.out.length + ' 字符输出';
+    stateEl.textContent = '跑完 · ' + ms + ' ms · 共 ' + r.out.length + ' 字符输出' + hTag;
   }
   document.getElementById('edRun').addEventListener('click', run);
   document.getElementById('edClear').addEventListener('click', function(){
@@ -6693,7 +6813,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       oEl.textContent = x.out ? x.out.replace(/\n$/, '') : '（这段没有输出）';
       if (!x.out) oEl.classList.add('blank');
       card.querySelector('.pri').addEventListener('click', function(){
-        var r = window.CppMini.run(x.code, x.in || '');
+        var r = window.CppMini.run(x.code, x.in || '', (window.CPP_HDRS ? window.CPP_HDRS.active() : null));
         if (r.error) { oEl.classList.add('blank'); oEl.textContent = '✗ ' + r.error; }
         else { oEl.classList.remove('blank'); oEl.textContent = r.out ? r.out.replace(/\n$/, '') : '（这段没有输出）'; }
       });
@@ -6732,7 +6852,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     ['模板 template', '泛型函数 / 类模板', 'no', '不支持'],
     ['类继承 / 虚函数 / 运算符重载', '面向对象进阶写法', 'no', '不支持'],
     ['new / delete', '手动动态内存（请改用 vector）', 'no', '不支持'],
-    ['多文件 / 头文件自定义', '自己写 .h 再 include', 'no', '不支持']
+    ['自写头文件', '本页支持上传 .txt 头文件（文件名即头名，只放函数），运行前自动并进来', 'part', '本页支持']
   ];
   function fillCap(){
     var body = document.getElementById('capBody');
@@ -6802,5 +6922,323 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
 })();
 
 </script>
+
+<script>
+/* ================= 我的头文件：上传 / 仓库 / 调用 ================= */
+(function(){
+  var MAXN = 20, MAXBYTES = 20 * 1024;
+  var listEl = document.getElementById('hdrList');
+  if (!listEl) return;
+  var cntEl  = document.getElementById('hdrCount');
+  var msgEl  = document.getElementById('hdrMsg');
+  var fileEl = document.getElementById('hdrFile');
+  var upBtn  = document.getElementById('hdrUp');
+  var repoEl = document.getElementById('hdrRepo');
+  var pullBtn= document.getElementById('hdrPull');
+  var tipEl  = document.getElementById('edHdrTip');
+
+  var items = [], nick = '';
+
+  function keyFor(n){ return 'cpp_hdr_v1_' + (n || 'guest'); }
+  function currentNick(){
+    try { return (window.CPP_ACCOUNT && window.CPP_ACCOUNT.me()) || ''; } catch(e){ return ''; }
+  }
+  function load(){
+    nick = currentNick();
+    try {
+      var raw = localStorage.getItem(keyFor(nick));
+      var arr = raw ? JSON.parse(raw) : [];
+      items = Array.isArray(arr) ? arr.filter(function(x){ return x && x.name && typeof x.code === 'string'; }) : [];
+    } catch(e){ items = []; }
+    items.forEach(function(x){ if (typeof x.on !== 'boolean') x.on = true; });
+  }
+  function save(){
+    try { localStorage.setItem(keyFor(nick), JSON.stringify(items)); }
+    catch(e){ say('浏览器存储写不进去了，可能满了', 'err'); }
+  }
+  function say(t, kind){
+    msgEl.textContent = t || '';
+    msgEl.className = 'hdr-msg' + (kind ? ' ' + kind : '');
+  }
+  function nbytes(str){
+    try { return new Blob([str]).size; } catch(e){ return str.length; }
+  }
+  function nlines(str){ return str.split('\n').length; }
+  function clean(name){
+    return String(name || '').split(/[\\\/]/).pop().trim().slice(0, 40);
+  }
+  function addOne(name, code){
+    name = clean(name);
+    if (!name) return '文件名不合法';
+    if (!/\.txt$/i.test(name)) return '「' + name + '」不是 .txt 文件';
+    if (nbytes(code) > MAXBYTES) return '「' + name + '」超过 20 KB';
+    if (/(^|[^\w])main\s*\(/.test(code)) return '「' + name + '」里不要写 main';
+    var rec = { name: name, code: code, on: true, at: Date.now() };
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].name.toLowerCase() === name.toLowerCase()) { items[i] = rec; return null; }
+    }
+    if (items.length >= MAXN) return '最多 ' + MAXN + ' 个，先删几个';
+    items.push(rec);
+    return null;
+  }
+  function enabled(){
+    return items.filter(function(x){ return x.on && x.code; });
+  }
+  function refreshTip(){
+    var n = enabled().length;
+    if (!tipEl) return;
+    tipEl.hidden = !n;
+    tipEl.textContent = '头文件 ' + n + ' 个已启用';
+    tipEl.title = enabled().map(function(x){ return x.name; }).join('、');
+  }
+
+  /* ---------- 列表 ---------- */
+  function render(){
+    cntEl.textContent = items.length + ' / ' + MAXN;
+    listEl.innerHTML = '';
+    if (!items.length) {
+      var empty = document.createElement('div');
+      empty.className = 'hdr-empty';
+      empty.innerHTML = '还没有头文件。传一个 <b>tools.txt</b>，里面这样写：<br>' +
+        '<code>int add(int a, int b) { return a + b; }</code><br>' +
+        '上传后在编辑器里直接写 <b>cout &lt;&lt; add(3, 4);</b> 就能用。<br>';
+      var demo = document.createElement('button');
+      demo.type = 'button'; demo.className = 'hdr-demo'; demo.textContent = '放一个示例头试试';
+      demo.addEventListener('click', function(){ insertDemo(); });
+      empty.appendChild(demo);
+      listEl.appendChild(empty);
+      return;
+    }
+    items.forEach(function(it, idx){
+      var box = document.createElement('div');
+      box.className = 'hdr-item' + (it.on ? '' : ' off');
+
+      var sw = document.createElement('label');
+      sw.className = 'hdr-sw'; sw.title = '启用 / 停用';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = !!it.on;
+      cb.addEventListener('change', function(){
+        it.on = cb.checked; save(); box.classList.toggle('off', !it.on); refreshTip();
+      });
+      sw.appendChild(cb);
+
+      var meta = document.createElement('div');
+      meta.className = 'hdr-meta';
+      var nm = document.createElement('span');
+      nm.className = 'hdr-name'; nm.textContent = it.name;
+      var sz = document.createElement('span');
+      sz.className = 'hdr-size';
+      sz.textContent = nlines(it.code) + ' 行 · ' + nbytes(it.code) + ' 字节';
+      meta.appendChild(nm); meta.appendChild(sz);
+
+      var btns = document.createElement('div');
+      btns.className = 'hdr-btns';
+      var vb = document.createElement('button');
+      vb.type = 'button'; vb.textContent = '查看';
+      var db = document.createElement('button');
+      db.type = 'button'; db.className = 'del'; db.textContent = '删除';
+      btns.appendChild(vb); btns.appendChild(db);
+
+      var pre = document.createElement('pre');
+      pre.className = 'hdr-code'; pre.hidden = true; pre.textContent = it.code;
+
+      vb.addEventListener('click', function(){
+        pre.hidden = !pre.hidden;
+        vb.textContent = pre.hidden ? '查看' : '收起';
+      });
+      db.addEventListener('click', function(){
+        if (!confirm('删除头文件「' + it.name + '」？删掉后要重新上传。')) return;
+        items.splice(idx, 1); save(); render(); refreshTip();
+        say('已删除「' + it.name + '」');
+      });
+
+      box.appendChild(sw); box.appendChild(meta); box.appendChild(btns); box.appendChild(pre);
+      listEl.appendChild(box);
+    });
+  }
+
+  var DEMO = [
+    '// 示例头：只写函数，不写 main',
+    'int add(int a, int b) { return a + b; }',
+    '',
+    'int max3(int a, int b, int c) {',
+    '    int m = a;',
+    '    if (b > m) m = b;',
+    '    if (c > m) m = c;',
+    '    return m;',
+    '}',
+    '',
+    'bool isPrime(int n) {',
+    '    if (n < 2) return false;',
+    '    for (int i = 2; i * i <= n; i++)',
+    '        if (n % i == 0) return false;',
+    '    return true;',
+    '}',
+    '',
+    'int sumTo(int n) {',
+    '    int s = 0;',
+    '    for (int i = 1; i <= n; i++) s += i;',
+    '    return s;',
+    '}',
+    ''
+  ].join('\n');
+  function insertDemo(){
+    var err = addOne('mytools.txt', DEMO);
+    if (err) { say(err, 'err'); return; }
+    save(); render(); refreshTip();
+    say('放好了一个 mytools.txt：可以试 add(3,4)、max3(1,5,2)、isPrime(97)、sumTo(100)', 'ok');
+  }
+
+  /* ---------- 上传 ---------- */
+  upBtn.addEventListener('click', function(){ fileEl.click(); });
+  function readText(file){
+    return new Promise(function(res){
+      var rd = new FileReader();
+      rd.onload = function(){ res(String(rd.result || '')); };
+      rd.onerror = function(){ res(null); };
+      rd.readAsText(file, 'utf-8');
+    });
+  }
+  fileEl.addEventListener('change', async function(){
+    var fs = Array.prototype.slice.call(fileEl.files || []);
+    fileEl.value = '';
+    if (!fs.length) return;
+    var ok = 0, errs = [];
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i];
+      if (!/\.txt$/i.test(f.name)) { errs.push('「' + f.name + '」不是 .txt 文件'); continue; }
+      var txt = await readText(f);
+      if (txt === null) { errs.push(f.name + ' 读不出来'); continue; }
+      var err = addOne(f.name, txt);
+      if (err) errs.push(err); else ok++;
+    }
+    save(); render(); refreshTip();
+    var t = ok ? ('导入 ' + ok + ' 个头文件' + (errs.length ? '；' + errs.slice(0, 3).join('；') : '')) : errs.join('；');
+    say(t, ok ? 'ok' : 'err');
+  });
+
+  /* ---------- GitHub 仓库导入 ---------- */
+  function parseRepo(q){
+    q = String(q || '').trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+    if (!q) return null;
+    var p = q.split('/').filter(Boolean);
+    if (!p.length) return null;
+    return p.length > 1 ? { owner: p[0], repo: p[1] } : { owner: 'thy2014', repo: p[0] };
+  }
+  /* jsDelivr 的目录接口：不用 token、基本不限次数，比 GitHub API 更稳 */
+  async function jdList(owner, repo){
+    var brs = ['main', 'master', 'gh-pages'];
+    for (var i = 0; i < brs.length; i++) {
+      try {
+        var res = await fetch('https://data.jsdelivr.com/v1/package/gh/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '@' + brs[i] + '/flat');
+        if (!res.ok) continue;
+        var j = await res.json();
+        if (j && Array.isArray(j.files)) return { branch: brs[i], files: j.files };
+      } catch(e){}
+    }
+    return null;
+  }
+  /* 同一个文件换几个源试，哪个通用哪个（CDN 偶尔抽风） */
+  async function fetchText(urls){
+    for (var i = 0; i < urls.length; i++) {
+      for (var t = 0; t < 2; t++) {
+        try {
+          var res = await fetch(urls[i], { cache: 'no-store' });
+          if (res.ok) return await res.text();
+          if (res.status === 404) break;
+        } catch(e){}
+      }
+    }
+    return null;
+  }
+  async function pull(){
+    var r = parseRepo(repoEl.value);
+    if (!r) { say('先填仓库名，例如 thy2014/xiaolaoyang-gay', 'err'); return; }
+    pullBtn.disabled = true;
+    say('正在读 ' + r.owner + '/' + r.repo + ' 的根目录…');
+    try {
+      var added = 0, skip = [], fail = 0, dirs = 0, used = '';
+
+      /* ① 先走 jsDelivr（无需登录、次数宽松） */
+      var jd = await jdList(r.owner, r.repo);
+      if (jd) {
+        used = 'jsDelivr';
+        var roots = jd.files.filter(function(f){ return /^\/[^\/]+\.txt$/i.test(f.name || ''); });
+        dirs = jd.files.filter(function(f){ return /^\/[^\/]+\//.test(f.name || ''); }).length;
+        if (!roots.length) {
+          say('根目录没有 .txt 文件' + (dirs ? '（里面有 ' + dirs + ' 个文件在文件夹里，按要求不进去找）' : ''), 'err');
+          return;
+        }
+        for (var i = 0; i < roots.length; i++) {
+          if (items.length >= MAXN) { skip.push('最多 ' + MAXN + ' 个，剩下的没导'); break; }
+          var f = roots[i];
+          if (f.size && f.size > MAXBYTES) { skip.push(f.name.replace(/^\//, '') + ' 超过 20 KB'); continue; }
+          var path = f.name.replace(/^\//, '');
+          var code = await fetchText([
+            'https://cdn.jsdelivr.net/gh/' + r.owner + '/' + r.repo + '@' + jd.branch + f.name,
+            'https://raw.githubusercontent.com/' + r.owner + '/' + r.repo + '/' + jd.branch + '/' + path
+          ]);
+          if (code === null) { fail++; continue; }
+          var err = addOne(path, code);
+          if (err) skip.push(err); else added++;
+        }
+      } else {
+        /* ② 兜底：GitHub 官方接口（60 次/小时，可能被限流） */
+        used = 'GitHub API';
+        var res = await fetch('https://api.github.com/repos/' + encodeURIComponent(r.owner) + '/' + encodeURIComponent(r.repo) + '/contents/',
+          { headers: { 'Accept': 'application/vnd.github+json' } });
+        if (res.status === 404) { say('找不到仓库 ' + r.owner + '/' + r.repo + '：要公开仓库，名字别写错', 'err'); return; }
+        if (res.status === 403) { say('GitHub 限流了，过几分钟再试，或者手动下载 txt 上传', 'err'); return; }
+        if (!res.ok) { say('GitHub 返回 ' + res.status + '，先手动下载 txt 上传吧', 'err'); return; }
+        var arr = await res.json();
+        if (!Array.isArray(arr)) { say('这个仓库读不出来（可能是空的）', 'err'); return; }
+        var files = arr.filter(function(x){ return x && x.type === 'file' && /\.txt$/i.test(x.name); });
+        dirs = arr.filter(function(x){ return x && x.type === 'dir'; }).length;
+        if (!files.length) { say('根目录没有 .txt 文件' + (dirs ? '（有 ' + dirs + ' 个文件夹，按要求不进去找）' : ''), 'err'); return; }
+        for (var k = 0; k < files.length; k++) {
+          if (items.length >= MAXN) { skip.push('最多 ' + MAXN + ' 个，剩下的没导'); break; }
+          var ff = files[k];
+          if (ff.size && ff.size > MAXBYTES) { skip.push(ff.name + ' 超过 20 KB'); continue; }
+          var code2 = await fetchText([
+            ff.download_url,
+            'https://cdn.jsdelivr.net/gh/' + r.owner + '/' + r.repo + '@main/' + ff.name,
+            'https://cdn.jsdelivr.net/gh/' + r.owner + '/' + r.repo + '@master/' + ff.name
+          ]);
+          if (code2 === null) { fail++; continue; }
+          var err2 = addOne(ff.name, code2);
+          if (err2) skip.push(err2); else added++;
+        }
+      }
+
+      save(); render(); refreshTip();
+      var msg = '从 ' + used + ' 导入 ' + added + ' 个' +
+        (dirs ? '，跳过文件夹里的 ' + dirs + ' 个文件' : '') +
+        (skip.length ? '；' + skip.slice(0, 3).join('；') : '') +
+        (fail ? '；' + fail + ' 个没下载成功' : '');
+      say(msg, added ? 'ok' : 'err');
+    } catch(e){
+      say('连不上 GitHub / jsDelivr（可能被网络挡住了）。手动把 txt 下载下来再上传，一样能用', 'err');
+    } finally {
+      pullBtn.disabled = false;
+    }
+  }
+  pullBtn.addEventListener('click', pull);
+  repoEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') pull(); });
+
+  /* ---------- 账号切换 ---------- */
+  window.addEventListener('cpp-acct', function(){ load(); render(); refreshTip(); });
+
+  /* ---------- 对外 ---------- */
+  window.CPP_HDRS = {
+    active: function(){
+      return enabled().map(function(x){ return { name: x.name, code: x.code }; });
+    },
+    count: function(){ return items.length; }
+  };
+
+  load(); render(); refreshTip();
+})();
+</script>
+
 </body>
 </html>
