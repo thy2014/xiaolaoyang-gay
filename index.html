@@ -6967,12 +6967,23 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   function clean(name){
     return String(name || '').split(/[\\\/]/).pop().trim().slice(0, 40);
   }
+  /* 用解释器空跑一遍，先看看这段代码能不能编译（防止导入一堆不是代码的 txt） */
+  function probe(code){
+    try {
+      if (!window.CppMini) return null;
+      var r = window.CppMini.run('int main() { return 0; }', '', [{ name: '__probe.txt', code: code }]);
+      if (!r || !r.error) return null;
+      return String(r.error).replace(/^头文件「__probe\.txt」有问题：/, '');
+    } catch(e){ return String(e); }
+  }
   function addOne(name, code){
     name = clean(name);
     if (!name) return '文件名不合法';
     if (!/\.txt$/i.test(name)) return '「' + name + '」不是 .txt 文件';
     if (nbytes(code) > MAXBYTES) return '「' + name + '」超过 20 KB';
     if (/(^|[^\w])main\s*\(/.test(code)) return '「' + name + '」里不要写 main';
+    var pe = probe(code);
+    if (pe) return '「' + name + '」不是能用的 C++ 函数代码（' + pe.slice(0, 50) + '）';
     var rec = { name: name, code: code, on: true, at: Date.now() };
     for (var i = 0; i < items.length; i++) {
       if (items[i].name.toLowerCase() === name.toLowerCase()) { items[i] = rec; return null; }
