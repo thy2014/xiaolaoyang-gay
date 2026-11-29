@@ -1,5 +1,5 @@
-size: 391090
+size: 391677
 cards: 68
-cppmini: 6
+cppmini: 8
 headers: 3
-Sun Nov 29 11:44:06 UTC 2026
+Sun Nov 29 11:46:41 UTC 2026
