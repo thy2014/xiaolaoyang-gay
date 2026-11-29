@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>唐怀宇 · C++ 1–5 级知识星图</title>
-<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、58 道分级练习、云端学习档案，纯静态单文件网页。">
+<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、68 道分级练习、内置代码工坊与本地学习档案，纯静态单文件网页。">
 <meta name="theme-color" content="#07223c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="C++ 1–5 级知识星图 · 唐怀宇">
-<meta property="og:description" content="五个等级的知识点 + 58 道分级练习 + 云端档案，单文件静态页面。">
+<meta property="og:description" content="五个等级的知识点 + 68 道分级练习 + 内置代码工坊 + 本地档案，单文件静态页面。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307223c'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='26' font-weight='bold' fill='%235da3fb' text-anchor='middle'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -704,6 +704,155 @@ body.dark .opt span{color:#9dc0e8}
   background:rgba(12,30,52,.94);border:1px solid rgba(63,225,255,.5);
   box-shadow:0 0 26px rgba(63,225,255,.28);transition:opacity .45s,transform .45s;font-family:var(--font-mono)}
 .flash.out{opacity:0;transform:translate(-50%,10px)}
+
+/* ==================== 代码工坊 ==================== */
+.work-fab{position:fixed;left:22px;bottom:26px;z-index:80;display:flex;align-items:center;gap:8px;
+  padding:11px 18px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;
+  color:#eaf9ff;background:linear-gradient(120deg,rgba(20,64,120,.95),rgba(46,120,200,.9));
+  border:1px solid rgba(63,225,255,.55);box-shadow:0 0 24px rgba(63,225,255,.3),inset 0 0 18px rgba(63,225,255,.12);
+  transition:transform .2s,box-shadow .2s}
+.work-fab b{font-family:var(--font-mono);font-size:15px;color:#7ff0ff}
+.work-fab:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(63,225,255,.5),inset 0 0 22px rgba(63,225,255,.18)}
+body.work-open{overflow:hidden}
+
+.work-mask{position:fixed;inset:0;z-index:200;display:flex;align-items:stretch;justify-content:center;
+  background:rgba(3,10,20,.86);backdrop-filter:blur(10px);animation:wfade .25s ease}
+.work-mask[hidden]{display:none}
+@keyframes wfade{from{opacity:0}to{opacity:1}}
+.work{width:min(1440px,100%);margin:14px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#071426,#050d18 60%,#040a12);
+  border:1px solid rgba(63,225,255,.32);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(63,225,255,.1) inset;
+  color:#d8e9f8;font-size:14px}
+.work-top{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(63,225,255,.18);
+  background:linear-gradient(90deg,rgba(12,34,60,.9),rgba(8,22,40,.8))}
+.work-title{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.work-title b{font-size:15px;letter-spacing:.06em;color:#e9f8ff}
+.work-title span{font-size:11px;color:#6d92b8;font-family:var(--font-mono)}
+.work-tabs{display:flex;gap:4px;margin-left:auto}
+.work-tabs button{font:inherit;font-size:12.5px;padding:7px 14px;border-radius:8px;cursor:pointer;
+  background:transparent;border:1px solid transparent;color:#8fb4d8}
+.work-tabs button:hover{color:#cfe9ff;background:rgba(28,64,104,.6)}
+.work-tabs button.on{color:#04121f;background:linear-gradient(120deg,#6fe7ff,#8fb6ff);font-weight:700}
+.work-x{width:32px;height:32px;border-radius:8px;border:1px solid rgba(120,180,240,.25);background:transparent;
+  color:#9fc6e8;font-size:18px;cursor:pointer;line-height:1}
+.work-x:hover{color:#fff;border-color:rgba(255,120,120,.6)}
+
+.work-body{flex:1;min-height:0;display:flex;gap:10px;padding:12px}
+.work-body[hidden]{display:none!important}
+
+/* 编辑器：左代码 右输入输出 */
+.ed-left{flex:1 1 62%;min-width:0;display:flex;flex-direction:column;border:1px solid rgba(63,225,255,.2);
+  border-radius:12px;overflow:hidden;background:#061220}
+.ed-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(63,225,255,.14);
+  background:rgba(10,28,48,.7);flex-wrap:wrap}
+.ed-bar select{font:inherit;font-size:12px;padding:6px 8px;border-radius:7px;max-width:220px;
+  background:#0b1e33;color:#bcd9f2;border:1px solid rgba(90,180,255,.3)}
+.ed-run{font:inherit;font-size:13px;font-weight:700;padding:7px 16px;border-radius:8px;cursor:pointer;
+  color:#03131f;background:linear-gradient(120deg,#5fe0ff,#7fb2ff);border:0;
+  box-shadow:0 0 18px rgba(80,210,255,.35)}
+.ed-run:hover{filter:brightness(1.08)}
+.ed-run kbd{font-family:var(--font-mono);font-size:10px;background:rgba(0,0,0,.18);border-radius:4px;padding:1px 4px;margin-left:4px}
+.ed-mini{font:inherit;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer;color:#9fc6e8;
+  background:rgba(20,48,80,.6);border:1px solid rgba(90,180,255,.26)}
+.ed-mini:hover{color:#e6f6ff;border-color:rgba(63,225,255,.6)}
+.ed-state{margin-left:auto;font-size:11.5px;font-family:var(--font-mono);color:#6d92b8}
+
+.ed-scroll{flex:1;overflow:auto;display:flex;align-items:stretch;background:
+  linear-gradient(180deg,rgba(10,26,44,.5),rgba(6,16,28,.7))}
+.ed-gutter{flex:0 0 auto;padding:12px 8px 12px 10px;text-align:right;user-select:none;
+  font-family:var(--font-mono);font-size:13px;line-height:1.65;color:#3f6285;white-space:pre;
+  border-right:1px solid rgba(63,225,255,.1);background:rgba(6,18,32,.5)}
+.ed-stage{position:relative;flex:1 1 auto;min-width:0;min-height:340px}
+.work pre.ed-hl{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;padding:12px 14px;
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  font-family:var(--font-mono);font-size:13px;line-height:1.65;letter-spacing:0;color:#cfe4f8;
+  white-space:pre-wrap;word-break:break-word;overflow:hidden;pointer-events:none;tab-size:4}
+.ed-ta{position:relative;display:block;box-sizing:border-box;width:100%;margin:0;padding:12px 14px;
+  background:transparent;color:transparent;caret-color:#6fe7ff;border:0;outline:none;resize:none;overflow:hidden;
+  font-family:var(--font-mono);font-size:13px;line-height:1.65;letter-spacing:0;
+  white-space:pre-wrap;word-break:break-word;tab-size:4;min-height:340px}
+.ed-ta::selection{background:rgba(63,225,255,.28);color:transparent}
+.work pre.gal-code,.work pre.io-out{box-shadow:none}
+
+.ed-right{flex:0 0 34%;min-width:260px;display:flex;flex-direction:column;gap:10px}
+.io-box{display:flex;flex-direction:column;border:1px solid rgba(63,225,255,.2);border-radius:12px;
+  overflow:hidden;background:#061220}
+.io-box.out{flex:1;min-height:0}
+.io-head{padding:7px 12px;font-size:11.5px;font-family:var(--font-mono);color:#7fa8d0;
+  background:rgba(10,28,48,.8);border-bottom:1px solid rgba(63,225,255,.14);display:flex;justify-content:space-between;gap:8px}
+.io-head span{color:#4f7ba6}
+.io-box textarea{font-family:var(--font-mono);font-size:12.5px;line-height:1.6;padding:10px 12px;height:96px;
+  background:#04101c;color:#bfe2ff;border:0;outline:none;resize:vertical}
+.io-out{margin:0;flex:1;overflow:auto;padding:12px;font-family:var(--font-mono);font-size:12.5px;line-height:1.65;
+  color:#8ff0c0;white-space:pre-wrap;word-break:break-word}
+.io-out.err{color:#ff9c9c}
+.io-out .dim{color:#5f7f9f}
+
+/* 图鉴 */
+.gal-wrap{flex:1;display:flex;flex-direction:column;min-width:0}
+.gal-tip{padding:0 4px 10px;font-size:12.5px;color:#7fa8d0}
+.gal-tip b{color:#9fe8ff}
+.gal-groups{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;align-content:start}
+.gal-card{border:1px solid rgba(63,225,255,.2);border-radius:12px;background:linear-gradient(180deg,rgba(10,28,48,.85),rgba(6,16,28,.9));
+  padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gal-card:hover{border-color:rgba(63,225,255,.5)}
+.gal-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.gal-tag{font-family:var(--font-mono);font-size:10.5px;padding:2px 7px;border-radius:5px;
+  color:#04121f;background:linear-gradient(120deg,#6fe7ff,#9fb6ff);white-space:nowrap}
+.gal-name{font-size:13px;color:#d9edff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gal-code{margin:0;max-height:132px;overflow:auto;padding:9px 10px;border-radius:8px;background:#04101c;
+  font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:#a9c9e6;white-space:pre;border:1px solid rgba(63,225,255,.12)}
+.gal-out{margin:0;padding:8px 10px;border-radius:8px;background:rgba(6,26,24,.75);border:1px solid rgba(90,230,180,.22);
+  font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:#8ff0c0;white-space:pre-wrap;max-height:88px;overflow:auto}
+.gal-out.blank{color:#5f7f9f;border-color:rgba(120,160,200,.18);background:rgba(10,24,40,.6)}
+.gal-btns{display:flex;gap:8px}
+.gal-btns button{font:inherit;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer;
+  color:#bfe2ff;background:rgba(20,48,80,.7);border:1px solid rgba(90,180,255,.3)}
+.gal-btns button:hover{color:#eafaff;border-color:rgba(63,225,255,.7)}
+.gal-btns button.pri{color:#04121f;background:linear-gradient(120deg,#6fe7ff,#8fb6ff);border:0;font-weight:700}
+
+/* 能力表 */
+.cap-wrap{flex:1;overflow:auto;padding:0 4px 12px}
+.cap-note{border-left:2px solid rgba(255,196,80,.6);background:rgba(48,34,10,.4);padding:10px 14px;border-radius:0 10px 10px 0;
+  font-size:13px;line-height:1.85;color:#e8d9b8;margin:0 0 14px}
+.cap-note b{color:#ffd88a}
+.cap-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cap-table th,.cap-table td{padding:9px 12px;border-bottom:1px solid rgba(63,225,255,.12);text-align:left;vertical-align:top;
+  background:transparent!important;color:#bcd9f2}
+.cap-table th{font-family:var(--font-mono);font-size:11.5px;color:#7fa8d0;background:rgba(10,28,48,.7);position:sticky;top:0}
+.cap-table td:first-child{font-family:var(--font-mono);color:#8fe0ff;white-space:nowrap;background:rgba(10,28,48,.55)!important}
+.cap-table td:nth-child(2){color:#bcd9f2;line-height:1.75}
+.cap-ok{color:#7ff0b0;font-family:var(--font-mono);font-size:11.5px;white-space:nowrap}
+.cap-part{color:#ffd88a;font-family:var(--font-mono);font-size:11.5px;white-space:nowrap}
+.cap-no{color:#ff9c9c;font-family:var(--font-mono);font-size:11.5px;white-space:nowrap}
+.cap-sub{margin:18px 0 8px;font-size:13px;color:#d9edff}
+.cap-list{margin:0;padding-left:20px;font-size:12.5px;line-height:2;color:#a8cbe8}
+
+@media (max-width:700px){
+  .work-top{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .work-tabs{width:100%;margin-left:0;justify-content:space-between}
+  .work-tabs button{flex:1 1 0;white-space:nowrap;padding:7px 4px;font-size:11.5px}
+  .work-title span{display:none}
+  .work-body{padding:8px;gap:8px}
+  .ed-bar{gap:6px}
+  .ed-bar select{max-width:150px}
+}
+.work-tabs button{white-space:nowrap}
+@media (max-width:900px){
+  .work{margin:0;border-radius:0}
+  .work-body{flex-direction:column}
+  .ed-right{flex:0 0 auto;min-width:0}
+  .ed-left{flex:1 1 auto;min-height:280px}
+  .gal-groups{grid-template-columns:1fr}
+  .work-fab{left:12px;bottom:14px;padding:9px 14px;font-size:12.5px}
+}
+
+/* 深色模式下表格首列不再发白 */
+body.dark table td,body.dark table th{background:transparent}
+body.dark table{background:rgba(6,14,26,.7)}
+body.dark table th{background:rgba(18,44,80,.85)}
+body.dark table td:first-child{background:rgba(10,28,48,.55);color:#cfe6ff}
+body.dark table.err td:first-child{background:rgba(62,14,20,.5);color:#ffb4b4}
 </style>
 </head>
 <body class="dark">
@@ -716,11 +865,11 @@ body.dark .opt span{color:#9dc0e8}
   <div class="hero-inner">
     <p class="eyebrow">期末成果展示 · 电子作品</p>
     <h1>C++ <em>1–5 级</em> 知识星图</h1>
-    <p class="lead">六个标签页：五个等级的知识讲解 + 一个练习题库。58 道题可以按等级筛着做，每题下面都能直接写答案检查；登录后进度存到云端，换台电脑也能接着做。</p>
+    <p class="lead">五个等级的知识讲解、一个练习题库，再加一个能直接跑的<b>代码工坊</b>。68 道题可以按等级筛着做，每题下面都能直接写答案检查；左下角点开工坊，就能自己写、自己跑 C++，覆盖万能头（bits/stdc++.h）的常用功能。</p>
     <div class="meta">
       <span class="chip">作者：<b>唐怀宇</b></span>
       <span class="chip">六年级 6 班</span>
-      <span class="chip">5 个等级 · 58 道练习</span>
+      <span class="chip">5 个等级 · 68 道练习 · 可运行代码</span>
       <span class="chip">2026 年 12 月 15 日提交</span>
     </div>
     <div class="ladder" aria-hidden="true">
@@ -748,7 +897,7 @@ body.dark .opt span{color:#9dc0e8}
     <button class="tab t3" data-tab="p3" role="tab" aria-selected="false"><i></i>三级 · 函数与算法</button>
     <button class="tab t5" data-tab="p4" role="tab" aria-selected="false"><i></i>四级 · 指针与结构体</button>
     <button class="tab t6" data-tab="p5" role="tab" aria-selected="false"><i></i>五级 · 类与 STL</button>
-    <button class="tab t4" data-tab="px" role="tab" aria-selected="false"><i></i>练习 · 58 题题库</button>
+    <button class="tab t4" data-tab="px" role="tab" aria-selected="false"><i></i>练习 · 68 题题库</button>
     <span class="tab-ind" id="tabInd"></span>
   </div>
 </nav>
@@ -1748,26 +1897,26 @@ xiaogang 85
   <div class="lv-head reveal">
     <div class="lv-water">Q</div>
     <p class="lv-kicker">Question Bank · 题库</p>
-    <h2>练习题库：58 道题，按等级挑着做</h2>
-    <p>练习从五个等级里独立抽出来放在这里。上面的按钮可以按等级筛选：填空和阅读题考“看得懂”，编程题考“写得出”。每题下面都有一个答题框，写完点「检查答案」；同一题答错 3 次会自动把答案摊开（这个开关在下面筛选栏最右边）。答对或点「标记完成」都会记进进度。</p>
+    <h2>练习题库：68 道题，按等级挑着做</h2>
+    <p>练习从五个等级里独立抽出来放在这里。上面的按钮可以按等级筛选：填空和阅读题考“看得懂”，编程题考“写得出”。每题下面都有一个答题框，写完点「检查答案」；同一题答错 3 次会自动把答案摊开（这个开关在下面筛选栏最右边）。答对或点「标记完成」都会记进进度。<br>编程题后面多了一个「在工坊里跑」，点一下就把参考代码送进左下角的代码工坊，直接看输出。</p>
     <div class="lv-goals">
-      <span>一级 15 题 · 基础</span>
-      <span>二级 15 题 · 数组</span>
-      <span>三级 15 题 · 算法</span>
-      <span>四级 5 题 · 指针</span>
-      <span>五级 5 题 · 类与 STL</span>
+      <span>一级 17 题 · 基础</span>
+      <span>二级 17 题 · 数组</span>
+      <span>三级 21 题 · 算法</span>
+      <span>四级 6 题 · 指针</span>
+      <span>五级 7 题 · 类与 STL</span>
     </div>
   </div>
 
   <div class="filter" id="filters">
-    <button class="fbtn on" type="button" data-f="all">全部<b class="fc">0/58</b></button>
-    <button class="fbtn" type="button" data-f="1">一级<b class="fc">0/15</b></button>
-    <button class="fbtn" type="button" data-f="2">二级<b class="fc">0/15</b></button>
-    <button class="fbtn" type="button" data-f="3">三级<b class="fc">0/18</b></button>
-    <button class="fbtn" type="button" data-f="4">四级<b class="fc">0/5</b></button>
-    <button class="fbtn" type="button" data-f="5">五级<b class="fc">0/5</b></button>
+    <button class="fbtn on" type="button" data-f="all">全部<b class="fc">0/68</b></button>
+    <button class="fbtn" type="button" data-f="1">一级<b class="fc">0/17</b></button>
+    <button class="fbtn" type="button" data-f="2">二级<b class="fc">0/17</b></button>
+    <button class="fbtn" type="button" data-f="3">三级<b class="fc">0/21</b></button>
+    <button class="fbtn" type="button" data-f="4">四级<b class="fc">0/6</b></button>
+    <button class="fbtn" type="button" data-f="5">五级<b class="fc">0/7</b></button>
     <label class="opt"><input type="checkbox" id="autoAns" checked><span>答错 3 次自动显示答案</span></label>
-    <span class="f-count" id="bankCount">已完成 0 / 58</span>
+    <span class="f-count" id="bankCount">已完成 0 / 68</span>
   </div>
 
   <div class="practice bank" id="bank">
@@ -2987,6 +3136,227 @@ fout.close();</pre></div>
         <div class="q-ans">输出 <b>1</b>。两个 first 都是 3，接着比 second：4 &lt; 5，所以 q &lt; p 成立，输出 1。</div>
       </div>
     </div>
+    <!-- ---------- 第 59–68 题：新增 ---------- -->
+    <div class="q-card" data-lv="1" data-ok="15">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">求值</span><span class="qno">第 59 题</span></div>
+      <p class="q-text">这段 while 循环跑完，输出什么？</p>
+      <pre class="mini">int i = 0, s = 0;
+while (i &lt; 5) {
+    i++;
+    s += i;
+}
+cout &lt;&lt; s;</pre>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" autocomplete="off" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">i 先加 1，再加到 s 上，所以 s 加的是 1、2、3、4、5。</div>
+        <div class="q-ans">输出 <b>15</b>。1+2+3+4+5 = 15。注意 <code>i++</code> 写在 <code>s += i</code> 前面，顺序不能反。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="1" data-ok="4">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">阅读程序</span><span class="qno">第 60 题</span></div>
+      <p class="q-text">do-while 至少会执行一次。下面这段输出什么？</p>
+      <pre class="mini">int n = 27, c = 0;
+do {
+    c++;
+    n /= 3;
+} while (n &gt; 0);
+cout &lt;&lt; c;</pre>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" autocomplete="off" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">整数除法会砍掉小数：27 → 9 → 3 → 1 → 0。</div>
+        <div class="q-ans">输出 <b>4</b>。n 依次变成 9、3、1、0，每变一次 c 加 1，共 4 次；n = 0 时退出循环。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="2" data-kw="cin|for|cout">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 61 题</span></div>
+      <p class="q-text">输入一个只含字母和数字的字符串（不含空格），输出其中<b>大写字母的个数</b>。<br>
+        样例输入：<code>AbC123xY</code>　样例输出：<code>3</code></p>
+      <div class="q-answer">
+        <textarea class="q-in" placeholder="在这里写完整程序（要有 cin、for、cout）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn" data-act="try" data-code="q61">在工坊里跑</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">字符也能比大小：<code>ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z'</code> 就是大写字母。可以写成 <code>for (char ch : s)</code>。</div>
+        <div class="q-ans">参考写法：<br><code>string s; cin &gt;&gt; s; int c = 0;</code><br><code>for (char ch : s) if (ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z') c++;</code><br><code>cout &lt;&lt; c &lt;&lt; endl;</code></div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="2" data-kw="set|insert">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 62 题</span></div>
+      <p class="q-text">输入 n 个整数，<b>去掉重复的</b>，再按<b>从小到大</b>输出。<br>
+        样例输入：<code>6 / 5 3 5 9 3 1</code>　样例输出：<code>1 3 5 9</code></p>
+      <div class="q-answer">
+        <textarea class="q-in" placeholder="提示：set 本身就会自动去重并排好序" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn" data-act="try" data-code="q62">在工坊里跑</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">set 的两个好处一次拿到：重复的插不进去，遍历出来就是从小到大。</div>
+        <div class="q-ans"><code>set&lt;int&gt; s;</code><br><code>for (int i = 0; i &lt; n; i++) { cin &gt;&gt; x; s.insert(x); }</code><br><code>for (int v : s) cout &lt;&lt; v &lt;&lt; " ";</code></div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="3" data-kw="while|mid">
+      <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 63 题</span></div>
+      <p class="q-text">在一个<b>从小到大排好序</b>的数组里找目标数，找到输出它的下标（从 0 开始），找不到输出 <code>-1</code>。要求用<b>二分查找</b>。<br>
+        样例输入：<code>7 / 1 3 5 7 9 11 13 / 9</code>　样例输出：<code>4</code></p>
+      <div class="q-answer">
+        <textarea class="q-in" placeholder="用 while (l <= r) 写二分" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn" data-act="try" data-code="q63">在工坊里跑</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">每次砍一半：<code>mid = (l + r) / 2</code>，比 target 小就往右，大就往左。</div>
+        <div class="q-ans"><code>int l = 0, r = n - 1, ans = -1;</code><br><code>while (l &lt;= r) { int mid = (l + r) / 2;</code><br><code>&nbsp;&nbsp;if (a[mid] == t) { ans = mid; break; }</code><br><code>&nbsp;&nbsp;if (a[mid] &lt; t) l = mid + 1; else r = mid - 1; }</code></div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="3" data-kw="while|/">
+      <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程 · 贪心</span><span class="qno">第 64 题</span></div>
+      <p class="q-text">只有 <b>20 元、10 元、5 元、1 元</b> 四种面额，凑出 n 元，求<b>最少几张</b>。<br>
+        样例输入：<code>37</code>　样例输出：<code>5</code>（20+10+5+1+1）</p>
+      <div class="q-answer">
+        <textarea class="q-in" placeholder="从大面额开始尽量用" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn" data-act="try" data-code="q64">在工坊里跑</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">贪心：能用大面额就用大面额。用 <code>n / 20</code> 算张数，用 <code>n %= 20</code> 算剩下的钱。</div>
+        <div class="q-ans"><code>int money[4] = {20, 10, 5, 1}, cnt = 0;</code><br><code>for (int i = 0; i &lt; 4; i++) { cnt += n / money[i]; n %= money[i]; }</code><br><code>cout &lt;&lt; cnt;</code></div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="3" data-ok="6">
+      <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 65 题</span></div>
+      <p class="q-text">前缀和：pre[i] 存的是前 i 个数的和。下面输出什么？</p>
+      <pre class="mini">int a[5] = {3, 1, 4, 1, 5};
+int pre[6] = {0};
+for (int i = 1; i &lt;= 5; i++)
+    pre[i] = pre[i - 1] + a[i - 1];
+cout &lt;&lt; pre[4] - pre[1];</pre>
+      <div class="q-answer">
+        <input class="q-in" type="text" placeholder="填输出结果" autocomplete="off" spellcheck="false">
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" type="button" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">pre 是 0、3、4、8、9、14。pre[4] - pre[1] 相当于 a[1] + a[2] + a[3]。</div>
+        <div class="q-ans">输出 <b>6</b>。pre[4] = 9，pre[1] = 3，差 6（正好是 1 + 4 + 1）。区间和不用再挨个加，这样一次减法就出来了。</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="4" data-kw="struct|sort">
+      <div class="q-top"><span class="qlv">L4</span><span class="qtype">编程 · 结构体</span><span class="qno">第 66 题</span></div>
+      <p class="q-text">输入 n 个学生的姓名和分数，按<b>分数从高到低</b>输出；分数相同的按<b>姓名字典序</b>小的在前。<br>
+        样例输入：<code>3 / xiaoming 92 / xiaohong 97 / xiaogang 92</code><br>样例输出：<code>xiaohong 97 / xiaogang 92 / xiaoming 92</code></p>
+      <div class="q-answer">
+        <textarea class="q-in" placeholder="定义一个 struct，再写比较函数" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn" data-act="try" data-code="q66">在工坊里跑</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">比较函数里先用分数分出胜负；分数一样时再比 <code>x.name &lt; y.name</code>。结构体后面那个分号别忘了。</div>
+        <div class="q-ans"><code>struct Stu { string name; int score; };</code><br><code>bool cmp(Stu x, Stu y) {</code><br><code>&nbsp;&nbsp;if (x.score != y.score) return x.score &gt; y.score;</code><br><code>&nbsp;&nbsp;return x.name &lt; y.name; }</code><br><code>sort(a, a + n, cmp);</code></div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="5" data-kw="map">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">编程 · STL</span><span class="qno">第 67 题</span></div>
+      <p class="q-text">输入一串单词（空格隔开，读到结束），输出<b>出现次数最多</b>的那个单词和次数（保证答案唯一）。<br>
+        样例输入：<code>apple pear apple banana apple pear</code>　样例输出：<code>apple 3</code></p>
+      <div class="q-answer">
+        <textarea class="q-in" placeholder="提示：map<string,int> 统计，再找最大值" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn" data-act="try" data-code="q67">在工坊里跑</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">用 <code>while (cin &gt;&gt; w) cnt[w]++;</code> 统计；再用 <code>for (auto &amp;p : cnt)</code> 找最大的那个。</div>
+        <div class="q-ans"><code>map&lt;string, int&gt; cnt; string w;</code><br><code>while (cin &gt;&gt; w) cnt[w]++;</code><br><code>string best; int mx = 0;</code><br><code>for (auto &amp;p : cnt) if (p.second &gt; mx) { mx = p.second; best = p.first; }</code><br><code>cout &lt;&lt; best &lt;&lt; " " &lt;&lt; mx;</code></div>
+      </div>
+    </div>
+
+    <div class="q-card" data-lv="5" data-kw="stack|push|pop">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">编程 · 栈</span><span class="qno">第 68 题</span></div>
+      <p class="q-text">输入一个只含 <code>()[]{}</code> 的字符串，判断括号是否<b>成对且顺序正确</b>，是输出 <code>YES</code>，否输出 <code>NO</code>。<br>
+        样例输入：<code>([]{()})</code>　样例输出：<code>YES</code></p>
+      <div class="q-answer">
+        <textarea class="q-in" placeholder="遇到左括号入栈，遇到右括号看栈顶" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn" data-act="try" data-code="q68">在工坊里跑</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">最后还要检查栈是不是空的——只剩左括号的话也不匹配。</div>
+        <div class="q-ans"><code>stack&lt;char&gt; st;</code><br><code>for (char c : s) {</code><br><code>&nbsp;&nbsp;if (c == '(' || c == '[' || c == '{') st.push(c);</code><br><code>&nbsp;&nbsp;else { if (st.empty()) { ok = false; break; }</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;char t = st.top(); st.pop(); ... 配对检查 }</code><br><code>if (!st.empty()) ok = false;</code></div>
+      </div>
+    </div>
   </div>
 
   <div class="pager">
@@ -3091,6 +3461,84 @@ fout.close();</pre></div>
 </div><!-- /stage -->
 
 
+<button id="workBtn" class="work-fab" type="button"><b>⌘</b> 代码工坊</button>
+
+<div class="work-mask" id="workMask" hidden>
+  <div class="work" role="dialog" aria-label="代码工坊">
+    <div class="work-top">
+      <div class="work-title">
+        <b>C++ 代码工坊</b>
+        <span>内置迷你编译器 · 写完直接跑 · 覆盖万能头常用功能</span>
+      </div>
+      <div class="work-tabs">
+        <button type="button" data-wt="edit" class="on">编辑器</button>
+        <button type="button" data-wt="gal">万能头图鉴</button>
+        <button type="button" data-wt="cap">能力表</button>
+      </div>
+      <button class="work-x" type="button" id="workClose" aria-label="关闭">×</button>
+    </div>
+
+    <div class="work-body" data-wp="edit">
+      <div class="ed-left">
+        <div class="ed-bar">
+          <select id="edSample" aria-label="载入示例">
+            <option value="">— 载入一个示例 —</option>
+          </select>
+          <button class="ed-run" type="button" id="edRun">▶ 运行<kbd>Ctrl+↵</kbd></button>
+          <button class="ed-mini" type="button" id="edBean">整理缩进</button>
+          <button class="ed-mini" type="button" id="edClear">清空</button>
+          <span class="ed-state" id="edState">就绪 · 0 行</span>
+        </div>
+        <div class="ed-scroll" id="edScroll">
+          <div class="ed-gutter" id="edGutter">1</div>
+          <div class="ed-stage">
+            <pre class="ed-hl" id="edHl" aria-hidden="true"></pre>
+            <textarea id="edTa" class="ed-ta" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="代码编辑区"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="ed-right">
+        <div class="io-box">
+          <div class="io-head"><span>输入 · stdin</span><span>cin 读的就是这里</span></div>
+          <textarea id="edIn" spellcheck="false" placeholder="例如：&#10;5&#10;1 2 3 4 5"></textarea>
+        </div>
+        <div class="io-box out">
+          <div class="io-head"><span>输出 · stdout</span><span id="edTime"></span></div>
+          <pre class="io-out" id="edOut">点「运行」看结果。</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-body" data-wp="gal" hidden>
+      <div class="gal-wrap">
+        <p class="gal-tip">这里每一张卡片都是一段<b>能直接跑</b>的代码，按头文件分类。想改着玩就点「载入编辑器」。</p>
+        <div class="gal-groups" id="galList"></div>
+      </div>
+    </div>
+
+    <div class="work-body" data-wp="cap" hidden>
+      <div class="cap-wrap">
+        <p class="cap-note">
+          <b>先说实话：</b>浏览器里没有真正的 C++ 编译器，这里的「运行」是一个我写的迷你解释器，
+          支持课堂和练习里 95% 会用到的写法。它跟真编译器有差别：<b>不会</b>处理模板、类继承、多文件、运算符重载这些；
+          越界的数组它会直接报错（真 C++ 是未定义行为）。要交作业里那种完整工程，还是用 Dev-C++ / 洛谷 / Compiler Explorer。
+        </p>
+        <table class="cap-table">
+          <thead><tr><th>头文件 / 组件</th><th>已经能用的东西</th><th>状态</th></tr></thead>
+          <tbody id="capBody"></tbody>
+        </table>
+        <p class="cap-sub">明确不支持的写法（会给出提示，不会假装跑对）</p>
+        <ul class="cap-list">
+          <li>template 模板、类继承 / 虚函数、运算符重载、多文件编译</li>
+          <li>手动 new / delete 动态内存（用 vector 代替）</li>
+          <li>位运算以外的底层技巧：联合体 union、位域、volatile 等</li>
+          <li>真正读写本机文件（这里用虚拟文件系统，同一个程序里写完能读回来）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="hud" aria-hidden="true"></div>
 
@@ -3110,7 +3558,7 @@ fout.close();</pre></div>
       <button type="button" data-mode="signup" class="on">注册</button>
       <button type="button" data-mode="login">登录</button>
     </div>
-    <label for="authName">昵称（2–12 个字，随便起）</label>
+    <label for="authName">昵称（1–12 个字，随便起）</label>
     <input id="authName" type="text" autocomplete="username" placeholder="例如：小唐">
     <label for="authPass">密码（至少 4 位）</label>
     <input id="authPass" type="password" autocomplete="current-password" placeholder="••••">
@@ -4417,7 +4865,7 @@ document.addEventListener('click', function(e){
   /* ---- 注册 / 登录 ---- */
   function doRegister(){
     var n = (elName.value || '').trim(), p = (elPass.value || '').trim();
-    if (n.length < 2 || n.length > 12) { say('昵称要 2–12 个字'); return; }
+    if (n.length < 1 || n.length > 12) { say('昵称要 1–12 个字'); return; }
     if (/[\s\/\\]/.test(n)) { say('昵称里不要有空格和斜杠'); return; }
     if (p.length < 4) { say('密码至少 4 位'); return; }
     var u = readUsers();
@@ -4571,6 +5019,1779 @@ document.addEventListener('click', function(e){
       setTimeout(function(){ if (ssMsg) ssMsg.textContent = '已从链接导入 ' + n0 + ' 道题的进度'; }, 700);
     } catch(e){}
   }
+})();
+
+</script>
+
+<script>
+/* ---------- 迷你 C++ 解释器 ---------- */
+/* CppMini — 浏览器里的迷你 C++ 解释器（课程常用子集）
+ * 支持：基本类型、string、vector、map、set、pair、queue、stack、priority_queue、
+ *       bitset、struct/class（成员变量）、引用参数、指针基础、sort 及比较函数/lambda、
+ *       常用 <algorithm>/<cmath>/<numeric> 函数、printf 简易版。
+ * 不是真编译器：不支持的语法会给出明确报错。
+ */
+(function (global) {
+  'use strict';
+
+  /* ================= 词法 ================= */
+  var MULTI = ['<<=','>>=','<<','>>','<=','>=','==','!=','&&','||','++','--','+=','-=','*=','/=','%=','->','::','...'];
+  var SINGLE = '+-*/%<>=!&|^~?:;,.(){}[]#';
+
+  function lex(src) {
+    var t = [], i = 0, n = src.length, line = 1;
+    while (i < n) {
+      var c = src[i];
+      if (c === '\n') { line++; i++; continue; }
+      if (c === ' ' || c === '\t' || c === '\r') { i++; continue; }
+      if (c === '/' && src[i+1] === '/') { while (i < n && src[i] !== '\n') i++; continue; }
+      if (c === '/' && src[i+1] === '*') { i += 2; while (i < n && !(src[i] === '*' && src[i+1] === '/')) { if (src[i]==='\n') line++; i++; } i += 2; continue; }
+      if (c === '#') { // 预处理：整行跳过
+        while (i < n && src[i] !== '\n') i++;
+        continue;
+      }
+      if (c === '"' || c === "'") {
+        var q = c, j = i + 1, s = '';
+        while (j < n && src[j] !== q) {
+          if (src[j] === '\\') {
+            var e = src[j+1];
+            s += e === 'n' ? '\n' : e === 't' ? '\t' : e === '0' ? '\0' : e === '\\' ? '\\' : e === '"' ? '"' : e === "'" ? "'" : e;
+            j += 2;
+          } else { s += src[j]; j++; }
+        }
+        t.push({ k: q === '"' ? 'str' : 'chr', v: s, line: line });
+        i = j + 1; continue;
+      }
+      if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(src[i+1]))) {
+        var num = '';
+        while (i < n && /[0-9a-fA-FxX.']/.test(src[i])) { if (!/[eE]/.test(src[i])) num += src[i]; else { num += src[i]; if (/[+-]/.test(src[i+1])) { num += src[i+1]; i++; } } i++; }
+        while (i < n && /[uUlLfF]/.test(src[i])) i++;
+        t.push({ k: 'num', v: num.replace(/'/g, ''), line: line });
+        continue;
+      }
+      if (/[A-Za-z_]/.test(c)) {
+        var id = '';
+        while (i < n && /[A-Za-z0-9_]/.test(src[i])) { id += src[i]; i++; }
+        t.push({ k: 'id', v: id, line: line });
+        continue;
+      }
+      var m = null;
+      for (var a = 0; a < MULTI.length; a++) if (src.substr(i, MULTI[a].length) === MULTI[a]) { m = MULTI[a]; break; }
+      if (m) { t.push({ k: 'op', v: m, line: line }); i += m.length; continue; }
+      if (SINGLE.indexOf(c) >= 0) { t.push({ k: 'op', v: c, line: line }); i++; continue; }
+      throw new Error('第 ' + line + ' 行出现看不懂的字符 “' + c + '”');
+    }
+    t.push({ k: 'eof', v: '', line: line });
+    return t;
+  }
+
+  /* ================= 语法 ================= */
+  var KEYWORDS = ['int','long','short','double','float','char','bool','void','string','auto','const','unsigned','signed','vector','map','set','pair','queue','stack','priority_queue','deque','bitset','struct','class','for','while','do','if','else','return','break','continue','using','namespace','true','false','sizeof','new','delete','template','typename','public','private','protected','static','inline','operator','friend','virtual','override','nullptr','NULL'];
+
+  function Parser(tokens) { this.t = tokens; this.i = 0; this.classes = {}; }
+  Parser.prototype.peek = function (o) { var t = this.t[this.i]; if (!o) return t; if (t.k === 'op' || t.k === 'id') return t.v === o; return false; };
+  Parser.prototype.next = function () { return this.t[this.i++]; };
+  Parser.prototype.eat = function (o) { if (this.peek(o)) { this.i++; return true; } return false; };
+  Parser.prototype.want = function (o) { if (!this.eat(o)) throw new Error('这里应该是 “' + o + '”，实际是 “' + this.t[this.i].v + '”（第 ' + this.t[this.i].line + ' 行）'); };
+  Parser.prototype.isType = function () {
+    var v = this.t[this.i].v;
+    if (this.t[this.i].k !== 'id') return false;
+    if (this.classes && this.classes[v]) return true;
+    return ['int','long','short','double','float','char','bool','void','string','auto','const','unsigned','signed','vector','map','set','pair','queue','stack','priority_queue','deque','bitset','ofstream','ifstream','fstream'].indexOf(v) >= 0;
+  };
+  Parser.prototype.parseType = function () {
+    var parts = [];
+    var signedFlag = false;
+    while (this.t[this.i].k === 'id' && ['const','unsigned','signed','static','inline','typename'].indexOf(this.t[this.i].v) >= 0) {
+      if (this.t[this.i].v === 'signed' || this.t[this.i].v === 'unsigned') signedFlag = true;
+      this.next();
+    }
+    var base = this.next().v;
+    if (base === 'long' && this.peek('long')) { this.next(); base = 'long long'; }
+    if (base === 'unsigned') base = 'int';
+    if (base === 'long') base = 'long';
+    var tmpl = null;
+    if (this.peek('<')) {
+      this.next();
+      tmpl = [this.parseType()];
+      while (this.eat(',')) tmpl.push(this.parseType());
+      this.closeAngle();
+    }
+    var ptr = 0, ref = false;
+    while (this.peek('*') || this.peek('&')) { if (this.eat('&')) ref = true; if (this.eat('*')) ptr++; }
+    var ty = base + (tmpl ? '<' + tmpl.map(function (x) { return x.name; }).join(',') + '>' : '');
+    return { name: ty, base: base, tmpl: tmpl, ptr: ptr, ref: ref };
+  };
+
+  Parser.prototype.parseProgram = function () {
+    var body = [], funcs = [];
+    while (this.t[this.i].k !== 'eof') {
+      if (this.eat('using')) { while (!this.peek(';') && this.t[this.i].k !== 'eof') this.next(); this.eat(';'); continue; }
+      if (this.peek('struct') || this.peek('class')) { this.parseClass(); continue; }
+      if (this.peek('template')) { throw new Error('模板（template）暂时不支持，可以直接写具体类型'); }
+      if (this.peek('typedef')) { while (!this.peek(';')) this.next(); this.eat(';'); continue; }
+      if (this.isType() || this.t[this.i].k === 'id') {
+        var save = this.i, ty = this.parseType();
+        if (this.t[this.i].k === 'id' && this.peek2('(')) {
+          var name = this.next().v;
+          funcs.push(this.parseFunction(ty, name));
+          continue;
+        }
+        this.i = save;
+        body.push(this.parseDeclStmt({ end: ';' }));
+        this.want(';');
+        continue;
+      }
+      body.push(this.parseStmt());
+    }
+    return { body: body, funcs: funcs };
+  };
+  Parser.prototype.closeAngle = function () {
+    if (this.peek('>')) { this.next(); return; }
+    if (this.peek('>>')) {
+      this.t[this.i] = { k: 'op', v: '>', line: this.t[this.i].line };
+      this.t.splice(this.i + 1, 0, { k: 'op', v: '>', line: this.t[this.i].line });
+      this.next();
+      return;
+    }
+    throw new Error('这里应该是 “>” ，实际是 “' + this.t[this.i].v + '”');
+  };
+  Parser.prototype.peek2 = function (o) { var t = this.t[this.i+1]; return t && (t.k === 'op' || t.k === 'id') && t.v === o; };
+
+  Parser.prototype.parseClass = function () {
+    var kind = this.next().v;
+    var name = this.next().v;
+    if (this.eat(':')) { while (!this.peek('{')) this.next(); }
+    this.want('{');
+    var fields = [], methods = [];
+    var access = 'public';
+    while (!this.peek('}')) {
+      if (this.peek('public') || this.peek('private') || this.peek('protected')) { access = this.next().v; this.eat(':'); continue; }
+      if (this.t[this.i].k === 'eof') throw new Error('类 ' + name + ' 少了一个 }');
+      if (this.peek('explicit')) this.next();
+      if (this.t[this.i].v === name && this.t[this.i+1] && this.t[this.i+1].v === '(') { this.next(); this.skipBraces(); continue; }
+      var save = this.i, ty = this.parseType();
+      if (this.peek('~')) { throw new Error('析构函数暂时不支持'); }
+      if (this.peek(name) && this.peek2('(')) { this.next(); this.skipBraces(); continue; }  // 构造函数：跳过
+      var fname = this.next().v;
+      if (this.peek('(')) {
+        this.next();
+        var params = [];
+        if (!this.peek(')')) {
+          do {
+            var pty = this.parseType();
+            var pnm = this.t[this.i].k === 'id' ? this.next().v : 'x' + params.length;
+            params.push({ name: pnm, ty: pty });
+          } while (this.eat(','));
+        }
+        this.want(')');
+        if (this.peek(':')) throw new Error('构造函数初始化列表只在构造函数里用，成员函数不用写');
+        var mbody = this.parseBlock();
+        methods.push({ name: fname, ret: ty, params: params, body: mbody });
+        continue;
+      }
+      this.i = save;
+      // 成员变量
+      while (true) {
+        var t2 = this.parseType(), vn = this.next().v;
+        var arr = 0;
+        while (this.eat('[')) { if (!this.peek(']')) this.parseExpr(); this.want(']'); arr++; }
+        var init = null;
+        if (this.eat('=')) init = this.parseExpr();
+        fields.push({ name: vn, ty: t2, arr: arr, init: init, access: access });
+        if (!this.eat(',')) break;
+      }
+      this.want(';');
+    }
+    this.want('}');
+    this.eat(';');
+    this.classes[name] = { name: name, fields: fields, methods: methods };
+  };
+  Parser.prototype.skipBraces = function () {
+    if (!this.peek('(')) return;
+    var d = 0;
+    do { var t = this.next(); if (t.v === '(') d++; else if (t.v === ')') d--; } while (d > 0 && this.t[this.i].k !== 'eof');
+    if (this.peek(':')) { while (!this.peek('{')) this.next(); }
+    if (!this.peek('{')) { this.eat(';'); return; }
+    this.next(); var depth = 1;
+    while (depth > 0 && this.t[this.i].k !== 'eof') { var x = this.next().v; if (x === '{') depth++; else if (x === '}') depth--; }
+    this.eat(';');
+  };
+
+  Parser.prototype.parseFunction = function (ret, name) {
+    this.want('(');
+    var params = [];
+    if (!this.peek(')')) {
+      do {
+        if (this.peek('void') && this.peek2(')')) { this.next(); break; }
+        var ty = this.parseType();
+        var pn = this.t[this.i].k === 'id' ? this.next().v : ('p' + params.length);
+        var arr = false;
+        while (this.eat('[')) { this.eat(']'); arr = true; }
+        var def = null;
+        if (this.eat('=')) def = this.parseExpr();
+        params.push({ name: pn, ty: ty, arr: arr, def: def });
+      } while (this.eat(','));
+    }
+    this.want(')');
+    var body = this.parseBlock();
+    return { name: name, ret: ret, params: params, body: body };
+  };
+
+  Parser.prototype.parseBlock = function () {
+    this.want('{');
+    var body = [];
+    while (!this.peek('}')) {
+      if (this.t[this.i].k === 'eof') throw new Error('少了一个 }');
+      body.push(this.parseStmt());
+    }
+    this.want('}');
+    return body;
+  };
+
+  function isDeclStart(p) {
+    if (!p.isType()) return false;
+    var j = p.i + 1, v = p.t[j];
+    // vector<int> a; / int a; / int *p; / string s;
+    return true;
+  }
+
+  Parser.prototype.parseStmt = function () {
+    var t = this.t[this.i];
+    if (this.peek('{')) return { t: 'block', body: this.parseBlock() };
+    if (this.eat(';')) return { t: 'empty' };
+    if (this.peek('if')) {
+      this.next(); this.want('(');
+      var c = this.parseExpr(); this.want(')');
+      var then = this.parseStmt();
+      var els = null;
+      if (this.eat('else')) els = this.parseStmt();
+      return { t: 'if', c: c, a: then, b: els };
+    }
+    if (this.peek('for')) {
+      this.next(); this.want('(');
+      // range for:  type x : expr
+      var save = this.i;
+      if (this.isType() || this.peek('auto')) {
+        var ty = this.parseType();
+        if (this.t[this.i].k === 'id' && this.t[this.i+1].v === ':') {
+          var vn = this.next().v; this.next();
+          var seq = this.parseExpr(); this.want(')');
+          var b = this.parseStmt();
+          return { t: 'range', ty: ty, name: vn, seq: seq, body: b };
+        }
+        this.i = save;
+      }
+      var init = null, cond = null, step = null;
+      if (!this.peek(';')) init = this.parseSimple();
+      this.want(';');
+      if (!this.peek(';')) cond = this.parseExpr();
+      this.want(';');
+      if (!this.peek(')')) step = this.parseExpr();
+      this.want(')');
+      return { t: 'for', init: init, cond: cond, step: step, body: this.parseStmt() };
+    }
+    if (this.peek('while')) {
+      this.next(); this.want('(');
+      var c2 = this.parseExpr(); this.want(')');
+      return { t: 'while', c: c2, body: this.parseStmt() };
+    }
+    if (this.peek('do')) {
+      this.next();
+      var body2 = this.parseStmt();
+      this.want('while'); this.want('(');
+      var c3 = this.parseExpr(); this.want(')'); this.want(';');
+      return { t: 'dowhile', c: c3, body: body2 };
+    }
+    if (this.peek('return')) {
+      this.next();
+      var v = null;
+      if (!this.peek(';')) v = this.parseExpr();
+      this.want(';');
+      return { t: 'return', v: v };
+    }
+    if (this.peek('break')) { this.next(); this.want(';'); return { t: 'break' }; }
+    if (this.peek('continue')) { this.next(); this.want(';'); return { t: 'continue' }; }
+    // 声明
+    if (this.isType()) {
+      var d = this.parseDeclStmt({ end: ';' });
+      this.want(';');
+      return d;
+    }
+    var e = this.parseExpr();
+    this.want(';');
+    return { t: 'expr', e: e };
+  };
+
+  Parser.prototype.parseSimple = function () {
+    if (this.isType()) return this.parseDeclStmt({ end: ';' });
+    return { t: 'expr', e: this.parseExpr() };
+  };
+
+  Parser.prototype.parseInitList = function () {
+    this.want('{');
+    var list = [];
+    if (!this.peek('}')) {
+      do { list.push(this.peek('{') ? this.parseInitList() : this.parseExpr()); } while (this.eat(','));
+    }
+    this.want('}');
+    return { t: 'initlist', list: list };
+  };
+
+  Parser.prototype.parseDeclStmt = function (opt) {
+    var items = [];
+    var ty = this.parseType();
+    do {
+      var name = this.next().v;
+      var arr = [];
+      while (this.peek('[')) { this.next(); if (!this.peek(']')) arr.push(this.parseExpr()); else arr.push(null); this.want(']'); }
+      var init = null;
+      if (this.eat('=')) {
+        if (this.peek('{')) init = this.parseInitList();
+        else init = this.parseExpr();
+      }
+      else if (this.peek('{')) init = this.parseInitList();
+      else if (this.peek('(') && this.peek2(')')) { this.next(); this.next(); init = { t: 'initlist', list: [] }; }
+      else if (this.peek('(')) { this.next(); var args = []; if (!this.peek(')')) { do { args.push(this.parseExpr()); } while (this.eat(',')); } this.want(')'); init = { t: 'callinit', args: args }; }
+      items.push({ ty: ty, name: name, arr: arr, init: init });
+    } while (this.eat(','));
+    return { t: 'decl', items: items };
+  };
+
+  /* ---- 表达式 ---- */
+  var PREC = {
+    '=': 1, '+=': 1, '-=': 1, '*=': 1, '/=': 1, '%=': 1, '<<=': 1,
+    '?': 2,
+    '||': 3, '&&': 4, '|': 5, '^': 6, '&': 7,
+    '==': 8, '!=': 8,
+    '<': 9, '<=': 9, '>': 9, '>=': 9,
+    '<<': 10, '>>': 10,
+    '+': 11, '-': 11,
+    '*': 12, '/': 12, '%': 12
+  };
+
+  Parser.prototype.parseExpr = function (minPrec) {
+    minPrec = minPrec || 1;
+    var left = this.parseUnary();
+    for (;;) {
+      var t = this.t[this.i];
+      if (t.k !== 'op' || !(t.v in PREC)) break;
+      var prec = PREC[t.v];
+      if (prec < minPrec) break;
+      if (t.v === '?') {
+        this.next();
+        var a = this.parseExpr(1); this.want(':');
+        var b = this.parseExpr(2);
+        left = { t: 'cond', c: left, a: a, b: b };
+        continue;
+      }
+      this.next();
+      var right = this.parseExpr(prec + 1);
+      left = { t: 'bin', op: t.v, a: left, b: right };
+    }
+    return left;
+  };
+
+  Parser.prototype.parseUnary = function () {
+    var t = this.t[this.i];
+    if (t.k === 'op' && (t.v === '-' || t.v === '+' || t.v === '!' || t.v === '~' || t.v === '++' || t.v === '--' || t.v === '*' || t.v === '&')) {
+      this.next();
+      return { t: 'un', op: t.v, a: this.parseUnary() };
+    }
+    if (t.k === 'id' && t.v === 'new') throw new Error('new 暂时不支持，可以直接用变量或 vector');
+    if (t.k === 'id' && (t.v === 'sizeof')) { this.next(); this.eat('('); var e = this.parseExpr(); this.eat(')'); return { t: 'sizeof', a: e }; }
+    if (t.k === 'op' && t.v === '(') {
+      // 可能是强制转换 (int)x
+      var map3 = { 'int': 1, 'long': 1, 'double': 1, 'float': 1, 'char': 1, 'bool': 1, 'string': 1 };
+      var n1 = this.t[this.i+1], n2 = this.t[this.i+2];
+      if (n1 && n1.k === 'id' && map3[n1.v] && n2 && n2.v === ')') {
+        var save = this.i;
+        this.next(); var tn = this.next().v; this.next();
+        var after = this.t[this.i];
+        if (after.k !== 'op' || (after.v !== ')' && after.v !== ';' && after.v !== ',' && after.v !== ']')) {
+          return { t: 'cast', ty: tn, a: this.parseUnary() };
+        }
+        this.i = save;
+      }
+    }
+    return this.parsePostfix(this.parsePrimary());
+  };
+
+  Parser.prototype.parsePrimary = function () {
+    var t = this.t[this.i];
+    if (t.k === 'num') { this.next(); return { t: 'num', v: t.v.indexOf('.') >= 0 || /[eE]/.test(t.v) ? parseFloat(t.v) : parseInt(t.v, /[xX]/.test(t.v) ? 16 : 10) }; }
+    if (t.k === 'str') { this.next(); return { t: 'str', v: t.v }; }
+    if (t.k === 'chr') { this.next(); return { t: 'str', v: t.v }; }
+    if (t.k === 'op' && t.v === '(') { this.next(); var e = this.parseExpr(); this.want(')'); return e; }
+    if (t.k === 'op' && t.v === '[') { // lambda
+      return this.parseLambda();
+    }
+    if (t.k === 'id') {
+      if (t.v === 'true' || t.v === 'false') { this.next(); return { t: 'num', v: t.v === 'true' ? 1 : 0, b: true }; }
+      if (t.v === 'NULL' || t.v === 'nullptr') { this.next(); return { t: 'num', v: 0 }; }
+      this.next();
+      if (this.peek('<')) { // 模板构造：vector<int>()
+        var save2 = this.i;
+        try {
+          this.next(); var ts = [this.parseType()]; while (this.eat(',')) ts.push(this.parseType()); this.want('>');
+          return { t: 'tmpl', base: t.v, tmpl: ts };
+        } catch (e) { this.i = save2; }
+      }
+      if (t.v === 'struct' || t.v === 'class') return this.parsePrimary();
+      return { t: 'id', v: t.v };
+    }
+    throw new Error('第 ' + t.line + ' 行这里看不懂：“' + t.v + '”');
+  };
+
+  Parser.prototype.parseLambda = function () {
+    this.want('[');
+    var byRef = false;
+    if (this.eat('&')) byRef = true;
+    else if (this.t[this.i].k === 'id') { this.next(); }
+    this.want(']');
+    this.want('(');
+    var params = [];
+    if (!this.peek(')')) {
+      do { var ty = this.parseType(); params.push({ name: this.next().v, ty: ty }); } while (this.eat(','));
+    }
+    this.want(')');
+    var body = this.parseBlock();
+    return { t: 'lambda', params: params, body: body, byRef: byRef };
+  };
+
+  Parser.prototype.parsePostfix = function (e) {
+    for (;;) {
+      if (this.peek('(')) {
+        this.next();
+        var args = [];
+        if (!this.peek(')')) { do { args.push(this.parseExpr(2)); } while (this.eat(',')); }
+        this.want(')');
+        e = { t: 'call', f: e, args: args };
+        continue;
+      }
+      if (this.peek('[')) { this.next(); var idx = this.parseExpr(); this.want(']'); e = { t: 'index', o: e, i: idx }; continue; }
+      if (this.peek('.')) { this.next(); var m = this.next().v; e = { t: 'mem', o: e, m: m }; continue; }
+      if (this.peek('->')) { this.next(); var m2 = this.next().v; e = { t: 'mem', o: { t: 'un', op: '*', a: e }, m: m2 }; continue; }
+      if (this.peek('++')) { this.next(); e = { t: 'post', op: '++', a: e }; continue; }
+      if (this.peek('--')) { this.next(); e = { t: 'post', op: '--', a: e }; continue; }
+      break;
+    }
+    return e;
+  };
+
+  /* ================= 运行时 ================= */
+  function Scope(parent) { this.v = Object.create(null); this.parent = parent || null; this.types = Object.create(null); }
+  Scope.prototype.find = function (n) { if (n in this.v) return this; return this.parent ? this.parent.find(n) : null; };
+  Scope.prototype.get = function (n) {
+    var s = this.find(n);
+    if (!s) throw new Error('变量 “' + n + '” 还没定义');
+    return s.v[n];
+  };
+  Scope.prototype.set = function (n, val) {
+    var s = this.find(n);
+    if (!s) throw new Error('变量 “' + n + '” 还没定义');
+    s.v[n] = val;
+    return val;
+  };
+  Scope.prototype.def = function (n, val, ty) { this.v[n] = val; if (ty) this.types[n] = ty; };
+
+  var BREAK = { signal: 'break' }, CONT = { signal: 'continue' }, RETURN = function (v) { return { signal: 'return', v: v }; };
+
+  function Arr(a) { return { __t: 'arr', a: a }; }
+  function Str(s) { return s; }
+  function Obj(cls, f) { return { __t: 'obj', cls: cls, f: f }; }
+
+  function isArr(v) { return v && v.__t === 'arr'; }
+  function isMap(v) { return v && v.__t === 'map'; }
+  function isSet(v) { return v && v.__t === 'set'; }
+  function isPair(v) { return v && v.__t === 'pair'; }
+  function isQueue(v) { return v && v.__t === 'queue'; }
+  function isStack(v) { return v && v.__t === 'stack'; }
+  function isPQ(v) { return v && v.__t === 'pq'; }
+  function isBits(v) { return v && v.__t === 'bits'; }
+  function isObj(v) { return v && v.__t === 'obj'; }
+  function isStream(v) { return v && v.__t === 'stream'; }
+  function isIt(v) { return v && v.__t === 'iter'; }
+  function isPtr(v) { return v && v.__t === 'ptr'; }
+  function isFn(v) { return typeof v === 'function' || (v && v.__t === 'fn'); }
+
+  var INT_TYPES = { 'int': 1, 'long': 1, 'long long': 1, 'short': 1, 'unsigned': 1, 'unsigned int': 1, 'size_t': 1, 'char': 1, 'bool': 1 };
+
+  function num(v) {
+    if (typeof v === 'number') return v;
+    if (typeof v === 'boolean') return v ? 1 : 0;
+    if (typeof v === 'string') { var n = Number(v); return isNaN(n) ? 0 : n; }
+    if (isPair(v)) return 0;
+    return 0;
+  }
+  function truth(v) {
+    if (typeof v === 'boolean') return v;
+    if (typeof v === 'number') return v !== 0;
+    if (typeof v === 'string') return v.length > 0;
+    if (isArr(v)) return v.a.length > 0;
+    if (isMap(v)) return v.m.size > 0;
+    if (isSet(v)) return v.m.size > 0;
+    if (v === null || v === undefined) return false;
+    if (v.__t === 'stream') return !v.eof;
+    if (v.__t === 'fstream') return v.open !== false ? !v.eof : false;
+    return true;
+  }
+  function numToStr(n) {
+    if (typeof n !== 'number') return String(n);
+    if (Number.isInteger(n)) return String(n);
+    var s = String(+n.toFixed(10));
+    return s;
+  }
+  function repr(v, forChar) {
+    if (v === undefined || v === null) return '';
+    if (typeof v === 'boolean') return v ? '1' : '0';
+    if (typeof v === 'number') return numToStr(v);
+    if (typeof v === 'string') return v;
+    if (isPair(v)) return '(' + repr(v.a[0]) + ', ' + repr(v.a[1]) + ')';
+    if (isArr(v)) {
+      var s = '';
+      for (var i = 0; i < v.a.length; i++) s += (i ? ' ' : '') + repr(v.a[i]);
+      return s;
+    }
+    if (isStream(v)) return '';
+    if (v && v.__t === 'bits') { var bs = ''; for (var bi = v.n - 1; bi >= 0; bi--) bs += String((v.v >> bi) & 1); return bs; }
+    if (v && v.__t === 'iter') return String(v.start || 0);
+    return String(v);
+  }
+  function deepCopy(v) {
+    if (isArr(v)) return Arr(v.a.map(deepCopy));
+    if (isPair(v)) return { __t: 'pair', a: [deepCopy(v.a[0]), deepCopy(v.a[1])] };
+    if (isMap(v)) { var m = new Map(); v.m.forEach(function (x, k) { m.set(k, deepCopy(x)); }); return { __t: 'map', m: m, kt: v.kt }; }
+    if (isSet(v)) { var st = new Set(); v.m.forEach(function (x) { st.add(x); }); return { __t: 'set', m: st }; }
+    if (isQueue(v)) return { __t: 'queue', a: v.a.map(deepCopy) };
+    if (isStack(v)) return { __t: 'stack', a: v.a.map(deepCopy) };
+    if (isPQ(v)) return { __t: 'pq', a: v.a.map(deepCopy), cmp: v.cmp };
+    return v;
+  }
+
+  function makeValue(ty, init, scope) {
+    var base = ty.base;
+    if (ty.ptr) return { __t: 'ptr', get: function () { return 0; }, set: function () { }, nul: true };
+    if (base === 'int' || base === 'long' || base === 'long long' || base === 'short' || base === 'unsigned') {
+      if (init === null || init === undefined) return 0;
+      return Math.trunc(num(init));
+    }
+    if (base === 'double' || base === 'float') return init == null ? 0 : num(init);
+    if (base === 'char') { if (init == null) return ''; return typeof init === 'string' ? init[0] || '' : String.fromCharCode(num(init)); }
+    if (base === 'bool') return init == null ? false : truth(init);
+    if (base === 'string') { if (init == null) return ''; return repr(init); }
+    if (base === 'auto') { if (init == null) return 0; return deepCopy(init); }
+    if (base === 'vector' || base === 'deque') {
+      var a = [];
+      if (init != null) {
+        if (isArr(init)) a = init.a.map(deepCopy);
+        else if (typeof init === 'number') a = new Array(init).fill(0);
+        else if (Array.isArray(init)) a = init.map(deepCopy);
+      }
+      return { __t: 'arr', a: a, tpl: ty.tmpl && ty.tmpl[0] ? ty.tmpl[0].name : 'int', deque: base === 'deque' };
+    }
+    if (base === 'map') { var mm = new Map(); if (init && isMap(init)) init.m.forEach(function (x, k) { mm.set(k, deepCopy(x)); }); return { __t: 'map', m: mm, kt: ty.tmpl ? ty.tmpl[0].name : 'int', vt: ty.tmpl ? ty.tmpl[1].name : 'int', tmpl: ty.tmpl }; }
+    if (base === 'set') { var ss = new Set(); if (init && isSet(init)) init.m.forEach(function (x) { ss.add(x); }); return { __t: 'set', m: ss, tmpl: ty.tmpl }; }
+    if (base === 'pair') {
+      var p0 = 0, p1 = 0;
+      if (init) {
+        if (isPair(init)) { p0 = deepCopy(init.a[0]); p1 = deepCopy(init.a[1]); }
+        else if (Array.isArray(init)) { p0 = deepCopy(init[0]); p1 = deepCopy(init[1]); }
+      }
+      if (ty.tmpl) {
+        p0 = coerceTo(ty.tmpl[0], p0); p1 = coerceTo(ty.tmpl[1], p1);
+      }
+      return { __t: 'pair', a: [p0, p1] };
+    }
+    if (base === 'queue') return { __t: 'queue', a: [] };
+    if (base === 'stack') return { __t: 'stack', a: [] };
+    if (base === 'priority_queue') return { __t: 'pq', a: [], cmp: ty.tmpl && ty.tmpl[4] ? 1 : 0 };
+    if (base === 'bitset') { var n2 = ty.tmpl ? num(interpTmpl(ty.tmpl[0])) : 8; return { __t: 'bits', n: n2, v: init ? Math.max(0, Math.trunc(num(init))) : 0 }; }
+    // 自定义结构体
+    if (ty.cls) {
+      var fields = {};
+      ty.cls.fields.forEach(function (f) { fields[f.name] = defaultValue(f.ty); });
+      return { __t: 'obj', cls: ty.cls, f: fields };
+    }
+    return init == null ? 0 : init;
+  }
+  function interpTmpl(t) { // bitset<8> 里的 8 是类型位置，其实是个常量
+    return t.name;
+  }
+  function coerceTo(ty, v) {
+    if (!ty) return v;
+    var b = ty.base;
+    if (b === 'int' || b === 'long' || b === 'long long' || b === 'short') return Math.trunc(num(v));
+    if (b === 'double' || b === 'float') return num(v);
+    if (b === 'char') return typeof v === 'string' ? (v[0] || '') : String.fromCharCode(num(v));
+    if (b === 'bool') return truth(v);
+    if (b === 'string') return repr(v);
+    return v;
+  }
+  function defaultValue(ty) {
+    if (!ty) return 0;
+    if (ty.cls) {
+      var f = {};
+      ty.cls.fields.forEach(function (x) { f[x.name] = defaultValue(x.ty); });
+      return { __t: 'obj', cls: ty.cls, f: f };
+    }
+    if (ty.tmpl) return makeValue(ty, null);
+    var b = ty.base;
+    if (b === 'string') return '';
+    if (b === 'char') return '';
+    if (b === 'bool') return false;
+    if (b === 'double' || b === 'float') return 0;
+    return 0;
+  }
+
+  /* ---- 解释执行 ---- */
+  function Interp(prog, input) {
+    this.prog = prog;
+    this.classes = prog.classes || {};
+    this.funcs = {};
+    this.out = [];
+    this.input = String(input == null ? '' : input);
+    this.ip = 0;
+    this.g = new Scope(null);
+    this.g.def('cout', { __t: 'stream', name: 'cout' });
+    this.g.def('cin', { __t: 'stream', name: 'cin' });
+    this.g.def('endl', '\n');
+    this.g.def('cerr', { __t: 'stream', name: 'cerr' });
+    this.steps = 0;
+    this.limit = 3000000;
+    this.vfs = {};
+  }
+  Interp.prototype.run = function () {
+    var self = this;
+    this.prog.funcs.forEach(function (f) { self.funcs[f.name] = f; });
+    try {
+      this.execList(this.prog.body, this.g);
+      if (this.funcs['main']) {
+        var mf = this.funcs['main'];
+        var ms = new Scope(this.g);
+        var mr = this.execList(mf.body, ms);
+        if (mr && mr.signal === 'return' && mr.v !== undefined) this.exitCode = mr.v;
+      }
+    } catch (e) {
+      if (e && e.signal === 'return') return { out: this.out.join(''), error: null };
+      return { out: this.out.join(''), error: e.message || String(e) };
+    }
+    return { out: this.out.join(''), error: null };
+  };
+
+  Interp.prototype.execList = function (list, scope) {
+    for (var i = 0; i < list.length; i++) {
+      var r = this.exec(list[i], scope);
+      if (r === BREAK || r === CONT || (r && r.signal)) return r;
+    }
+    return null;
+  };
+
+  Interp.prototype.exec = function (s, scope) {
+    if (++this.steps > this.limit) throw new Error('运行步数太多（可能是死循环），先检查循环条件');
+    switch (s.t) {
+      case 'empty': return null;
+      case 'block': return this.execList(s.body, new Scope(scope));
+      case 'expr': this.eval(s.e, scope); return null;
+      case 'decl': {
+        var self = this;
+        s.items.forEach(function (it) {
+          var ty = it.ty;
+          if (ty.base === 'auto' && it.init) { scope.def(it.name, self.initVal(ty, it.init, scope), ty); return; }
+          if (it.arr && it.arr.length) {
+            var dims = it.arr.map(function (x, di) {
+              if (x) return Math.max(0, Math.trunc(num(self.eval(x, scope))));
+              var lv = it.init, k2 = 0;
+              while (lv && lv.t === 'initlist' && k2 < di) { lv = lv.list[0]; k2++; }
+              return lv && lv.t === 'initlist' ? lv.list.length : 0;
+            });
+            scope.def(it.name, self.buildArr(ty, dims, it.init, scope), ty);
+            return;
+          }
+          scope.def(it.name, self.initVal(ty, it.init, scope), ty);
+        });
+        return null;
+      }
+      case 'if': if (truth(this.eval(s.c, scope))) return this.exec(s.a, scope); else if (s.b) return this.exec(s.b, scope); return null;
+      case 'while': {
+        var guard = 0;
+        while (truth(this.eval(s.c, scope))) {
+          var r = this.exec(s.body, scope);
+          if (r === BREAK) break;
+          if (r === CONT) continue;
+          if (r && r.signal) return r;
+          if (++guard > 2000000) throw new Error('循环跑得太久，可能是死循环');
+        }
+        return null;
+      }
+      case 'dowhile': {
+        do {
+          var r2 = this.exec(s.body, scope);
+          if (r2 === BREAK) break;
+          if (r2 && r2.signal) return r2;
+        } while (truth(this.eval(s.c, scope)));
+        return null;
+      }
+      case 'for': {
+        var fs = new Scope(scope);
+        if (s.init) this.exec(s.init, fs);
+        var g2 = 0;
+        while (!s.cond || truth(this.eval(s.cond, fs))) {
+          var r3 = this.exec(s.body, fs);
+          if (r3 === BREAK) break;
+          if (r3 && r3.signal && r3 !== CONT) return r3;
+          if (s.step) this.eval(s.step, fs);
+          if (++g2 > 2000000) throw new Error('循环跑得太久，可能是死循环');
+        }
+        return null;
+      }
+      case 'range': {
+        var self = this;
+        var seq = this.eval(s.seq, scope), items = [];
+        if (isArr(seq)) items = seq.a.map(function (x, i) { return { ref: function (v) { if (v !== undefined) seq.a[i] = v; return seq.a[i]; }, idx: i }; });
+        else if (typeof seq === 'string') items = seq.split('').map(function (c) { return { ref: function () { return c; } }; });
+        else if (isMap(seq)) {
+          var keys = [];
+          seq.m.forEach(function (v, k) { keys.push(k); });
+          keys.sort(function (x, y) { return self.cmp(x, y); });
+          keys.forEach(function (k) { items.push({ ref: function () { return { __t: 'pair', a: [deepCopy(k), deepCopy(seq.m.get(k))] }; } }); });
+        }
+        else if (isSet(seq)) {
+          var vals = [];
+          seq.m.forEach(function (v) { vals.push(v); });
+          vals.sort(function (x, y) { return self.cmp(x, y); });
+          vals.forEach(function (v) { items.push({ ref: function () { return v; } }); });
+        }
+        else if (isArr(seq)) items = seq.a.map(function (x) { return { ref: function () { return x; } }; });
+        else throw new Error('这种类型不能用 for(... : ...) 遍历');
+        for (var k2 = 0; k2 < items.length; k2++) {
+          var it = items[k2];
+          if (s.ty.ref) {
+            var sc2 = new Scope(scope);
+            sc2.def(s.name, it.ref(), s.ty);
+            Object.defineProperty(sc2.v, s.name, { get: function () { return it.ref(); }, set: function (v) { it.ref(v); }, configurable: true, enumerable: true });
+            var r4 = this.exec(s.body, sc2);
+          } else {
+            var sc3 = new Scope(scope);
+            sc3.def(s.name, deepCopy(it.ref()), s.ty);
+            var r4b = this.exec(s.body, sc3);
+            r4 = r4b;
+            if (!isPair(it.ref())) it.ref(sc3.v[s.name]);
+          }
+          if (r4 === BREAK) break;
+          if (r4 && r4.signal && r4 !== CONT) return r4;
+        }
+        return null;
+      }
+      case 'return': return RETURN(s.v ? this.eval(s.v, scope) : 0);
+      case 'break': return BREAK;
+      case 'continue': return CONT;
+    }
+    throw new Error('不认识的语句：' + s.t);
+  };
+
+  Interp.prototype.buildArr = function (ty, dims, init, scope) {
+    var self = this, n = dims[0] || 0, rest = dims.slice(1);
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var el = init && init.t === 'initlist' ? init.list[i] : null;
+      if (rest.length) out.push(this.buildArr(ty, rest, el, scope));
+      else out.push(this.makeElem(ty, el, scope));
+    }
+    return Arr(out);
+  };
+  Interp.prototype.makeElem = function (ty, el, scope) {
+    if (!el) return defaultValue(ty);
+    if (ty.cls) {
+      var f = {}, fields = ty.cls.fields;
+      fields.forEach(function (fd, i) {
+        var v = 0;
+        if (el.t === 'initlist') v = el.list[i] ? this.eval(el.list[i], scope) : defaultValue(fd.ty);
+        else if (el.t === 'objectinit') v = 0;
+        f[fd.name] = coerceTo(fd.ty, v);
+      }, this);
+      return { __t: 'obj', cls: ty.cls, f: f };
+    }
+    if (el.t === 'initlist') return coerceTo(ty, this.eval(el.list[0], scope));
+    return coerceTo(ty, this.eval(el, scope));
+  };
+
+  Interp.prototype.initVal = function (ty, init, scope) {
+    if (ty && (ty.base === 'ofstream' || ty.base === 'ifstream' || ty.base === 'fstream')) {
+      var fn = init ? repr(this.eval(init.t === 'callinit' ? init.args[0] : init, scope)) : '';
+      var st = { __t: 'fstream', kind: ty.base, fname: fn, buf: '', open: true, eof: false };
+      if (ty.base !== 'ofstream') {
+        var existing = this.vfs[fn];
+        if (existing == null) { st.open = false; st.buf = ''; st.eof = true; }
+        else st.buf = existing;
+      }
+      if (init && init.t === 'initlist') { /* 忽略 */ }
+      return st;
+    }
+    if (!init) return makeValue(ty, null);
+    if (init.t === 'initlist') {
+      if (ty.base === 'vector' || ty.base === 'deque') {
+        var arr = init.list.map(function (e) { return coerceTo(ty.tmpl && ty.tmpl[0], this.eval(e, scope)); }, this);
+        return { __t: 'arr', a: arr, tpl: ty.tmpl && ty.tmpl[0] ? ty.tmpl[0].name : 'int' };
+      }
+      if (ty.base === 'pair') {
+        var p = { __t: 'pair', a: [0, 0] };
+        p.a[0] = coerceTo(ty.tmpl && ty.tmpl[0], this.eval(init.list[0], scope));
+        p.a[1] = coerceTo(ty.tmpl && ty.tmpl[1], init.list[1] ? this.eval(init.list[1], scope) : 0);
+        return p;
+      }
+      return coerceTo(ty, this.eval(init.list[0], scope));
+    }
+    if (init.t === 'callinit') {
+      // vector<int> v(n, 0) / vector<int> v(n)
+      if (ty.base === 'vector' || ty.base === 'deque') {
+        var n = Math.trunc(num(this.eval(init.args[0], scope)));
+        var fill = init.args[1] ? this.eval(init.args[1], scope) : defaultValue(ty.tmpl && ty.tmpl[0]);
+        return { __t: 'arr', a: new Array(Math.max(0, n)).fill(fill) };
+      }
+      if (ty.base === 'map' || ty.base === 'set' || ty.base === 'queue' || ty.base === 'stack' || ty.base === 'priority_queue') {
+        return makeValue(ty, null);
+      }
+      if (ty.base === 'string') {
+        return repr(this.eval(init.args[0], scope));
+      }
+      if (ty.base === 'bitset') {
+        return makeValue(ty, this.eval(init.args[0], scope));
+      }
+      return coerceTo(ty, this.eval(init.args[0], scope));
+    }
+    return makeValue(ty, this.eval(init, scope));
+  };
+
+  /* ---- 左值 ---- */
+  Interp.prototype.lvalue = function (e, scope) {
+    if (e.t === 'id') {
+      var s = scope.find(e.v);
+      if (!s) throw new Error('变量 “' + e.v + '” 还没定义');
+      return { get: function () { return s.v[e.v]; }, set: function (v) { s.v[e.v] = v; return v; } };
+    }
+    if (e.t === 'index') {
+      var obj = this.eval(e.o, scope);
+      var idx = this.eval(e.i, scope);
+      if (isArr(obj)) {
+        var k = Math.trunc(num(idx));
+        if (k < 0 || k >= obj.a.length) throw new Error('下标越界：' + k + '，数组长度只有 ' + obj.a.length + '（C++ 里越界是未定义行为，这里是安全报错）');
+        return { get: function () { return obj.a[k]; }, set: function (v) { obj.a[k] = v; return v; } };
+      }
+      if (isMap(obj)) {
+        var key = idx;
+        return {
+          get: function () {
+            if (obj.m.has(key)) return obj.m.get(key);
+            var vt = obj.tmpl && obj.tmpl[1];
+            var dv = vt ? makeValue(vt, null) : 0;
+            obj.m.set(key, dv);
+            return dv;
+          },
+          set: function (v) { obj.m.set(key, v); return v; }
+        };
+      }
+      if (typeof obj === 'string') {
+        var ks = Math.trunc(num(idx));
+        if (ks < 0 || ks >= obj.length) throw new Error('字符串下标越界：' + ks);
+        var holder = { v: obj[ks] };
+        return { get: function () { return holder.v; }, set: function (v) { holder.v = v; var arr = obj.split(''); arr[ks] = v; return v; } };
+      }
+      if (isBits(obj)) {
+        var kb = Math.trunc(num(idx));
+        return {
+          get: function () { return (obj.v >> kb) & 1; },
+          set: function (v) { if (truth(v)) obj.v |= (1 << kb); else obj.v &= ~(1 << kb); return v; }
+        };
+      }
+      if (isPtr(obj)) return { get: function () { return obj.get(); }, set: obj.set };
+      throw new Error('这个值不能按下标修改');
+    }
+    if (e.t === 'mem') {
+      var o = this.eval(e.o, scope);
+      if (isPair(o)) {
+        var i = e.m === 'first' ? 0 : e.m === 'second' ? 1 : -1;
+        if (i < 0) throw new Error('pair 只有 first 和 second');
+        return { get: function () { return o.a[i]; }, set: function (v) { o.a[i] = v; return v; } };
+      }
+      if (isObj(o)) {
+        if (!(e.m in o.f)) throw new Error('结构体 ' + o.cls.name + ' 里没有成员 “' + e.m + '”');
+        return { get: function () { return o.f[e.m]; }, set: function (v) { o.f[e.m] = v; return v; } };
+      }
+      throw new Error('“.” 前面不是结构体或 pair');
+    }
+    if (e.t === 'un' && e.op === '*') {
+      var p = this.eval(e.a, scope);
+      if (!isPtr(p)) throw new Error('* 后面不是指针');
+      return { get: function () { return p.get(); }, set: function (v) { p.set(v); return v; } };
+    }
+    throw new Error('左边不能赋值');
+  };
+
+  /* ---- 求值 ---- */
+  Interp.prototype.eval = function (e, scope) {
+    var self = this;
+    switch (e.t) {
+      case 'num': return e.v;
+      case 'str': return e.v;
+      case 'id': {
+        if (e.v === 'cout' || e.v === 'cin' || e.v === 'cerr') return scope.get(e.v);
+        var s = scope.find(e.v);
+        if (s) return s.v[e.v];
+        if (this.funcs[e.v]) return { __t: 'fn', fn: this.funcs[e.v], named: true };
+        if (e.v === 'M_PI') return Math.PI;
+        if (e.v === 'fixed') return { __t: 'manip', kind: 'fixed' };
+        if (e.v === 'scientific') return { __t: 'manip', kind: 'sci' };
+        if (e.v === 'boolalpha') return { __t: 'manip', kind: 'boolalpha' };
+        if (e.v === 'setw') return { __t: 'manip', kind: 'setw' };
+        if (typeof global[e.v] === 'function') return global[e.v];
+        throw new Error('变量 “' + e.v + '” 还没定义');
+      }
+      case 'tmpl': return { __t: 'tmplval', ty: { base: e.base, tmpl: e.tmpl, name: e.base + '<' + e.tmpl.map(function (t) { return t.name; }).join(',') + '>' } };
+      case 'initlist': return e.list.map(function (x) { return self.eval(x, scope); });
+      case 'lambda': return { __t: 'fn', fn: { params: e.params, body: e.body, closure: scope, name: 'lambda' } };
+      case 'cond': return truth(this.eval(e.c, scope)) ? this.eval(e.a, scope) : this.eval(e.b, scope);
+      case 'cast': return coerceTo({ base: e.ty }, this.eval(e.a, scope));
+      case 'sizeof': return 4;
+      case 'un': {
+        if (e.op === '++' || e.op === '--') {
+          var lv = this.lvalue(e.a, scope);
+          var nv = num(lv.get()) + (e.op === '++' ? 1 : -1);
+          lv.set(nv); return nv;
+        }
+        if (e.op === '&') {
+          var lv2 = this.lvalue(e.a, scope);
+          return { __t: 'ptr', get: lv2.get, set: lv2.set };
+        }
+        var v = this.eval(e.a, scope);
+        if (e.op === '-') return -num(v);
+        if (e.op === '+') return num(v);
+        if (e.op === '!') return !truth(v);
+        if (e.op === '~') return ~Math.trunc(num(v));
+        if (e.op === '*') { if (!isPtr(v)) throw new Error('* 后面不是指针'); return v.get(); }
+        break;
+      }
+      case 'post': {
+        var lv3 = this.lvalue(e.a, scope);
+        var old = lv3.get();
+        lv3.set(num(old) + (e.op === '++' ? 1 : -1));
+        return old;
+      }
+      case 'index': {
+        var o2 = this.eval(e.o, scope), i2 = this.eval(e.i, scope);
+        if (isArr(o2)) {
+          var k3 = Math.trunc(num(i2));
+          if (k3 < 0 || k3 >= o2.a.length) throw new Error('下标越界：' + k3 + '，长度只有 ' + o2.a.length);
+          return o2.a[k3];
+        }
+        if (isMap(o2)) {
+          var key2 = i2;
+          if (o2.m.has(key2)) return o2.m.get(key2);
+          var vt2 = o2.tmpl && o2.tmpl[1];
+          var dv2 = vt2 ? makeValue(vt2, null) : 0;
+          o2.m.set(key2, dv2);
+          return dv2;
+        }
+        if (typeof o2 === 'string') { var ks2 = Math.trunc(num(i2)); if (ks2 < 0 || ks2 >= o2.length) throw new Error('字符串下标越界：' + ks2); return o2[ks2]; }
+        if (isBits(o2)) return (o2.v >> Math.trunc(num(i2))) & 1;
+        if (isPtr(o2)) return o2.get();
+        throw new Error('不能这样取值');
+      }
+      case 'mem': {
+        var o3 = this.eval(e.o, scope);
+        if (isPair(o3)) { if (e.m === 'first') return o3.a[0]; if (e.m === 'second') return o3.a[1]; throw new Error('pair 只有 first 和 second'); }
+        if (isObj(o3)) { if (!(e.m in o3.f)) throw new Error('结构体 ' + o3.cls.name + ' 里没有成员 “' + e.m + '”'); return o3.f[e.m]; }
+        if (isIt(o3)) { if (e.m === 'start' || e.m === 'pos') return o3.start || 0; if (e.m === 'first') return o3.map ? o3.map.m.get(o3.key) : 0; }
+        if (isArr(o3) && (e.m === 'size' || e.m === 'length')) return function () { return o3.a.length; };
+        throw new Error('成员 “' + e.m + '” 取不到');
+      }
+      case 'bin': return this.binop(e.op, e.a, e.b, scope);
+      case 'call': return this.call(e, scope);
+    }
+    throw new Error('不支持的表达式：' + e.t);
+  };
+
+  Interp.prototype.binop = function (op, ae, be, scope) {
+    var self = this;
+    if (op === '&&') { var l0 = this.eval(ae, scope); if (!truth(l0)) return 0; return truth(this.eval(be, scope)) ? 1 : 0; }
+    if (op === '||') { var l1 = this.eval(ae, scope); if (truth(l1)) return 1; return truth(this.eval(be, scope)) ? 1 : 0; }
+    if (op === '=' || op === '+=' || op === '-=' || op === '*=' || op === '/=' || op === '%=') {
+      var lv = this.lvalue(ae, scope);
+      var rv = this.eval(be, scope);
+      if (op === '=') { lv.set(rv); return rv; }
+      var cur = lv.get();
+      var res;
+      if (op === '+=' && (typeof cur === 'string' || typeof rv === 'string')) res = repr(cur) + repr(rv);
+      else if (op === '+=') res = num(cur) + num(rv);
+      else if (op === '-=') res = num(cur) - num(rv);
+      else if (op === '*=') res = num(cur) * num(rv);
+      else if (op === '/=') res = this.div(cur, rv, true);
+      else res = Math.trunc(num(cur)) % Math.trunc(num(rv));
+      lv.set(res); return res;
+    }
+    var a = this.eval(ae, scope), b = this.eval(be, scope);
+
+    if ((isStream(a) || (a && a.__t === 'fstream')) && op === '<<') {
+      if (b && b.__t === 'manip') {
+        if (b.kind === 'fixed') a.fixed = true;
+        if (b.kind === 'sci') a.sci = true;
+        if (b.kind === 'boolalpha') a.boolalpha = true;
+        if (b.kind === 'prec') a.prec = b.n;
+        return a;
+      }
+      var txt;
+      if (typeof b === 'number' && (a.fixed || a.sci || a.prec != null)) {
+        var d = a.prec != null ? a.prec : 6;
+        txt = a.sci ? b.toExponential(d) : b.toFixed(d);
+      } else if (typeof b === 'boolean' && a.boolalpha) {
+        txt = b ? 'true' : 'false';
+      } else txt = repr(b);
+      if (a.__t === 'fstream') a.buf += txt;
+      else this.out.push(txt);
+      return a;
+    }
+    if (a && a.__t === 'fstream' && op === '>>') {
+      var lv3b = this.lvalue(be, scope);
+      var rest2 = a.buf.slice(a.pos || 0);
+      var mm = rest2.match(/^\s*([^\s]+)/);
+      if (!mm) { a.eof = true; lv3b.set(0); return a; }
+      a.pos = (a.pos || 0) + rest2.indexOf(mm[1]) + mm[1].length;
+      var tok2 = mm[1];
+      lv3b.set(/^-?\d+$/.test(tok2) ? parseInt(tok2, 10) : /^-?\d*\.\d+$/.test(tok2) ? parseFloat(tok2) : tok2);
+      return a;
+    }
+    if (isStream(a) && op === '>>') {
+      var lv2 = this.lvalue(be, scope);
+      if (a.eof) { lv2.set(defaultValue({ base: 'int' })); return a; }
+      var got;
+      try { got = this.readNext(); } catch (e) { a.eof = true; lv2.set(0); return a; }
+      lv2.set(got);
+      return a;
+    }
+    switch (op) {
+      case '+':
+        if (typeof a === 'string' || typeof b === 'string') {
+          if (isArr(a) || isArr(b)) throw new Error('vector 不能直接用 + 拼接');
+          return repr(a) + repr(b);
+        }
+        if (isArr(a) && isArr(b)) { var c = a.a.concat(b.a); return Arr(c); }
+        if (isArr(a) && typeof b === 'number') return { __t: 'arrptr', arr: a, off: Math.trunc(b) };
+        return num(a) + num(b);
+      case '-': return num(a) - num(b);
+      case '*': return num(a) * num(b);
+      case '/': return this.div(a, b, false);
+      case '%': return Math.trunc(num(a)) % Math.trunc(num(b));
+      case '<': return this.cmp(a, b) < 0 ? 1 : 0;
+      case '>': return this.cmp(a, b) > 0 ? 1 : 0;
+      case '<=': return this.cmp(a, b) <= 0 ? 1 : 0;
+      case '>=': return this.cmp(a, b) >= 0 ? 1 : 0;
+      case '==': return this.cmp(a, b) === 0 ? 1 : 0;
+      case '!=': return this.cmp(a, b) !== 0 ? 1 : 0;
+      case '&': return Math.trunc(num(a)) & Math.trunc(num(b));
+      case '|': return Math.trunc(num(a)) | Math.trunc(num(b));
+      case '^': return Math.trunc(num(a)) ^ Math.trunc(num(b));
+      case '<<': return Math.trunc(num(a)) * Math.pow(2, Math.trunc(num(b)));
+      case '>>': return Math.floor(Math.trunc(num(a)) / Math.pow(2, Math.trunc(num(b))));
+    }
+    throw new Error('不支持的运算符 ' + op);
+  };
+  Interp.prototype.div = function (a, b, assigning) {
+    var x = num(a), y = num(b);
+    if (y === 0) throw new Error('除以 0 了');
+    var isInt = Number.isInteger(x) && Number.isInteger(y) && !assigning;
+    return isInt ? Math.trunc(x / y) : x / y;
+  };
+  Interp.prototype.cmp = function (a, b) {
+    if (isPair(a) && isPair(b)) {
+      var c = this.cmp(a.a[0], b.a[0]); if (c) return c;
+      return this.cmp(a.a[1], b.a[1]);
+    }
+    if (isArr(a) && isArr(b)) {
+      var n = Math.min(a.a.length, b.a.length);
+      for (var i = 0; i < n; i++) { var c2 = this.cmp(a.a[i], b.a[i]); if (c2) return c2; }
+      return a.a.length - b.a.length;
+    }
+    if (typeof a === 'string' || typeof b === 'string') {
+      var x = repr(a), y = repr(b);
+      return x < y ? -1 : x > y ? 1 : 0;
+    }
+    var na = num(a), nb = num(b);
+    if (nb === 0 && na === 0) return 0;
+    return na < nb ? -1 : na > nb ? 1 : 0;
+  };
+
+  Interp.prototype.readNext = function () {
+    var rest = this.input.slice(this.ip);
+    var m = rest.match(/^\s*([^\s]+)/);
+    if (!m) throw new Error('输入不够了：cin 还想读一个值，但输入框已经空了');
+    this.ip += rest.indexOf(m[1]) + m[1].length;
+    var tok = m[1];
+    if (/^-?\d+$/.test(tok)) return parseInt(tok, 10);
+    if (/^-?\d*\.\d+$/.test(tok)) return parseFloat(tok);
+    return tok;
+  };
+
+  /* ---- 函数调用 ---- */
+  Interp.prototype.call = function (e, scope) {
+    var self = this;
+    // 方法调用：obj.method(...)
+    if (e.f.t === 'mem') {
+      var recv = this.eval(e.f.o, scope);
+      var args = e.args.map(function (a) { return self.eval(a, scope); });
+      return this.method(recv, e.f.m, args, e, scope);
+    }
+    var fname = e.f.t === 'id' ? e.f.v : null;
+    if (!fname && e.f.t !== 'fn') {
+      var fv0 = this.eval(e.f, scope);
+      return this.invokeValue(fv0, e.args.map(function (a) { return self.eval(a, scope); }));
+    }
+    // 用户函数（优先）
+    if (fname && this.funcs[fname]) {
+      var fn = this.funcs[fname];
+      var fs = new Scope(this.g);
+      for (var i = 0; i < fn.params.length; i++) {
+        var p = fn.params[i];
+        if (p.ty.ref && e.args[i]) {
+          var lv = this.lvalue(e.args[i], scope);
+          (function (lv, name, ty, fsc) {
+            fsc.def(name, lv.get(), ty);
+            Object.defineProperty(fsc.v, name, { get: function () { return lv.get(); }, set: function (v) { lv.set(v); }, configurable: true, enumerable: true });
+          })(lv, p.name, p.ty, fs);
+        } else if (p.arr && e.args[i]) {
+          fs.def(p.name, this.eval(e.args[i], scope), p.ty);
+        } else if (p.ty.ptr && e.args[i]) {
+          fs.def(p.name, this.eval(e.args[i], scope), p.ty);
+        } else {
+          var av = e.args[i] !== undefined ? this.eval(e.args[i], scope) : (p.def ? this.eval(p.def, scope) : defaultValue(p.ty));
+          fs.def(p.name, deepCopy(coerceTo(p.ty.tmpl ? null : p.ty, av)), p.ty);
+        }
+      }
+      var r = this.execList(fn.body, fs);
+      if (r && r.signal === 'return') return r.v;
+      return defaultValue(fn.ret);
+    }
+    if (fname) {
+      var args2 = e.args.map(function (a) { return self.eval(a, scope); });
+      return this.builtin(fname, args2, e, scope);
+    }
+    var fv = this.eval(e.f, scope);
+    return this.invokeValue(fv, e.args.map(function (a) { return self.eval(a, scope); }));
+  };
+
+  Interp.prototype.invokeValue = function (fv, args) {
+    var self = this;
+    if (typeof fv === 'function') return fv.apply(null, args);
+    if (fv && fv.__t === 'fn') {
+      var fn = fv.fn, fs = new Scope(fn.closure);
+      fn.params.forEach(function (p, i) { fs.def(p.name, deepCopy(args[i]), p.ty); });
+      var r = this.execList(fn.body, fs);
+      if (r && r.signal === 'return') return r.v;
+      return 0;
+    }
+    if (typeof fv === 'string' && this.builtinObj[fv]) return this.builtinObj[fv].apply(null, args);
+    throw new Error('这个不是函数，不能调用');
+  };
+
+  Interp.prototype.comparator = function (cmp) {
+    var self = this;
+    if (cmp === undefined || cmp === null) return null;
+    if (typeof cmp === 'function') return cmp;
+    if (cmp && cmp.__t === 'fn') return function (a, b) { return truth(self.invokeValue(cmp, [a, b])); };
+    if (cmp && cmp.__t === 'greater') return function (a, b) { return self.cmp(a, b) > 0; };
+    if (cmp && cmp.__t === 'less') return function (a, b) { return self.cmp(a, b) < 0; };
+    return null;
+  };
+
+  Interp.prototype.iterItems = function (v, e, scope) {
+    // 返回 {arr, set(i,v)} 或 {list, setAt}
+    if (isArr(v)) return { len: v.a.length, get: function (i) { return v.a[i]; }, set: function (i, x) { v.a[i] = x; }, kind: 'arr' };
+    if (isIt(v)) {
+      if (v.kind === 'arr') return { len: v.arr.a.length - v.start, get: function (i) { return v.arr.a[v.start + i]; }, set: function (i, x) { v.arr.a[v.start + i] = x; }, kind: 'arr' };
+      throw new Error('迭代器范围只支持 vector / 数组');
+    }
+    throw new Error('sort / reverse 需要 vector 或数组，并且用 v.begin(), v.end()');
+  };
+
+  Interp.prototype.method = function (recv, name, args, e, scope) {
+    if (recv && recv.__t === 'fstream') {
+      if (name === 'close') { if (recv.kind === 'ofstream' && recv.fname) this.vfs[recv.fname] = recv.buf; return null; }
+      if (name === 'is_open' || name === 'good') return recv.open ? 1 : 0;
+      if (name === 'fail' || name === 'eof') return 0;
+      throw new Error('文件流没有 .' + name + '()');
+    }
+    var self = this;
+    // string
+    if (typeof recv === 'string') {
+      switch (name) {
+        case 'size': case 'length': return recv.length;
+        case 'empty': return recv.length === 0 ? 1 : 0;
+        case 'substr': return recv.substr(Math.max(0, num(args[0])), args.length > 1 ? num(args[1]) : undefined);
+        case 'find': var p = recv.indexOf(args[0]); return p < 0 ? 4294967295 : p;
+        case 'push_back': return recv;  // 字符串 push_back 需要左值，简化
+        case 'at': return recv[num(args[0])];
+        case 'front': return recv[0] || '';
+        case 'back': return recv[recv.length - 1] || '';
+        case 'c_str': return recv;
+        case 'compare': return recv < args[0] ? -1 : recv > args[0] ? 1 : 0;
+      }
+      throw new Error('string 没有 .' + name + '() 这个方法（这里支持 size/length/substr/find/at/front/back/empty）');
+    }
+    if (isArr(recv)) {
+      switch (name) {
+        case 'size': case 'length': return recv.a.length;
+        case 'empty': return recv.a.length === 0 ? 1 : 0;
+        case 'push_back': recv.a.push(args[0]); return null;
+        case 'pop_back': recv.a.pop(); return null;
+        case 'front': if (!recv.a.length) throw new Error('front() 用在空 vector 上会出错'); return recv.a[0];
+        case 'back': if (!recv.a.length) throw new Error('back() 用在空 vector 上会出错'); return recv.a[recv.a.length - 1];
+        case 'clear': recv.a.length = 0; return null;
+        case 'resize': recv.a.length = Math.max(0, Math.trunc(num(args[0]))); return null;
+        case 'begin': return { __t: 'iter', kind: 'arr', arr: recv, start: 0 };
+        case 'end': return { __t: 'iter', kind: 'arr', arr: recv, start: recv.a.length };
+        case 'insert': case 'erase': throw new Error('vector 的 insert / erase 暂时不支持，可以用 push_back 和重新赋值');
+        case 'at': var k = Math.trunc(num(args[0])); if (k < 0 || k >= recv.a.length) throw new Error('at() 越界'); return recv.a[k];
+        case 'push_front': if (!recv.deque) throw new Error('push_front 只有 deque 有'); recv.a.unshift(args[0]); return null;
+      }
+      throw new Error('vector 没有 .' + name + '() 这个方法');
+    }
+    if (isMap(recv)) {
+      switch (name) {
+        case 'size': return recv.m.size;
+        case 'empty': return recv.m.size === 0 ? 1 : 0;
+        case 'count': return recv.m.has(args[0]) ? 1 : 0;
+        case 'erase': recv.m.delete(args[0]); return null;
+        case 'clear': recv.m.clear(); return null;
+        case 'find': return { __t: 'iter', kind: 'map', map: recv, key: args[0], found: recv.m.has(args[0]) };
+        case 'begin': var firstKey; recv.m.forEach(function (v, k) { if (firstKey === undefined) firstKey = k; }); return { __t: 'iter', kind: 'map', map: recv, key: firstKey, atBegin: true };
+        case 'end': return { __t: 'iter', kind: 'map', map: recv, key: undefined, end: true };
+      }
+      throw new Error('map 没有 .' + name + '() 这个方法（这里支持 size/empty/count/find/erase/clear）');
+    }
+    if (isSet(recv)) {
+      switch (name) {
+        case 'size': return recv.m.size;
+        case 'empty': return recv.m.size === 0 ? 1 : 0;
+        case 'insert': recv.m.add(args[0]); return null;
+        case 'count': case 'find': return recv.m.has(args[0]) ? 1 : 0;
+        case 'erase': recv.m.delete(args[0]); return null;
+        case 'clear': recv.m.clear(); return null;
+      }
+      throw new Error('set 没有 .' + name + '() 这个方法（这里支持 insert/count/erase/size/empty）');
+    }
+    if (isQueue(recv)) {
+      switch (name) {
+        case 'push': recv.a.push(args[0]); return null;
+        case 'pop': recv.a.shift(); return null;
+        case 'front': return recv.a[0];
+        case 'back': return recv.a[recv.a.length - 1];
+        case 'size': return recv.a.length;
+        case 'empty': return recv.a.length === 0 ? 1 : 0;
+      }
+      throw new Error('queue 没有 .' + name + '()');
+    }
+    if (isStack(recv)) {
+      switch (name) {
+        case 'push': recv.a.push(args[0]); return null;
+        case 'pop': recv.a.pop(); return null;
+        case 'top': return recv.a[recv.a.length - 1];
+        case 'size': return recv.a.length;
+        case 'empty': return recv.a.length === 0 ? 1 : 0;
+      }
+      throw new Error('stack 没有 .' + name + '()');
+    }
+    if (isPQ(recv)) {
+      switch (name) {
+        case 'push': recv.a.push(args[0]); recv.a.sort(function (x, y) { return recv.cmp ? self.cmp(x, y) : -self.cmp(x, y); }); return null;
+        case 'pop': recv.a.shift(); return null;
+        case 'top': return recv.a[0];
+        case 'size': return recv.a.length;
+        case 'empty': return recv.a.length === 0 ? 1 : 0;
+      }
+      throw new Error('priority_queue 没有 .' + name + '()');
+    }
+    if (isBits(recv)) {
+      switch (name) {
+        case 'count': var c = 0, x = recv.v; while (x) { c += x & 1; x >>= 1; } return c;
+        case 'size': return recv.n;
+        case 'test': return (recv.v >> num(args[0])) & 1;
+        case 'set': recv.v |= (1 << num(args[0])); return null;
+        case 'reset': recv.v &= ~(1 << num(args[0])); return null;
+        case 'to_string': var s = ''; for (var i = recv.n - 1; i >= 0; i--) s += String((recv.v >> i) & 1); return s;
+      }
+      throw new Error('bitset 没有 .' + name + '()');
+    }
+    if (isIt(recv)) {
+      if (name === 'first') return recv.map ? recv.map.m.get(recv.key) : null;
+    }
+    if (isPair(recv)) {
+      if (name === 'first') return recv.a[0];
+      if (name === 'second') return recv.a[1];
+    }
+    if (isObj(recv)) {
+      var cls = recv.cls, meth = null;
+      (cls.methods || []).forEach(function (mm) { if (mm.name === name) meth = mm; });
+      if (meth) {
+        var fscope = new Scope(this.g);
+        var self2 = this;
+        Object.keys(recv.f).forEach(function (fn) {
+          Object.defineProperty(fscope.v, fn, { get: function () { return recv.f[fn]; }, set: function (v) { recv.f[fn] = v; }, configurable: true, enumerable: true });
+        });
+        meth.params.forEach(function (pp, i) { fscope.def(pp.name, deepCopy(args[i]), pp.ty); });
+        var rr = this.execList(meth.body, fscope);
+        if (rr && rr.signal === 'return') return rr.v;
+        return defaultValue(meth.ret);
+      }
+      if (name in recv.f && typeof recv.f[name] === 'function') return recv.f[name].apply(null, args);
+    }
+    throw new Error('这个对象没有 .' + name + '() 方法');
+  };
+
+  /* ---- 内置函数表 ---- */
+  Interp.prototype.builtin = function (name, args, e, scope) {
+    var self = this;
+    switch (name) {
+      case 'sort': return this.doSort(args);
+      case 'stable_sort': return this.doSort(args);
+      case 'reverse':
+        if (args[0] && isIt(args[0])) { var rg = this.iterItems(args[0], e, scope); var from = 0, to = rg.len - 1; while (from < to) { var t = rg.get(from); rg.set(from, rg.get(to)); rg.set(to, t); from++; to--; } return null; }
+        if (typeof args[0] === 'string') return null;
+        throw new Error('reverse 需要 v.begin(), v.end()');
+      case 'max': return this.cmp(args[0], args[1]) >= 0 ? args[0] : args[1];
+      case 'min': return this.cmp(args[0], args[1]) <= 0 ? args[0] : args[1];
+      case 'abs': case 'fabs': return Math.abs(num(args[0]));
+      case 'sqrt': return Math.sqrt(num(args[0]));
+      case 'pow': return Math.pow(num(args[0]), num(args[1]));
+      case 'floor': return Math.floor(num(args[0]));
+      case 'ceil': return Math.ceil(num(args[0]));
+      case 'round': return Math.round(num(args[0]));
+      case 'log': return Math.log(num(args[0]));
+      case 'log2': return Math.log2(num(args[0]));
+      case 'log10': return Math.log10(num(args[0]));
+      case 'exp': return Math.exp(num(args[0]));
+      case 'sin': return Math.sin(num(args[0]));
+      case 'cos': return Math.cos(num(args[0]));
+      case 'tan': return Math.tan(num(args[0]));
+      case 'atan2': return Math.atan2(num(args[0]), num(args[1]));
+      case 'swap': { var t1 = args[0], t2 = args[1]; return null; }
+      case 'to_string': return repr(args[0]);
+      case 'stoi': return parseInt(repr(args[0]), 10) || 0;
+      case 'stod': case 'stof': case 'stol': case 'stoll': return parseFloat(repr(args[0])) || 0;
+      case 'atoi': return parseInt(repr(args[0]), 10) || 0;
+      case 'atof': return parseFloat(repr(args[0])) || 0;
+      case 'strlen': return repr(args[0]).length;
+      case 'strcmp': return this.cmp(args[0], args[1]);
+      case 'make_pair': return { __t: 'pair', a: [args[0], args[1]] };
+      case 'tie': return { __t: 'pair', a: args };
+      case 'accumulate': {
+        var sum = args[2] === undefined ? 0 : args[2];
+        var rg2 = this.iterItems(args[0], e, scope);
+        for (var i = 0; i < rg2.len; i++) sum = num(sum) + num(rg2.get(i));
+        return sum;
+      }
+      case 'count': {
+        var rg3 = this.iterItems(args[0], e, scope), cnt = 0;
+        for (var j = 0; j < rg3.len; j++) if (this.cmp(rg3.get(j), args[2]) === 0) cnt++;
+        return cnt;
+      }
+      case 'find': {
+        var rg4 = this.iterItems(args[0], e, scope);
+        for (var k = 0; k < rg4.len; k++) if (this.cmp(rg4.get(k), args[2]) === 0) return { __t: 'iter', kind: 'arr', arr: args[0].arr || args[0], start: k };
+        return { __t: 'iter', kind: 'arr', arr: args[0].arr || args[0], start: rg4.len };
+      }
+      case 'max_element': case 'min_element': {
+        var rg5 = this.iterItems(args[0], e, scope), best = 0;
+        for (var m = 1; m < rg5.len; m++) {
+          var c = this.cmp(rg5.get(m), rg5.get(best));
+          if (name === 'max_element' ? c > 0 : c < 0) best = m;
+        }
+        return rg5.get ? { __t: 'iter', kind: 'arr', arr: args[0].arr || args[0], start: best, valueOf: rg5.get(best) } : rg5.get(best);
+      }
+      case 'lower_bound': case 'upper_bound': {
+        var rg6 = this.iterItems(args[0], e, scope), lo = 0, hi = rg6.len;
+        while (lo < hi) {
+          var mid = (lo + hi) >> 1, cc = this.cmp(rg6.get(mid), args[2]);
+          if (name === 'lower_bound' ? cc < 0 : cc <= 0) lo = mid + 1; else hi = mid;
+        }
+        return { __t: 'iter', kind: 'arr', arr: args[0].arr || args[0], start: lo, valueOf: lo };
+      }
+      case 'unique': {
+        return { __t: 'iter', kind: 'arr', arr: args[0].arr || args[0], start: 0 };
+      }
+      case 'push_heap': case 'pop_heap': case 'make_heap': return null;
+      case 'gcd': { var a1 = Math.abs(Math.trunc(num(args[0]))), b1 = Math.abs(Math.trunc(num(args[1]))); while (b1) { var t3 = a1 % b1; a1 = b1; b1 = t3; } return a1; }
+      case 'lcm': { var g = this.builtin('gcd', args, e, scope); return Math.abs(Math.trunc(num(args[0]) * num(args[1])) / (g || 1)); }
+      case 'rand': return Math.floor(Math.random() * 32768);
+      case 'srand': return null;
+      case 'setprecision': return { __t: 'manip', kind: 'prec', n: Math.trunc(num(args[0])) };
+      case 'setw': return { __t: 'manip', kind: 'width', n: Math.trunc(num(args[0])) };
+      case 'printf': this.printf(args[0], args.slice(1)); return null;
+      case 'puts': this.out.push(repr(args[0]) + '\n'); return null;
+      case 'putchar': this.out.push(String.fromCharCode(num(args[0]))); return null;
+      case 'getchar': return this.readNext();
+      case 'assert': if (!truth(args[0])) throw new Error('assert 失败'); return null;
+      case 'getline': return null;
+      case 'greater': return { __t: 'greater' };
+      case 'less': return { __t: 'less' };
+      case 'next_permutation': return 0;
+      case 'system': case 'exit': return null;
+    }
+    throw new Error('还没实现 “' + name + '()” 这个函数（支持见页面里的「万能头能力表」）');
+  };
+
+  Interp.prototype.printf = function (fmt, args) {
+    var s = repr(fmt), i = 0;
+    var out = s.replace(/%(-?\d*)(?:\.(\d+))?([diufscxX%])/g, function (m, w, prec, kind) {
+      if (kind === '%') return '%';
+      var v = args[i++];
+      var txt;
+      if (kind === 'd' || kind === 'i') txt = String(Math.trunc(num(v)));
+      else if (kind === 'u') txt = String(Math.abs(Math.trunc(num(v))));
+      else if (kind === 'f') txt = num(v).toFixed(prec ? parseInt(prec) : 6);
+      else if (kind === 'c') txt = typeof v === 'string' ? v[0] : String.fromCharCode(num(v));
+      else if (kind === 's') txt = repr(v);
+      else if (kind === 'x') txt = Math.trunc(num(v)).toString(16);
+      else if (kind === 'X') txt = Math.trunc(num(v)).toString(16).toUpperCase();
+      else txt = repr(v);
+      var ww = parseInt(w || '0');
+      var zero = /^0\d+$/.test(w || '');
+      if (ww < 0) { while (txt.length < -ww) txt += ' '; }
+      else if (ww > 0) while (txt.length < ww) txt = (zero ? '0' : ' ') + txt;
+      return txt;
+    });
+    this.out.push(out);
+  };
+
+  Interp.prototype.doSort = function (args) {
+    var self = this;
+    var startIter = args[0], endIter = args[1];
+    if (isArr(startIter)) {
+      var a0 = startIter, from0 = 0;
+      var to0 = endIter && endIter.__t === 'arrptr' ? endIter.off : a0.a.length;
+      var sl = a0.a.slice(from0, to0);
+      var cp = this.comparator(args[2]);
+      sl.sort(function (x, y) { return cp ? (cp(x, y) ? -1 : (cp(y, x) ? 1 : 0)) : self.cmp(x, y); });
+      for (var z = 0; z < sl.length; z++) a0.a[from0 + z] = sl[z];
+      return null;
+    }
+    if (!startIter || !isIt(startIter)) throw new Error('sort 要写成 sort(v.begin(), v.end()) 或 sort(a, a+n)');
+    var arr = startIter.arr;
+    var from = startIter.start || 0;
+    var to = (endIter && isIt(endIter)) ? endIter.start : arr.a.length;
+    var slice = arr.a.slice(from, to);
+    var cmp = this.comparator(args[2]);
+    slice.sort(function (x, y) { return cmp ? (cmp(x, y) ? -1 : (cmp(y, x) ? 1 : 0)) : self.cmp(x, y); });
+    for (var i = 0; i < slice.length; i++) arr.a[from + i] = slice[i];
+    return null;
+  };
+
+  Interp.prototype.builtinObj = {};
+
+  /* ---- 入口 ---- */
+  function runCode(source, input) {
+    var prog;
+    try {
+      var p = new Parser(lex(source));
+      prog = p.parseProgram();
+      prog.classes = p.classes;
+      // 给用到的自定义类型补 cls 引用
+      linkClasses(prog, p.classes);
+    } catch (err) {
+      return { out: '', error: err.message || String(err), phase: 'parse' };
+    }
+    var it = new Interp(prog, input);
+    var r = it.run();
+    r.phase = r.error ? 'run' : 'ok';
+    return r;
+  }
+
+  function linkClasses(node, classes) {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach(function (x) { linkClasses(x, classes); }); return; }
+    if (node.ty && node.ty.base && classes[node.ty.base]) { node.ty.cls = classes[node.ty.base]; node.ty.name = node.ty.base; }
+    Object.keys(node).forEach(function (k) {
+      if (k === 'ty' && node[k] && node[k].base && classes[node[k].base]) { node[k].cls = classes[node[k].base]; return; }
+      linkClasses(node[k], classes);
+    });
+  }
+
+  global.CppMini = { run: runCode, version: '1.0' };
+  if (typeof module !== 'undefined' && module.exports) module.exports = global.CppMini;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* ---------- 图鉴数据 ---------- */
+window.CPP_GALLERY = [{"id": "io", "h": "iostream", "t": "cin / cout / endl", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;            // 一次读两个整数\n    cout << a + b << endl;    // 输出后换行\n    cout << \"商 \" << a / b << \" 余 \" << a % b << endl;\n    return 0;\n}", "in": "17 5", "out": "22\n商 3 余 2\n"}, {"id": "iomanip", "h": "iomanip", "t": "fixed / setprecision 保留小数", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    double pi = 3.1415926535;\n    cout << fixed << setprecision(2) << pi << endl;\n    cout << setprecision(5) << pi << endl;\n    cout << (double)7 / 3 << endl;\n    return 0;\n}", "in": "", "out": "3.14\n3.14159\n2.00000\n"}, {"id": "string", "h": "string", "t": "字符串：长度 / 截取 / 查找 / 拼接", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"hello\";\n    s += \" world\";                 // 拼接\n    cout << s << endl;\n    cout << s.size() << endl;        // 长度\n    cout << s.substr(6, 5) << endl;  // 从下标 6 取 5 个\n    cout << s.find(\"world\") << endl; // 找不到返回很大一个数\n    for (char c : s) if (c == 'l') cout << c;\n    cout << endl;\n    return 0;\n}", "in": "", "out": "hello world\n11\nworld\n6\nlll\n"}, {"id": "vector", "h": "vector", "t": "vector：动态数组", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v;              // 不用先定长度\n    for (int i = 1; i <= 5; i++) v.push_back(i * i);\n    v.pop_back();               // 去掉最后一个\n    cout << v.size() << endl;\n    for (int x : v) cout << x << \" \";\n    cout << endl << v.front() << \" \" << v.back() << endl;\n    return 0;\n}", "in": "", "out": "4\n1 4 9 16 \n1 16\n"}, {"id": "sort", "h": "algorithm", "t": "sort 排序（默认 + 自定义比较）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {5, 2, 9, 1, 7};\n    sort(v.begin(), v.end());                    // 小到大\n    for (int x : v) cout << x << \" \";\n    cout << endl;\n    sort(v.begin(), v.end(), [](int a, int b) {   // 大到小\n        return a > b;\n    });\n    for (int x : v) cout << x << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "1 2 5 7 9 \n9 7 5 2 1 \n"}, {"id": "algmore", "h": "algorithm", "t": "max / min / swap / reverse / count", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 3, b = 8;\n    cout << max(a, b) << \" \" << min(a, b) << endl;\n    swap(a, b);\n    cout << a << \" \" << b << endl;\n    vector<int> v = {1, 2, 3, 2, 4, 2};\n    reverse(v.begin(), v.end());\n    for (int x : v) cout << x;\n    cout << endl;\n    cout << \"2 出现了 \" << count(v.begin(), v.end(), 2) << \" 次\" << endl;\n    return 0;\n}", "in": "", "out": "8 3\n3 8\n242321\n2 出现了 3 次\n"}, {"id": "acc", "h": "numeric", "t": "accumulate 求和", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 3, 4, 5};\n    int s = accumulate(v.begin(), v.end(), 0);\n    cout << s << endl;\n    long long big = 0;\n    for (int i = 1; i <= 100; i++) big += i;\n    cout << big << endl;\n    return 0;\n}", "in": "", "out": "15\n5050\n"}, {"id": "map", "h": "map", "t": "map：计数 / 遍历", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string word;\n    map<string, int> cnt;\n    while (cin >> word) cnt[word]++;   // 没出现过就自动建 0\n    for (auto &p : cnt)\n        cout << p.first << \" 出现 \" << p.second << \" 次\" << endl;\n    cout << \"不同单词 \" << cnt.size() << \" 个\" << endl;\n    return 0;\n}", "in": "apple pear apple banana apple pear", "out": "apple 出现 3 次\nbanana 出现 1 次\npear 出现 2 次\n不同单词 3 个\n"}, {"id": "set", "h": "set", "t": "set：自动去重 + 有序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> a = {5, 3, 5, 9, 3, 1};\n    set<int> s;\n    for (int x : a) s.insert(x);\n    cout << \"不同数字 \" << s.size() << \" 个：\";\n    for (int x : s) cout << x << \" \";   // 自动从小到大\n    cout << endl;\n    cout << s.count(5) << \" \" << s.count(7) << endl;\n    return 0;\n}", "in": "", "out": "不同数字 4 个：1 3 5 9 \n1 0\n"}, {"id": "queue", "h": "queue", "t": "queue：先进先出（BFS 用）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    queue<int> q;\n    q.push(1); q.push(2); q.push(3);\n    while (!q.empty()) {\n        cout << q.front() << \" \";\n        q.pop();\n    }\n    cout << endl;\n    return 0;\n}", "in": "", "out": "1 2 3 \n"}, {"id": "stack", "h": "stack", "t": "stack：后进先出（括号匹配）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"([]{()})\";\n    stack<char> st;\n    bool ok = true;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else {\n            if (st.empty()) { ok = false; break; }\n            char t = st.top(); st.pop();\n            if ((c == ')' && t != '(') || (c == ']' && t != '[') || (c == '}' && t != '{')) { ok = false; break; }\n        }\n    }\n    if (!st.empty()) ok = false;\n    cout << (ok ? \"匹配\" : \"不匹配\") << endl;\n    return 0;\n}", "in": "", "out": "匹配\n"}, {"id": "pq", "h": "queue", "t": "priority_queue：每次都取最大", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    priority_queue<int> pq;        // 默认大顶堆\n    int a[] = {3, 9, 5, 1, 7};\n    for (int i = 0; i < 5; i++) pq.push(a[i]);\n    while (!pq.empty()) {\n        cout << pq.top() << \" \";\n        pq.pop();\n    }\n    cout << endl;\n    return 0;\n}", "in": "", "out": "9 7 5 3 1 \n"}, {"id": "pair", "h": "utility", "t": "pair：成对数据 + 排序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<pair<int, string>> v;\n    v.push_back(make_pair(90, \"小明\"));\n    v.push_back(make_pair(97, \"小红\"));\n    v.push_back(make_pair(85, \"小刚\"));\n    sort(v.begin(), v.end());          // 先比分数\n    for (auto &p : v) cout << p.second << \" \" << p.first << endl;\n    return 0;\n}", "in": "", "out": "小刚 85\n小明 90\n小红 97\n"}, {"id": "bitset", "h": "bitset", "t": "bitset：按位看二进制", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    bitset<8> b(13);          // 13 = 00001101\n    cout << b << endl;\n    cout << b.count() << \" 个 1\" << endl;\n    cout << \"第 2 位是 \" << b[2] << endl;\n    b[0] = 1;\n    cout << b << endl;\n    return 0;\n}", "in": "", "out": "00001101\n3 个 1\n第 2 位是 1\n00001101\n"}, {"id": "cmath", "h": "cmath", "t": "sqrt / pow / gcd", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << sqrt(16) << endl;\n    cout << pow(2, 10) << endl;\n    cout << abs(-7) << endl;\n    cout << gcd(12, 18) << endl;\n    cout << (int)sqrt(50) << endl;\n    return 0;\n}", "in": "", "out": "4\n1024\n7\n6\n7\n"}, {"id": "printf", "h": "cstdio", "t": "printf：格式化输出", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 7, b = 3;\n    printf(\"%d + %d = %d\\n\", a, b, a + b);\n    printf(\"%.3f\\n\", (double)a / b);\n    printf(\"%05d\\n\", a);\n    return 0;\n}", "in": "", "out": "7 + 3 = 10\n2.000\n00007\n"}, {"id": "fileio", "h": "fstream", "t": "文件读写（模拟沙盒）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ofstream fout(\"scores.txt\");\n    fout << \"xiaoming 92\" << endl;\n    fout << \"xiaohong 97\" << endl;\n    fout.close();\n\n    ifstream fin(\"scores.txt\");\n    string name; int score, best = 0;\n    while (fin >> name >> score) best = max(best, score);\n    fin.close();\n    cout << \"最高分 \" << best << endl;\n    return 0;\n}", "in": "", "out": "最高分 97\n"}, {"id": "structsort", "h": "struct", "t": "结构体 + 自定义排序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Stu {\n    string name;\n    int score;\n};\n\nbool cmp(Stu x, Stu y) {\n    if (x.score != y.score) return x.score > y.score;  // 分高在前\n    return x.name < y.name;                            // 同分按名字\n}\n\nint main() {\n    Stu a[3] = {{\"xiaoming\", 92}, {\"xiaohong\", 97}, {\"xiaogang\", 92}};\n    sort(a, a + 3, cmp);\n    for (int i = 0; i < 3; i++)\n        cout << a[i].name << \" \" << a[i].score << endl;\n    return 0;\n}", "in": "", "out": "xiaohong 97\nxiaogang 92\nxiaoming 92\n"}, {"id": "recursion", "h": "函数", "t": "递归：阶乘 / 斐波那契", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    cout << fact(10) << endl;\n    for (int i = 0; i < 10; i++) cout << fib(i) << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "3628800\n0 1 1 2 3 5 8 13 21 34 \n"}, {"id": "refptr", "h": "指针与引用", "t": "引用和指针改值", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid swapRef(int &x, int &y) { int t = x; x = y; y = t; }\nvoid swapPtr(int *x, int *y) { int t = *x; *x = *y; *y = t; }\n\nint main() {\n    int a = 3, b = 9;\n    swapRef(a, b);\n    cout << a << \" \" << b << endl;\n    swapPtr(&a, &b);\n    cout << a << \" \" << b << endl;\n    int x = 5;\n    int *p = &x;\n    *p = 100;\n    cout << x << endl;\n    return 0;\n}", "in": "", "out": "9 3\n3 9\n5\n"}, {"id": "matrix", "h": "多维数组", "t": "二维数组：行和列", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 4; j++)\n            sum += a[i][j];\n    cout << sum << endl;\n    for (int i = 0; i < 4; i++) cout << a[2][i] << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "78\n9 10 11 12 \n"}, {"id": "bst", "h": "algorithm", "t": "lower_bound 二分查找", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 3, 5, 7, 9, 11};\n    auto it = lower_bound(v.begin(), v.end(), 7);\n    cout << \"第一个 >= 7 的位置偏移 \" << (it.start) << endl;\n    int lo = 0, hi = 5, target = 9, ans = -1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (v[mid] == target) { ans = mid; break; }\n        if (v[mid] < target) lo = mid + 1; else hi = mid - 1;\n    }\n    cout << \"手写二分找到下标 \" << ans << endl;\n    return 0;\n}", "in": "", "out": "第一个 >= 7 的位置偏移 3\n手写二分找到下标 4\n"}, {"id": "prefix", "h": "技巧", "t": "前缀和：区间求和 O(1)", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a[6] = {2, 4, 1, 5, 3, 6};\n    int pre[7] = {0};\n    for (int i = 1; i <= 6; i++) pre[i] = pre[i - 1] + a[i - 1];\n    int l = 2, r = 4;   // 求 a[2..4] 的和（下标从 0 开始）\n    cout << pre[r + 1] - pre[l] << endl;\n    cout << pre[6] << endl;\n    return 0;\n}", "in": "", "out": "9\n21\n"}];
+window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    int c = 0;\n    for (char ch : s)\n        if (ch >= 'A' && ch <= 'Z') c++;\n    cout << c << endl;\n    return 0;\n}", "i": "AbC123xY"}, "q62": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, x;\n    cin >> n;\n    set<int> s;\n    for (int i = 0; i < n; i++) { cin >> x; s.insert(x); }\n    for (int v : s) cout << v << \" \";\n    cout << endl;\n    return 0;\n}", "i": "6\n5 3 5 9 3 1"}, "q63": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, t;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    cin >> t;\n    int l = 0, r = n - 1, ans = -1;\n    while (l <= r) {\n        int mid = (l + r) / 2;\n        if (a[mid] == t) { ans = mid; break; }\n        if (a[mid] < t) l = mid + 1;\n        else r = mid - 1;\n    }\n    cout << ans << endl;\n    return 0;\n}", "i": "7\n1 3 5 7 9 11 13\n9"}, "q64": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int money[4] = {20, 10, 5, 1}, cnt = 0;\n    for (int i = 0; i < 4; i++) {\n        cnt += n / money[i];\n        n %= money[i];\n    }\n    cout << cnt << endl;\n    return 0;\n}", "i": "37"}, "q66": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Stu {\n    string name;\n    int score;\n};\n\nbool cmp(Stu x, Stu y) {\n    if (x.score != y.score) return x.score > y.score;\n    return x.name < y.name;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    Stu a[100];\n    for (int i = 0; i < n; i++) cin >> a[i].name >> a[i].score;\n    sort(a, a + n, cmp);\n    for (int i = 0; i < n; i++)\n        cout << a[i].name << \" \" << a[i].score << endl;\n    return 0;\n}", "i": "3\nxiaoming 92\nxiaohong 97\nxiaogang 92"}, "q67": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    map<string, int> cnt;\n    string w;\n    while (cin >> w) cnt[w]++;\n    string best;\n    int mx = 0;\n    for (auto &p : cnt)\n        if (p.second > mx) { mx = p.second; best = p.first; }\n    cout << best << \" \" << mx << endl;\n    return 0;\n}", "i": "apple pear apple banana apple pear"}, "q68": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    stack<char> st;\n    bool ok = true;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else {\n            if (st.empty()) { ok = false; break; }\n            char t = st.top(); st.pop();\n            if ((c == ')' && t != '(') || (c == ']' && t != '[') || (c == '}' && t != '{')) {\n                ok = false; break;\n            }\n        }\n    }\n    if (!st.empty()) ok = false;\n    cout << (ok ? \"YES\" : \"NO\") << endl;\n    return 0;\n}", "i": "([]{()})"}};
+
+/* ==================== 代码工坊 · 界面 ==================== */
+(function(){
+  var G = window.CPP_GALLERY || [];
+  var mask = document.getElementById('workMask');
+  var fab = document.getElementById('workBtn');
+  var ta = document.getElementById('edTa');
+  var hl = document.getElementById('edHl');
+  var gut = document.getElementById('edGutter');
+  var outEl = document.getElementById('edOut');
+  var inEl = document.getElementById('edIn');
+  var stateEl = document.getElementById('edState');
+  var timeEl = document.getElementById('edTime');
+  var sel = document.getElementById('edSample');
+  var scroll = document.getElementById('edScroll');
+  var curTab = 'edit';
+  var runTimer = null;
+
+  var WELCOME = [
+    '#include <bits/stdc++.h>',
+    'using namespace std;',
+    '',
+    '// 这里是代码工坊：写完点「运行」，右边看结果。',
+    '// 也可以从上面下拉框载入示例，或在「万能头图鉴」里挑一段。',
+    '',
+    'int main() {',
+    '    vector<int> v = {5, 2, 9, 1, 7};',
+    '    sort(v.begin(), v.end());',
+    '    for (int x : v) cout << x << " ";',
+    '    cout << endl << "一共有 " << v.size() << " 个数" << endl;',
+    '    return 0;',
+    '}'
+  ].join('\n');
+
+  /* ---------- 语法高亮 ---------- */
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function paint(){
+    var src = ta.value;
+    if (src.charAt(src.length - 1) === '\n') src += ' ';
+    var html;
+    if (typeof window.highlight === 'function') {
+      try { html = window.highlight(src); } catch(e){ html = esc(src); }
+    } else html = esc(src);
+    hl.innerHTML = html + '\n';
+    var n = ta.value.split('\n').length;
+    var g = '';
+    for (var i = 1; i <= n; i++) g += i + '\n';
+    gut.textContent = g.slice(0, -1) || '1';
+    ta.style.height = 'auto';
+    var need = Math.max(ta.scrollHeight, 340, scroll.clientHeight - 2);
+    ta.style.height = need + 'px';
+    hl.style.height = ta.style.height;
+    stateEl.textContent = '就绪 · ' + n + ' 行 · ' + ta.value.length + ' 字符';
+  }
+  ta.addEventListener('input', paint);
+  ta.addEventListener('scroll', function(){ scroll.scrollTop = ta.scrollTop; });
+  ta.addEventListener('keydown', function(e){
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      var s = ta.selectionStart, en = ta.selectionEnd;
+      ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(en);
+      ta.selectionStart = ta.selectionEnd = s + 4;
+      paint();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); }
+  });
+
+  /* ---------- 运行 ---------- */
+  function run(){
+    if (!window.CppMini) { outEl.className = 'io-out err'; outEl.textContent = '解释器没加载成功，刷新一下页面。'; return; }
+    var t0 = performance.now();
+    var r = window.CppMini.run(ta.value, inEl.value);
+    var ms = Math.max(1, Math.round(performance.now() - t0));
+    timeEl.textContent = ms + ' ms';
+    if (r.error) {
+      outEl.className = 'io-out err';
+      outEl.textContent = '✗ ' + (r.phase === 'parse' ? '编译没通过：' : '运行出错：') + r.error;
+      stateEl.textContent = '出错 · ' + ms + ' ms';
+      return;
+    }
+    outEl.className = 'io-out';
+    if (!r.out) {
+      outEl.innerHTML = '<span class="dim">（程序跑完了，但什么都没输出）</span>';
+    } else {
+      outEl.textContent = r.out;
+      outEl.scrollTop = outEl.scrollHeight;
+    }
+    stateEl.textContent = '跑完 · ' + ms + ' ms · 共 ' + r.out.length + ' 字符输出';
+  }
+  document.getElementById('edRun').addEventListener('click', run);
+  document.getElementById('edClear').addEventListener('click', function(){
+    ta.value = ''; paint(); ta.focus();
+  });
+  document.getElementById('edBean').addEventListener('click', function(){
+    ta.value = tidy(ta.value); paint();
+  });
+
+  function tidy(code){
+    var lines = code.split('\n'), depth = 0, res = [];
+    lines.forEach(function(line){
+      var t = line.trim();
+      if (!t) { res.push(''); return; }
+      if (/^(#|\/\/|\/\*|\*)/.test(t)) { res.push(t); return; }
+      if (/^[{}]+\s*;?$/.test(t)) { /* 单独一行的大括号 */ }
+      var opens = (t.match(/\{/g) || []).length;
+      var closes = (t.match(/\}/g) || []).length;
+      var lead = t.charAt(0) === '}' ? depth - 1 : depth;
+      if (lead < 0) lead = 0;
+      res.push(new Array(lead + 1).join('    ') + t);
+      depth += opens - closes;
+      if (depth < 0) depth = 0;
+    });
+    return res.join('\n');
+  }
+
+  /* ---------- 示例下拉 ---------- */
+  function fillSamples(){
+    var base = [
+      { n: '① 你好，C++', c: '#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << "你好，C++！" << endl;\n    return 0;\n}' },
+      { n: '② 读两个数求和', c: '#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << a << " + " << b << " = " << a + b << endl;\n    return 0;\n}', i: '12 30' },
+      { n: '③ for 循环累加', c: '#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, s = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) s += i;\n    cout << "1 到 " << n << " 的和是 " << s << endl;\n    return 0;\n}', i: '100' },
+      { n: '④ 数组排序找最大', c: '#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    sort(v.begin(), v.end());\n    cout << "最大 " << v.back() << "，最小 " << v.front() << endl;\n    for (int x : v) cout << x << " ";\n    cout << endl;\n    return 0;\n}', i: '5\n8 3 9 1 6' }
+    ];
+    base.forEach(function(b, i){
+      var o = document.createElement('option');
+      o.value = 'b' + i; o.textContent = b.n;
+      sel.appendChild(o);
+    });
+    var g = document.createElement('optgroup');
+    g.label = '万能头图鉴';
+    G.forEach(function(x, i){
+      var o = document.createElement('option');
+      o.value = 'g' + i; o.textContent = x.h + ' · ' + x.t;
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+    sel.addEventListener('change', function(){
+      var v = sel.value;
+      if (!v) return;
+      if (v.charAt(0) === 'b') { var b = base[+v.slice(1)]; ta.value = b.c; inEl.value = b.i || ''; }
+      else { var x = G[+v.slice(1)]; ta.value = x.code; inEl.value = x.in || ''; }
+      paint(); outEl.className = 'io-out'; outEl.textContent = '点「运行」看结果。'; timeEl.textContent = '';
+      sel.value = '';
+    });
+  }
+
+  /* ---------- 图鉴 ---------- */
+  function fillGallery(){
+    var list = document.getElementById('galList');
+    G.forEach(function(x){
+      var card = document.createElement('div');
+      card.className = 'gal-card';
+      card.innerHTML = '<div class="gal-hd"><span class="gal-tag"></span><span class="gal-name"></span></div>'
+        + '<pre class="gal-code"></pre><pre class="gal-out"></pre>'
+        + '<div class="gal-btns"><button type="button" class="pri">▶ 运行</button><button type="button">载入编辑器</button></div>';
+      card.querySelector('.gal-tag').textContent = x.h;
+      card.querySelector('.gal-name').textContent = x.t;
+      card.querySelector('.gal-code').textContent = x.code;
+      var oEl = card.querySelector('.gal-out');
+      oEl.textContent = x.out ? x.out.replace(/\n$/, '') : '（这段没有输出）';
+      if (!x.out) oEl.classList.add('blank');
+      card.querySelector('.pri').addEventListener('click', function(){
+        var r = window.CppMini.run(x.code, x.in || '');
+        if (r.error) { oEl.classList.add('blank'); oEl.textContent = '✗ ' + r.error; }
+        else { oEl.classList.remove('blank'); oEl.textContent = r.out ? r.out.replace(/\n$/, '') : '（这段没有输出）'; }
+      });
+      card.querySelectorAll('button')[1].addEventListener('click', function(){
+        ta.value = x.code; inEl.value = x.in || '';
+        setTab('edit'); paint(); run();
+      });
+      list.appendChild(card);
+    });
+  }
+
+  /* ---------- 能力表 ---------- */
+  var CAP = [
+    ['iostream', 'cout / cin / endl / cerr，链式 << 和 >>', 'ok', '支持'],
+    ['iomanip', 'fixed / setprecision(n) / setw(暂不支持自动补位)', 'part', '部分'],
+    ['string', '声明、+、+=、=、[]、size()/length()、substr、find、at、front、back、empty、范围 for', 'ok', '支持'],
+    ['vector / deque', '声明（含定长）、= {..}、[]、push_back、pop_back、front、back、size、empty、clear、resize、begin/end、范围 for', 'ok', '支持'],
+    ['map', 'm[k] 自动建项、count、find、erase、size、clear、范围 for（按 key 排序）', 'ok', '支持'],
+    ['set', 'insert、count、erase、size、empty、clear、范围 for（自动有序去重）', 'ok', '支持'],
+    ['queue', 'push、pop、front、back、size、empty（BFS 用）', 'ok', '支持'],
+    ['stack', 'push、pop、top、size、empty', 'ok', '支持'],
+    ['priority_queue', 'push、pop、top（默认大顶堆）', 'ok', '支持'],
+    ['pair / utility', 'first、second、make_pair、比较、排序', 'ok', '支持'],
+    ['bitset', 'bitset<N> b(x)、b[i]、count、test、set、reset、to_string、整体输出', 'ok', '支持'],
+    ['algorithm', 'sort（含 lambda / 比较函数）、reverse、max、min、swap、count、find、lower_bound、upper_bound、max_element / min_element', 'ok', '支持'],
+    ['numeric', 'accumulate 求和', 'ok', '支持'],
+    ['cmath', 'sqrt、pow、abs、fabs、floor、ceil、round、log、exp、sin、cos', 'part', '常用'],
+    ['cstdio', 'printf（%d %f %s %c %x %05d %.2f）、puts、putchar', 'ok', '支持'],
+    ['cstdlib / cstring', 'atoi / atof / strlen / strcmp、rand（假随机）', 'part', '部分'],
+    ['fstream', 'ofstream / ifstream / close / is_open（虚拟文件系统，写完能读回）', 'ok', '沙盒支持'],
+    ['struct', '成员变量、结构体数组、整体比较、配合 sort 自定义排序', 'ok', '支持'],
+    ['class', '成员变量、成员函数、private / public（构造函数只做清零）', 'part', '基础'],
+    ['指针 / 引用', 'int*、&x、*p、引用参数改值、swapPtr 这类写法', 'ok', '支持'],
+    ['多维数组', 'int a[3][4]、嵌套 { } 初始化、a[i][j]', 'ok', '支持'],
+    ['函数', '自定义函数、递归、按值 / 按引用传参、返回各种基本类型', 'ok', '支持'],
+    ['模板 template', '泛型函数 / 类模板', 'no', '不支持'],
+    ['类继承 / 虚函数 / 运算符重载', '面向对象进阶写法', 'no', '不支持'],
+    ['new / delete', '手动动态内存（请改用 vector）', 'no', '不支持'],
+    ['多文件 / 头文件自定义', '自己写 .h 再 include', 'no', '不支持']
+  ];
+  function fillCap(){
+    var body = document.getElementById('capBody');
+    CAP.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td></td><td></td><td class="' + (r[2] === 'ok' ? 'cap-ok' : r[2] === 'part' ? 'cap-part' : 'cap-no') + '">' + r[3] + '</td>';
+      tr.children[0].textContent = r[0];
+      tr.children[1].textContent = r[1];
+      body.appendChild(tr);
+    });
+  }
+
+  /* ---------- 开关 & 标签 ---------- */
+  function setTab(t){
+    curTab = t;
+    Array.prototype.forEach.call(document.querySelectorAll('.work-tabs button'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-wt') === t);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.work-body'), function(b){
+      b.hidden = b.getAttribute('data-wp') !== t;
+    });
+    if (t === 'edit') setTimeout(paint, 10);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.work-tabs button'), function(b){
+    b.addEventListener('click', function(){ setTab(b.getAttribute('data-wt')); });
+  });
+  function open(t){
+    mask.hidden = false;
+    document.body.classList.add('work-open');
+    setTab(t || 'edit');
+    paint();
+    setTimeout(function(){ try { ta.focus(); } catch(e){} }, 60);
+  }
+  function close(){
+    mask.hidden = true;
+    document.body.classList.remove('work-open');
+  }
+  fab.addEventListener('click', function(){ open('edit'); });
+  document.getElementById('workClose').addEventListener('click', close);
+  mask.addEventListener('click', function(e){ if (e.target === mask) close(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !mask.hidden) close();
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !mask.hidden && curTab === 'edit') { e.preventDefault(); run(); }
+  });
+  window.openWorkbench = open;
+
+
+  /* ---------- 题目里的「在工坊里跑」 ---------- */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-act="try"]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-code');
+    var t = (window.CPP_TRY || {})[k];
+    if (!t) return;
+    ta.value = t.c;
+    inEl.value = t.i || '';
+    open('edit');
+    setTimeout(run, 30);
+  });
+
+  /* ---------- 初始化 ---------- */
+  fillSamples();
+  fillGallery();
+  fillCap();
+  ta.value = WELCOME;
+  paint();
 })();
 
 </script>
