@@ -1,4 +1,4 @@
-size: 244786
-cards: 58
-accounts: 1
-Sun Nov 29 09:52:04 UTC 2026
+size: 369530
+cards: 68
+cppmini: 6
+Sun Nov 29 10:14:39 UTC 2026
