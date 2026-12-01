@@ -3581,7 +3581,7 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
         <div class="hdr-top">
           <div>
             <h3 class="hdr-h">我的头文件 <span class="hdr-count" id="hdrCount">0 / 20</span></h3>
-            <p class="hdr-sub">上传 <b>.txt</b>：<b>文件名就是头名</b>，里面只写函数和结构体，<b>不写 main</b>。上传完不用刷新，直接在编辑器里调用。</p>
+            <p class="hdr-sub">上传 <b>.txt</b>：<b>文件名就是头名</b>，里面只写函数和结构体，<b>不写 main</b>。上传完不用刷新，直接在编辑器里调用；头文件之间也能用 <b>#include "另一个.txt"</b> 互相调用。</p>
           </div>
           <button class="hdr-up" type="button" id="hdrUp">＋ 上传 txt 头文件</button>
           <input type="file" id="hdrFile" accept=".txt,text/plain" multiple hidden>
@@ -5255,21 +5255,38 @@ document.addEventListener('click', function(e){
   };
   Parser.prototype.peek2 = function (o) { var t = this.t[this.i+1]; return t && (t.k === 'op' || t.k === 'id') && t.v === o; };
 
+  Parser.prototype.parseCtor = function (name) {
+    this.next();                     // 类名
+    this.want('(');
+    var params = [];
+    if (!this.peek(')')) {
+      do {
+        var pty = this.parseType();
+        var pnm = this.t[this.i].k === 'id' ? this.next().v : 'a' + params.length;
+        params.push({ name: pnm, ty: pty });
+      } while (this.eat(','));
+    }
+    this.want(')');
+    if (this.eat(':')) { while (!this.peek('{') && this.t[this.i].k !== 'eof') this.next(); }
+    var body = this.parseBlock();
+    return { params: params, body: body };
+  };
+
   Parser.prototype.parseClass = function () {
     var kind = this.next().v;
     var name = this.next().v;
     if (this.eat(':')) { while (!this.peek('{')) this.next(); }
     this.want('{');
-    var fields = [], methods = [];
+    var fields = [], methods = [], ctor = null;
     var access = 'public';
     while (!this.peek('}')) {
       if (this.peek('public') || this.peek('private') || this.peek('protected')) { access = this.next().v; this.eat(':'); continue; }
       if (this.t[this.i].k === 'eof') throw new Error('类 ' + name + ' 少了一个 }');
       if (this.peek('explicit')) this.next();
-      if (this.t[this.i].v === name && this.t[this.i+1] && this.t[this.i+1].v === '(') { this.next(); this.skipBraces(); continue; }
+      if (this.t[this.i].v === name && this.t[this.i+1] && this.t[this.i+1].v === '(') { ctor = this.parseCtor(name); continue; }
       var save = this.i, ty = this.parseType();
       if (this.peek('~')) { throw new Error('析构函数暂时不支持'); }
-      if (this.peek(name) && this.peek2('(')) { this.next(); this.skipBraces(); continue; }  // 构造函数：跳过
+      if (this.peek(name) && this.peek2('(')) { ctor = this.parseCtor(name); continue; }  // 构造函数
       var fname = this.next().v;
       if (this.peek('(')) {
         this.next();
@@ -5288,21 +5305,23 @@ document.addEventListener('click', function(e){
         continue;
       }
       this.i = save;
-      // 成员变量
+      // 成员变量（int x, y; 这种共用类型）
+      var mty = this.parseType();
       while (true) {
-        var t2 = this.parseType(), vn = this.next().v;
+        var vn = this.next().v;
         var arr = 0;
         while (this.eat('[')) { if (!this.peek(']')) this.parseExpr(); this.want(']'); arr++; }
         var init = null;
         if (this.eat('=')) init = this.parseExpr();
-        fields.push({ name: vn, ty: t2, arr: arr, init: init, access: access });
+        fields.push({ name: vn, ty: mty, arr: arr, init: init, access: access });
         if (!this.eat(',')) break;
+        if (this.t[this.i].k !== 'id') { mty = this.parseType(); }
       }
       this.want(';');
     }
     this.want('}');
     this.eat(';');
-    this.classes[name] = { name: name, fields: fields, methods: methods };
+    this.classes[name] = { name: name, fields: fields, methods: methods, ctor: ctor };
   };
   Parser.prototype.skipBraces = function () {
     if (!this.peek('(')) return;
@@ -5609,6 +5628,11 @@ document.addEventListener('click', function(e){
   function isObj(v) { return v && v.__t === 'obj'; }
   function isStream(v) { return v && v.__t === 'stream'; }
   function isIt(v) { return v && v.__t === 'iter'; }
+  /* v.begin() + i 得到的是 arrptr，统一成迭代器再处理 */
+  function normIter(x) {
+    if (x && x.__t === 'arrptr') return { __t: 'iter', kind: 'arr', arr: x.arr, start: x.off };
+    return x;
+  }
   function isPtr(v) { return v && v.__t === 'ptr'; }
   function isFn(v) { return typeof v === 'function' || (v && v.__t === 'fn'); }
 
@@ -5702,7 +5726,11 @@ document.addEventListener('click', function(e){
     }
     if (base === 'queue') return { __t: 'queue', a: [] };
     if (base === 'stack') return { __t: 'stack', a: [] };
-    if (base === 'priority_queue') return { __t: 'pq', a: [], cmp: ty.tmpl && ty.tmpl[4] ? 1 : 0 };
+    if (base === 'priority_queue') {
+      var isMin = 0;
+      (ty.tmpl || []).forEach(function(tt){ if (tt && (tt.base === 'greater' || /greater/.test(tt.name || ''))) isMin = 1; });
+      return { __t: 'pq', a: [], cmp: isMin };
+    }
     if (base === 'bitset') { var n2 = ty.tmpl ? num(interpTmpl(ty.tmpl[0])) : 8; return { __t: 'bits', n: n2, v: init ? Math.max(0, Math.trunc(num(init))) : 0 }; }
     // 自定义结构体
     if (ty.cls) {
@@ -5717,6 +5745,7 @@ document.addEventListener('click', function(e){
   }
   function coerceTo(ty, v) {
     if (!ty) return v;
+    if (ty.ptr) return v;          // 指针变量原样保存（&x 得到的指针不能被转成数字）
     var b = ty.base;
     if (b === 'int' || b === 'long' || b === 'long long' || b === 'short') return Math.trunc(num(v));
     if (b === 'double' || b === 'float') return num(v);
@@ -5796,6 +5825,7 @@ document.addEventListener('click', function(e){
           var ty = it.ty;
           if (ty.base === 'auto' && it.init) { scope.def(it.name, self.initVal(ty, it.init, scope), ty); return; }
           if (it.arr && it.arr.length) {
+            if (ty.base === 'char' && it.init && it.init.t === 'str') { scope.def(it.name, it.init.v, ty); return; }
             var dims = it.arr.map(function (x, di) {
               if (x) return Math.max(0, Math.trunc(num(self.eval(x, scope))));
               var lv = it.init, k2 = 0;
@@ -5914,6 +5944,7 @@ document.addEventListener('click', function(e){
   };
 
   Interp.prototype.initVal = function (ty, init, scope) {
+    if (ty && ty.ptr && init) return this.eval(init, scope);
     if (ty && (ty.base === 'ofstream' || ty.base === 'ifstream' || ty.base === 'fstream')) {
       var fn = init ? repr(this.eval(init.t === 'callinit' ? init.args[0] : init, scope)) : '';
       var st = { __t: 'fstream', kind: ty.base, fname: fn, buf: '', open: true, eof: false };
@@ -5926,6 +5957,14 @@ document.addEventListener('click', function(e){
       return st;
     }
     if (!init) return makeValue(ty, null);
+    if (init.t === 'initlist' && ty.cls) {
+      var objI = { __t: 'obj', cls: ty.cls, f: {} };
+      for (var fi = 0; fi < ty.cls.fields.length; fi++) {
+        var fdI = ty.cls.fields[fi];
+        objI.f[fdI.name] = init.list[fi] ? coerceTo(fdI.ty, this.eval(init.list[fi], scope)) : defaultValue(fdI.ty);
+      }
+      return objI;
+    }
     if (init.t === 'initlist') {
       if (ty.base === 'vector' || ty.base === 'deque') {
         var arr = init.list.map(function (e) { return coerceTo(ty.tmpl && ty.tmpl[0], this.eval(e, scope)); }, this);
@@ -5944,7 +5983,9 @@ document.addEventListener('click', function(e){
       if (ty.base === 'vector' || ty.base === 'deque') {
         var n = Math.trunc(num(this.eval(init.args[0], scope)));
         var fill = init.args[1] ? this.eval(init.args[1], scope) : defaultValue(ty.tmpl && ty.tmpl[0]);
-        return { __t: 'arr', a: new Array(Math.max(0, n)).fill(fill) };
+        var cells = [];
+        for (var ci = 0; ci < Math.max(0, n); ci++) cells.push(isArr(fill) ? deepCopy(fill) : fill);
+        return { __t: 'arr', a: cells, tpl: ty.tmpl && ty.tmpl[0] ? ty.tmpl[0].name : 'int' };
       }
       if (ty.base === 'map' || ty.base === 'set' || ty.base === 'queue' || ty.base === 'stack' || ty.base === 'priority_queue') {
         return makeValue(ty, null);
@@ -5955,6 +5996,23 @@ document.addEventListener('click', function(e){
       if (ty.base === 'bitset') {
         return makeValue(ty, this.eval(init.args[0], scope));
       }
+      if (ty.cls) {
+        var objK = { __t: 'obj', cls: ty.cls, f: {} };
+        var selfK = this, scK = scope;
+        ty.cls.fields.forEach(function (fd) { objK.f[fd.name] = defaultValue(fd.ty); });
+        if (ty.cls.ctor) {
+          var fscK = new Scope(this.g);
+          Object.keys(objK.f).forEach(function (fn) {
+            Object.defineProperty(fscK.v, fn, { get: function () { return objK.f[fn]; }, set: function (v) { objK.f[fn] = v; }, configurable: true, enumerable: true });
+          });
+          ty.cls.ctor.params.forEach(function (pp, i) {
+            var av = init.args[i] ? selfK.eval(init.args[i], scK) : defaultValue(pp.ty);
+            fscK.def(pp.name, av, pp.ty);
+          });
+          this.execList(ty.cls.ctor.body, fscK);
+        }
+        return objK;
+      }
       return coerceTo(ty, this.eval(init.args[0], scope));
     }
     return makeValue(ty, this.eval(init, scope));
@@ -5962,6 +6020,21 @@ document.addEventListener('click', function(e){
 
   /* ---- 左值 ---- */
   Interp.prototype.lvalue = function (e, scope) {
+    if (e.t === 'index' && e.o.t === 'id') {
+      var svL = this.eval(e.o, scope);
+      if (typeof svL === 'string') {
+        var nmL = e.o.v, ixL = Math.trunc(num(this.eval(e.i, scope)));
+        return {
+          get: function () { return (scope.get(nmL) || '')[ixL] || ''; },
+          set: function (v) {
+            var curL = (scope.get(nmL) || '').split('');
+            curL[ixL] = typeof v === 'string' ? v : String.fromCharCode(num(v));
+            scope.set(nmL, curL.join(''));
+            return v;
+          }
+        };
+      }
+    }
     if (e.t === 'id') {
       var s = scope.find(e.v);
       if (!s) throw new Error('变量 “' + e.v + '” 还没定义');
@@ -6044,12 +6117,15 @@ document.addEventListener('click', function(e){
         if (typeof global[e.v] === 'function') return global[e.v];
         throw new Error('变量 “' + e.v + '” 还没定义');
       }
-      case 'tmpl': return { __t: 'tmplval', ty: { base: e.base, tmpl: e.tmpl, name: e.base + '<' + e.tmpl.map(function (t) { return t.name; }).join(',') + '>' } };
+      case 'tmpl':
+        if (e.base === 'greater') return { __t: 'greater' };
+        if (e.base === 'less') return { __t: 'less' };
+        return { __t: 'tmplval', ty: { base: e.base, tmpl: e.tmpl, name: e.base + '<' + e.tmpl.map(function (t) { return t.name; }).join(',') + '>' } };
       case 'initlist': return e.list.map(function (x) { return self.eval(x, scope); });
       case 'lambda': return { __t: 'fn', fn: { params: e.params, body: e.body, closure: scope, name: 'lambda' } };
       case 'cond': return truth(this.eval(e.c, scope)) ? this.eval(e.a, scope) : this.eval(e.b, scope);
       case 'cast': return coerceTo({ base: e.ty }, this.eval(e.a, scope));
-      case 'sizeof': return 4;
+      case 'sizeof': { var sv = this.eval(e.a, scope); return isArr(sv) ? sv.a.length * 4 : 4; }
       case 'un': {
         if (e.op === '++' || e.op === '--') {
           var lv = this.lvalue(e.a, scope);
@@ -6167,6 +6243,7 @@ document.addEventListener('click', function(e){
     }
     switch (op) {
       case '+':
+        if (isIt(a) && typeof b === 'number') return { __t: 'iter', kind: a.kind, arr: a.arr, start: (a.start || 0) + Math.trunc(b), valueOf: (a.start || 0) + Math.trunc(b) };
         if (typeof a === 'string' || typeof b === 'string') {
           if (isArr(a) || isArr(b)) throw new Error('vector 不能直接用 + 拼接');
           return repr(a) + repr(b);
@@ -6174,7 +6251,10 @@ document.addEventListener('click', function(e){
         if (isArr(a) && isArr(b)) { var c = a.a.concat(b.a); return Arr(c); }
         if (isArr(a) && typeof b === 'number') return { __t: 'arrptr', arr: a, off: Math.trunc(b) };
         return num(a) + num(b);
-      case '-': return num(a) - num(b);
+      case '-':
+        if (isIt(a) && typeof b === 'number') return { __t: 'iter', kind: a.kind, arr: a.arr, start: (a.start || 0) - Math.trunc(b) };
+        if (isIt(a) && isIt(b)) return (a.start || 0) - (b.start || 0);
+        return num(a) - num(b);
       case '*': return num(a) * num(b);
       case '/': return this.div(a, b, false);
       case '%': return Math.trunc(num(a)) % Math.trunc(num(b));
@@ -6199,6 +6279,10 @@ document.addEventListener('click', function(e){
     return isInt ? Math.trunc(x / y) : x / y;
   };
   Interp.prototype.cmp = function (a, b) {
+    if (isIt(a) && isIt(b)) {
+      var sa = a.start || 0, sb = b.start || 0;
+      return sa < sb ? -1 : sa > sb ? 1 : 0;
+    }
     if (isPair(a) && isPair(b)) {
       var c = this.cmp(a.a[0], b.a[0]); if (c) return c;
       return this.cmp(a.a[1], b.a[1]);
@@ -6231,6 +6315,12 @@ document.addEventListener('click', function(e){
   /* ---- 函数调用 ---- */
   Interp.prototype.call = function (e, scope) {
     var self = this;
+    if (e.f.t === 'tmpl' && (e.f.base === 'greater' || e.f.base === 'less')) return { __t: e.f.base };
+    if (e.f.t === 'tmpl') {
+      var tyM = { base: e.f.base, tmpl: e.f.tmpl, name: e.f.base + '<' + e.f.tmpl.map(function (q) { return q.name; }).join(',') + '>' };
+      var aM = e.args.map(function (a) { return self.eval(a, scope); });
+      return this.ctorValue(tyM, aM);
+    }
     // 方法调用：obj.method(...)
     if (e.f.t === 'mem') {
       var recv = this.eval(e.f.o, scope);
@@ -6330,6 +6420,9 @@ document.addEventListener('click', function(e){
         case 'back': return recv[recv.length - 1] || '';
         case 'c_str': return recv;
         case 'compare': return recv < args[0] ? -1 : recv > args[0] ? 1 : 0;
+        case 'rfind': var prf = recv.lastIndexOf(repr(args[0])); return prf < 0 ? 4294967295 : prf;
+        case 'begin': return { __t: 'iter', kind: 'str', s: recv, start: 0 };
+        case 'end': return { __t: 'iter', kind: 'str', s: recv, start: recv.length };
       }
       throw new Error('string 没有 .' + name + '() 这个方法（这里支持 size/length/substr/find/at/front/back/empty）');
     }
@@ -6345,7 +6438,29 @@ document.addEventListener('click', function(e){
         case 'resize': recv.a.length = Math.max(0, Math.trunc(num(args[0]))); return null;
         case 'begin': return { __t: 'iter', kind: 'arr', arr: recv, start: 0 };
         case 'end': return { __t: 'iter', kind: 'arr', arr: recv, start: recv.a.length };
-        case 'insert': case 'erase': throw new Error('vector 的 insert / erase 暂时不支持，可以用 push_back 和重新赋值');
+        case 'erase': {
+          var erIt = normIter(args[0]), erEnd = normIter(args[1]);
+          if (isIt(erIt)) {
+            var erA = erIt.start || 0;
+            var erB = (erEnd && isIt(erEnd)) ? erEnd.start : erA + 1;
+            recv.a.splice(erA, Math.max(0, erB - erA));
+            return { __t: 'iter', kind: 'arr', arr: recv, start: erA };
+          }
+          throw new Error('erase 要写成 v.erase(v.begin() + i) 或 v.erase(v.begin(), v.end())');
+        }
+        case 'insert': {
+          var inIt = normIter(args[0]);
+          if (isIt(inIt)) {
+            var inA = inIt.start || 0;
+            if (args.length >= 3) {
+              var inN = Math.max(0, Math.trunc(num(args[1])));
+              var inVals = new Array(inN).fill(args[2]);
+              recv.a.splice.apply(recv.a, [inA, 0].concat(inVals));
+            } else recv.a.splice(inA, 0, args[1]);
+            return { __t: 'iter', kind: 'arr', arr: recv, start: inA };
+          }
+          throw new Error('insert 要写成 v.insert(v.begin() + i, x)');
+        }
         case 'at': var k = Math.trunc(num(args[0])); if (k < 0 || k >= recv.a.length) throw new Error('at() 越界'); return recv.a[k];
         case 'push_front': if (!recv.deque) throw new Error('push_front 只有 deque 有'); recv.a.unshift(args[0]); return null;
       }
@@ -6359,6 +6474,7 @@ document.addEventListener('click', function(e){
         case 'erase': recv.m.delete(args[0]); return null;
         case 'clear': recv.m.clear(); return null;
         case 'find': return { __t: 'iter', kind: 'map', map: recv, key: args[0], found: recv.m.has(args[0]) };
+        case 'at': if (!recv.m.has(args[0])) throw new Error('map 里没有这个 key：' + repr(args[0])); return recv.m.get(args[0]);
         case 'begin': var firstKey; recv.m.forEach(function (v, k) { if (firstKey === undefined) firstKey = k; }); return { __t: 'iter', kind: 'map', map: recv, key: firstKey, atBegin: true };
         case 'end': return { __t: 'iter', kind: 'map', map: recv, key: undefined, end: true };
       }
@@ -6443,13 +6559,61 @@ document.addEventListener('click', function(e){
     throw new Error('这个对象没有 .' + name + '() 方法');
   };
 
+  Interp.prototype.strIterVar = function (e) {
+    if (!e || !e.args || !e.args[0]) return null;
+    var a0 = e.args[0];
+    if (a0.t === 'call' && a0.f && a0.f.t === 'mem' && (a0.f.m === 'begin' || a0.f.m === 'end') && a0.f.o && a0.f.o.t === 'id') return a0.f.o.v;
+    return null;
+  };
+
+  Interp.prototype.ctorValue = function (ty, args) {
+    if (ty.base === 'vector' || ty.base === 'deque') {
+      if (!args.length) return { __t: 'arr', a: [], tpl: ty.tmpl && ty.tmpl[0] ? ty.tmpl[0].name : 'int' };
+      var nC = Math.max(0, Math.trunc(num(args[0])));
+      var fillC = args.length > 1 ? args[1] : defaultValue(ty.tmpl && ty.tmpl[0]);
+      var cellsC = [];
+      for (var iC = 0; iC < nC; iC++) cellsC.push(isArr(fillC) ? deepCopy(fillC) : (isObj(fillC) ? deepCopy(fillC) : fillC));
+      return { __t: 'arr', a: cellsC, tpl: ty.tmpl && ty.tmpl[0] ? ty.tmpl[0].name : 'int' };
+    }
+    if (ty.base === 'pair') return { __t: 'pair', a: [args[0], args[1]] };
+    if (ty.base === 'bitset') return makeValue(ty, args[0]);
+    if (ty.base === 'map' || ty.base === 'set' || ty.base === 'queue' || ty.base === 'stack' || ty.base === 'priority_queue') return makeValue(ty);
+    if (ty.base === 'string') return str(args[0] === undefined ? '' : args[0]);
+    return makeValue(ty);
+  };
+
   /* ---- 内置函数表 ---- */
   Interp.prototype.builtin = function (name, args, e, scope) {
     var self = this;
     switch (name) {
-      case 'sort': return this.doSort(args);
-      case 'stable_sort': return this.doSort(args);
+      case 'sort':
+      case 'stable_sort':
+        {
+          var stNm = this.strIterVar(e);
+          if (stNm) {
+            var stS = scope.get(stNm);
+            if (typeof stS === 'string') { var stA = stS.split('').sort(); scope.set ? scope.set(stNm, stA.join('')) : (scope.v[stNm] = stA.join('')); return null; }
+          }
+        }
+        return this.doSort(args);
+      case 'strcpy': {
+        var cpDst = e && e.args[0] && e.args[0].t === 'id' ? e.args[0].v : null;
+        if (cpDst) { var cpv = typeof args[1] === 'string' ? args[1] : repr(args[1]); if (scope.set) scope.set(cpDst, cpv); else scope.v[cpDst] = cpv; return cpv; }
+        throw new Error('strcpy 第一个参数要写字符数组名，例如 strcpy(s, "abc")');
+      }
+      case 'strcat': {
+        var ctDst = e && e.args[0] && e.args[0].t === 'id' ? e.args[0].v : null;
+        if (ctDst) { var ctNew = repr(scope.get(ctDst)) + (typeof args[1] === 'string' ? args[1] : repr(args[1])); if (scope.set) scope.set(ctDst, ctNew); else scope.v[ctDst] = ctNew; return ctNew; }
+        throw new Error('strcat 第一个参数要写字符数组名');
+      }
       case 'reverse':
+        {
+          var rvNm = this.strIterVar(e);
+          if (rvNm) {
+            var rvS = scope.get(rvNm);
+            if (typeof rvS === 'string') { var rvArr = rvS.split(''); rvArr.reverse(); scope.set ? scope.set(rvNm, rvArr.join('')) : (scope.v[rvNm] = rvArr.join('')); return null; }
+          }
+        }
         if (args[0] && isIt(args[0])) { var rg = this.iterItems(args[0], e, scope); var from = 0, to = rg.len - 1; while (from < to) { var t = rg.get(from); rg.set(from, rg.get(to)); rg.set(to, t); from++; to--; } return null; }
         if (typeof args[0] === 'string') return null;
         throw new Error('reverse 需要 v.begin(), v.end()');
@@ -6469,14 +6633,57 @@ document.addEventListener('click', function(e){
       case 'cos': return Math.cos(num(args[0]));
       case 'tan': return Math.tan(num(args[0]));
       case 'atan2': return Math.atan2(num(args[0]), num(args[1]));
-      case 'swap': { var t1 = args[0], t2 = args[1]; return null; }
+      case 'swap': {
+        try {
+          if (e && e.args && e.args.length >= 2) {
+            var lvS1 = this.lvalue(e.args[0], scope), lvS2 = this.lvalue(e.args[1], scope);
+            var tvS = lvS1.get(); lvS1.set(lvS2.get()); lvS2.set(tvS);
+          }
+        } catch (errS) {}
+        return null;
+      }
       case 'to_string': return repr(args[0]);
       case 'stoi': return parseInt(repr(args[0]), 10) || 0;
       case 'stod': case 'stof': case 'stol': case 'stoll': return parseFloat(repr(args[0])) || 0;
       case 'atoi': return parseInt(repr(args[0]), 10) || 0;
       case 'atof': return parseFloat(repr(args[0])) || 0;
-      case 'strlen': return repr(args[0]).length;
+      case 'strlen': {
+        var sl0 = args[0];
+        if (typeof sl0 === 'string') return sl0.length;
+        if (isArr(sl0)) { var si0 = 0; while (si0 < sl0.a.length && sl0.a[si0] !== '' && sl0.a[si0] !== 0 && sl0.a[si0] != null) si0++; return si0; }
+        return repr(sl0).length;
+      }
       case 'strcmp': return this.cmp(args[0], args[1]);
+      case 'toupper': var su = repr(args[0]); return (su.charAt(0) || '').toUpperCase();
+      case 'tolower': var sl2 = repr(args[0]); return (sl2.charAt(0) || '').toLowerCase();
+      case 'isupper': return /^[A-Z]$/.test(repr(args[0])) ? 1 : 0;
+      case 'islower': return /^[a-z]$/.test(repr(args[0])) ? 1 : 0;
+      case 'isdigit': return /^[0-9]$/.test(repr(args[0])) ? 1 : 0;
+      case 'isalpha': return /^[A-Za-z]$/.test(repr(args[0])) ? 1 : 0;
+      case 'isalnum': return /^[A-Za-z0-9]$/.test(repr(args[0])) ? 1 : 0;
+      case 'isspace': return /^\s$/.test(repr(args[0])) ? 1 : 0;
+      case 'fill': {
+        var fIt0 = normIter(args[0]), fEnd0 = normIter(args[1]), fArr = isIt(fIt0) ? fIt0.arr : fIt0;
+        if (!isArr(fArr)) throw new Error('fill 要写成 fill(v.begin(), v.end(), 0) 或 fill(a, a+n, 0)');
+        var fs0 = isIt(fIt0) ? (fIt0.start || 0) : 0;
+        var fe0 = isIt(fEnd0) ? fEnd0.start : fArr.a.length;
+        for (var fq = fs0; fq < fe0; fq++) fArr.a[fq] = args[2];
+        return null;
+      }
+      case 'binary_search': {
+        var bIt = normIter(args[0]), bEnd = normIter(args[1]); if (!isIt(bIt)) throw new Error('binary_search 要写成 binary_search(v.begin(), v.end(), x)');
+        var bArr = bIt.arr, bLo = bIt.start || 0, bHi = (isIt(bEnd) ? bEnd.start : bArr.a.length);
+        while (bLo < bHi) { var bMid = (bLo + bHi) >> 1; var bC = this.cmp(bArr.a[bMid], args[2]); if (bC < 0) bLo = bMid + 1; else bHi = bMid; }
+        return (bLo < bArr.a.length && this.cmp(bArr.a[bLo], args[2]) === 0) ? 1 : 0;
+      }
+      case 'memset': {
+        var mv0 = args[1];
+        (function deepFill(x){
+          if (!isArr(x)) return;
+          for (var zi = 0; zi < x.a.length; zi++) { if (isArr(x.a[zi])) deepFill(x.a[zi]); else x.a[zi] = mv0; }
+        })(args[0]);
+        return args[0];
+      }
       case 'make_pair': return { __t: 'pair', a: [args[0], args[1]] };
       case 'tie': return { __t: 'pair', a: args };
       case 'accumulate': {
@@ -6526,7 +6733,20 @@ document.addEventListener('click', function(e){
       case 'putchar': this.out.push(String.fromCharCode(num(args[0]))); return null;
       case 'getchar': return this.readNext();
       case 'assert': if (!truth(args[0])) throw new Error('assert 失败'); return null;
-      case 'getline': return null;
+      case 'getline': {
+        var lvG = (e && e.args && e.args[1]) ? this.lvalue(e.args[1], scope) : null;
+        var isFile = args[0] && args[0].__t === 'fstream';
+        var srcG = isFile ? (args[0].buf || '') : this.input;
+        var posG = isFile ? (args[0].pos || 0) : this.ip;
+        if (posG >= srcG.length) { if (isFile) args[0].eof = true; return 0; }
+        var nlG = srcG.indexOf('\n', posG);
+        var lineG = nlG < 0 ? srcG.slice(posG) : srcG.slice(posG, nlG);
+        if (lineG.charAt(lineG.length - 1) === '\r') lineG = lineG.slice(0, -1);
+        var nextG = nlG < 0 ? srcG.length : nlG + 1;
+        if (isFile) args[0].pos = nextG; else this.ip = nextG;
+        if (lvG) lvG.set(lineG);
+        return args[0] || 1;
+      }
       case 'greater': return { __t: 'greater' };
       case 'less': return { __t: 'less' };
       case 'next_permutation': return 0;
@@ -6537,7 +6757,7 @@ document.addEventListener('click', function(e){
 
   Interp.prototype.printf = function (fmt, args) {
     var s = repr(fmt), i = 0;
-    var out = s.replace(/%(-?\d*)(?:\.(\d+))?([diufscxX%])/g, function (m, w, prec, kind) {
+    var out = s.replace(/%(?:ll|l|h|hh)?(-?\d*)(?:\.(\d+))?(?:ll|l|h|hh)?([diufscxXeEgG%])/g, function (m, w, prec, kind) {
       if (kind === '%') return '%';
       var v = args[i++];
       var txt;
@@ -6546,6 +6766,9 @@ document.addEventListener('click', function(e){
       else if (kind === 'f') txt = num(v).toFixed(prec ? parseInt(prec) : 6);
       else if (kind === 'c') txt = typeof v === 'string' ? v[0] : String.fromCharCode(num(v));
       else if (kind === 's') txt = repr(v);
+      else if (kind === 'e') txt = num(v).toExponential(prec ? parseInt(prec) : 6);
+      else if (kind === 'g') txt = String(num(v));
+      else if (kind === 'G') txt = String(num(v)).toUpperCase();
       else if (kind === 'x') txt = Math.trunc(num(v)).toString(16);
       else if (kind === 'X') txt = Math.trunc(num(v)).toString(16).toUpperCase();
       else txt = repr(v);
@@ -6588,19 +6811,76 @@ document.addEventListener('click', function(e){
     var prog;
     var hp = [];
     try {
-      /* 先解析自定义头文件（只有函数和结构体，没有 main） */
+      /* ---- 先用 #include "xxx.txt" 理清头文件之间的依赖 ---- */
+      var incRe = /^[ \t]*#[ \t]*include[ \t]*"([^"]+)"/gm;
+      function incsOf(code) {
+        var out = [], mm; incRe.lastIndex = 0;
+        while ((mm = incRe.exec(code))) out.push(mm[1]);
+        return out;
+      }
+      function normHdr(nm) {
+        nm = String(nm || '').split(/[\\\/]/).pop().trim();
+        if (!/\.txt$/i.test(nm)) nm += '.txt';
+        return nm.toLowerCase();
+      }
+      var hAll = {}, hDis = {};
+      (hdrs || []).forEach(function(h){
+        if (!h || !h.code) return;
+        hAll[normHdr(h.name)] = h;
+        if (h.__on === false) hDis[normHdr(h.name)] = h;
+      });
+      function missMsg(nm, who) {
+        var key = normHdr(nm), shown = nm;
+        var head = who ? ('头文件「' + who + '」要用「' + shown + '」') : ('程序里 #include 了「' + shown + '」');
+        if (hDis[key]) return head + '，但它的开关被关掉了——去「我的头文件」里勾上再运行';
+        return head + '，但仓库里没有「' + shown + '」——先去「我的头文件」上传它';
+      }
+      /* 主程序 include 的头必须先有 */
+      var mainIncs = incsOf(source);
+      for (var mi = 0; mi < mainIncs.length; mi++) {
+        if (!hAll[normHdr(mainIncs[mi])]) return { out: '', error: missMsg(mainIncs[mi], ''), phase: 'parse' };
+        if (hDis[normHdr(mainIncs[mi])]) return { out: '', error: missMsg(mainIncs[mi], ''), phase: 'parse' };
+      }
+      /* 头文件之间排序：被 include 的排在前面 */
+      var order = [], mark = {};
+      function visit(h, chain) {
+        var key = normHdr(h.name);
+        if (mark[key] === 2) return null;
+        if (mark[key] === 1) return '头文件互相 include 成环了：' + chain.concat(h.name).join(' → ');
+        mark[key] = 1;
+        var deps = incsOf(h.code);
+        for (var d = 0; d < deps.length; d++) {
+          var dk = normHdr(deps[d]);
+          if (dk === key) continue;
+          var dep = hAll[dk];
+          if (!dep) return missMsg(deps[d], h.name);
+          if (dep.__on === false) return missMsg(deps[d], h.name);
+          var e2 = visit(dep, chain.concat(h.name));
+          if (e2) return e2;
+        }
+        mark[key] = 2;
+        order.push(h);
+        return null;
+      }
+      if (hdrs) {
+        for (var hi2 = 0; hi2 < hdrs.length; hi2++) {
+          var hh = hdrs[hi2];
+          if (!hh || !hh.code || hh.__on === false) continue;
+          var e3 = visit(hh, []);
+          if (e3) return { out: '', error: e3, phase: 'parse' };
+        }
+      }
+
+      /* 解析头文件（只有函数和结构体，没有 main） */
       var preCls = {};
-      if (hdrs && hdrs.length) {
-        for (var hi = 0; hi < hdrs.length; hi++) {
-          var h = hdrs[hi];
-          if (!h || !h.code) continue;
-          try {
-            var ph = new Parser(lex(h.code));
-            ph.classes = preCls;                 /* 头文件里的结构体登记到公共表 */
-            hp.push({ name: h.name || ('header' + (hi + 1)), prog: ph.parseProgram(), classes: ph.classes });
-          } catch (he) {
-            return { out: '', error: '头文件「' + (h.name || ('header' + (hi + 1))) + '」有问题：' + (he.message || String(he)), phase: 'parse' };
-          }
+      for (var hi = 0; hi < order.length; hi++) {
+        var h = order[hi];
+        try {
+          var ph = new Parser(lex(h.code));
+          ph.classes = preCls;                 /* 头文件里的结构体登记到公共表 */
+          hp.push({ name: h.name, prog: ph.parseProgram(), classes: ph.classes });
+        } catch (he) {
+          return { out: '', error: '头文件「' + h.name + '」有问题：' + (he.message || String(he)), phase: 'parse' };
         }
       }
       var p = new Parser(lex(source));
@@ -6645,7 +6925,7 @@ document.addEventListener('click', function(e){
 
 
 /* ---------- 图鉴数据 ---------- */
-window.CPP_GALLERY = [{"id": "io", "h": "iostream", "t": "cin / cout / endl", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;            // 一次读两个整数\n    cout << a + b << endl;    // 输出后换行\n    cout << \"商 \" << a / b << \" 余 \" << a % b << endl;\n    return 0;\n}", "in": "17 5", "out": "22\n商 3 余 2\n"}, {"id": "iomanip", "h": "iomanip", "t": "fixed / setprecision 保留小数", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    double pi = 3.1415926535;\n    cout << fixed << setprecision(2) << pi << endl;\n    cout << setprecision(5) << pi << endl;\n    cout << (double)7 / 3 << endl;\n    return 0;\n}", "in": "", "out": "3.14\n3.14159\n2.00000\n"}, {"id": "string", "h": "string", "t": "字符串：长度 / 截取 / 查找 / 拼接", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"hello\";\n    s += \" world\";                 // 拼接\n    cout << s << endl;\n    cout << s.size() << endl;        // 长度\n    cout << s.substr(6, 5) << endl;  // 从下标 6 取 5 个\n    cout << s.find(\"world\") << endl; // 找不到返回很大一个数\n    for (char c : s) if (c == 'l') cout << c;\n    cout << endl;\n    return 0;\n}", "in": "", "out": "hello world\n11\nworld\n6\nlll\n"}, {"id": "vector", "h": "vector", "t": "vector：动态数组", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v;              // 不用先定长度\n    for (int i = 1; i <= 5; i++) v.push_back(i * i);\n    v.pop_back();               // 去掉最后一个\n    cout << v.size() << endl;\n    for (int x : v) cout << x << \" \";\n    cout << endl << v.front() << \" \" << v.back() << endl;\n    return 0;\n}", "in": "", "out": "4\n1 4 9 16 \n1 16\n"}, {"id": "sort", "h": "algorithm", "t": "sort 排序（默认 + 自定义比较）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {5, 2, 9, 1, 7};\n    sort(v.begin(), v.end());                    // 小到大\n    for (int x : v) cout << x << \" \";\n    cout << endl;\n    sort(v.begin(), v.end(), [](int a, int b) {   // 大到小\n        return a > b;\n    });\n    for (int x : v) cout << x << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "1 2 5 7 9 \n9 7 5 2 1 \n"}, {"id": "algmore", "h": "algorithm", "t": "max / min / swap / reverse / count", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 3, b = 8;\n    cout << max(a, b) << \" \" << min(a, b) << endl;\n    swap(a, b);\n    cout << a << \" \" << b << endl;\n    vector<int> v = {1, 2, 3, 2, 4, 2};\n    reverse(v.begin(), v.end());\n    for (int x : v) cout << x;\n    cout << endl;\n    cout << \"2 出现了 \" << count(v.begin(), v.end(), 2) << \" 次\" << endl;\n    return 0;\n}", "in": "", "out": "8 3\n3 8\n242321\n2 出现了 3 次\n"}, {"id": "acc", "h": "numeric", "t": "accumulate 求和", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 3, 4, 5};\n    int s = accumulate(v.begin(), v.end(), 0);\n    cout << s << endl;\n    long long big = 0;\n    for (int i = 1; i <= 100; i++) big += i;\n    cout << big << endl;\n    return 0;\n}", "in": "", "out": "15\n5050\n"}, {"id": "map", "h": "map", "t": "map：计数 / 遍历", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string word;\n    map<string, int> cnt;\n    while (cin >> word) cnt[word]++;   // 没出现过就自动建 0\n    for (auto &p : cnt)\n        cout << p.first << \" 出现 \" << p.second << \" 次\" << endl;\n    cout << \"不同单词 \" << cnt.size() << \" 个\" << endl;\n    return 0;\n}", "in": "apple pear apple banana apple pear", "out": "apple 出现 3 次\nbanana 出现 1 次\npear 出现 2 次\n不同单词 3 个\n"}, {"id": "set", "h": "set", "t": "set：自动去重 + 有序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> a = {5, 3, 5, 9, 3, 1};\n    set<int> s;\n    for (int x : a) s.insert(x);\n    cout << \"不同数字 \" << s.size() << \" 个：\";\n    for (int x : s) cout << x << \" \";   // 自动从小到大\n    cout << endl;\n    cout << s.count(5) << \" \" << s.count(7) << endl;\n    return 0;\n}", "in": "", "out": "不同数字 4 个：1 3 5 9 \n1 0\n"}, {"id": "queue", "h": "queue", "t": "queue：先进先出（BFS 用）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    queue<int> q;\n    q.push(1); q.push(2); q.push(3);\n    while (!q.empty()) {\n        cout << q.front() << \" \";\n        q.pop();\n    }\n    cout << endl;\n    return 0;\n}", "in": "", "out": "1 2 3 \n"}, {"id": "stack", "h": "stack", "t": "stack：后进先出（括号匹配）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"([]{()})\";\n    stack<char> st;\n    bool ok = true;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else {\n            if (st.empty()) { ok = false; break; }\n            char t = st.top(); st.pop();\n            if ((c == ')' && t != '(') || (c == ']' && t != '[') || (c == '}' && t != '{')) { ok = false; break; }\n        }\n    }\n    if (!st.empty()) ok = false;\n    cout << (ok ? \"匹配\" : \"不匹配\") << endl;\n    return 0;\n}", "in": "", "out": "匹配\n"}, {"id": "pq", "h": "queue", "t": "priority_queue：每次都取最大", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    priority_queue<int> pq;        // 默认大顶堆\n    int a[] = {3, 9, 5, 1, 7};\n    for (int i = 0; i < 5; i++) pq.push(a[i]);\n    while (!pq.empty()) {\n        cout << pq.top() << \" \";\n        pq.pop();\n    }\n    cout << endl;\n    return 0;\n}", "in": "", "out": "9 7 5 3 1 \n"}, {"id": "pair", "h": "utility", "t": "pair：成对数据 + 排序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<pair<int, string>> v;\n    v.push_back(make_pair(90, \"小明\"));\n    v.push_back(make_pair(97, \"小红\"));\n    v.push_back(make_pair(85, \"小刚\"));\n    sort(v.begin(), v.end());          // 先比分数\n    for (auto &p : v) cout << p.second << \" \" << p.first << endl;\n    return 0;\n}", "in": "", "out": "小刚 85\n小明 90\n小红 97\n"}, {"id": "bitset", "h": "bitset", "t": "bitset：按位看二进制", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    bitset<8> b(13);          // 13 = 00001101\n    cout << b << endl;\n    cout << b.count() << \" 个 1\" << endl;\n    cout << \"第 2 位是 \" << b[2] << endl;\n    b[0] = 1;\n    cout << b << endl;\n    return 0;\n}", "in": "", "out": "00001101\n3 个 1\n第 2 位是 1\n00001101\n"}, {"id": "cmath", "h": "cmath", "t": "sqrt / pow / gcd", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << sqrt(16) << endl;\n    cout << pow(2, 10) << endl;\n    cout << abs(-7) << endl;\n    cout << gcd(12, 18) << endl;\n    cout << (int)sqrt(50) << endl;\n    return 0;\n}", "in": "", "out": "4\n1024\n7\n6\n7\n"}, {"id": "printf", "h": "cstdio", "t": "printf：格式化输出", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 7, b = 3;\n    printf(\"%d + %d = %d\\n\", a, b, a + b);\n    printf(\"%.3f\\n\", (double)a / b);\n    printf(\"%05d\\n\", a);\n    return 0;\n}", "in": "", "out": "7 + 3 = 10\n2.000\n00007\n"}, {"id": "fileio", "h": "fstream", "t": "文件读写（模拟沙盒）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ofstream fout(\"scores.txt\");\n    fout << \"xiaoming 92\" << endl;\n    fout << \"xiaohong 97\" << endl;\n    fout.close();\n\n    ifstream fin(\"scores.txt\");\n    string name; int score, best = 0;\n    while (fin >> name >> score) best = max(best, score);\n    fin.close();\n    cout << \"最高分 \" << best << endl;\n    return 0;\n}", "in": "", "out": "最高分 97\n"}, {"id": "structsort", "h": "struct", "t": "结构体 + 自定义排序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Stu {\n    string name;\n    int score;\n};\n\nbool cmp(Stu x, Stu y) {\n    if (x.score != y.score) return x.score > y.score;  // 分高在前\n    return x.name < y.name;                            // 同分按名字\n}\n\nint main() {\n    Stu a[3] = {{\"xiaoming\", 92}, {\"xiaohong\", 97}, {\"xiaogang\", 92}};\n    sort(a, a + 3, cmp);\n    for (int i = 0; i < 3; i++)\n        cout << a[i].name << \" \" << a[i].score << endl;\n    return 0;\n}", "in": "", "out": "xiaohong 97\nxiaogang 92\nxiaoming 92\n"}, {"id": "recursion", "h": "函数", "t": "递归：阶乘 / 斐波那契", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    cout << fact(10) << endl;\n    for (int i = 0; i < 10; i++) cout << fib(i) << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "3628800\n0 1 1 2 3 5 8 13 21 34 \n"}, {"id": "refptr", "h": "指针与引用", "t": "引用和指针改值", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid swapRef(int &x, int &y) { int t = x; x = y; y = t; }\nvoid swapPtr(int *x, int *y) { int t = *x; *x = *y; *y = t; }\n\nint main() {\n    int a = 3, b = 9;\n    swapRef(a, b);\n    cout << a << \" \" << b << endl;\n    swapPtr(&a, &b);\n    cout << a << \" \" << b << endl;\n    int x = 5;\n    int *p = &x;\n    *p = 100;\n    cout << x << endl;\n    return 0;\n}", "in": "", "out": "9 3\n3 9\n5\n"}, {"id": "matrix", "h": "多维数组", "t": "二维数组：行和列", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 4; j++)\n            sum += a[i][j];\n    cout << sum << endl;\n    for (int i = 0; i < 4; i++) cout << a[2][i] << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "78\n9 10 11 12 \n"}, {"id": "bst", "h": "algorithm", "t": "lower_bound 二分查找", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 3, 5, 7, 9, 11};\n    auto it = lower_bound(v.begin(), v.end(), 7);\n    cout << \"第一个 >= 7 的位置偏移 \" << (it.start) << endl;\n    int lo = 0, hi = 5, target = 9, ans = -1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (v[mid] == target) { ans = mid; break; }\n        if (v[mid] < target) lo = mid + 1; else hi = mid - 1;\n    }\n    cout << \"手写二分找到下标 \" << ans << endl;\n    return 0;\n}", "in": "", "out": "第一个 >= 7 的位置偏移 3\n手写二分找到下标 4\n"}, {"id": "prefix", "h": "技巧", "t": "前缀和：区间求和 O(1)", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a[6] = {2, 4, 1, 5, 3, 6};\n    int pre[7] = {0};\n    for (int i = 1; i <= 6; i++) pre[i] = pre[i - 1] + a[i - 1];\n    int l = 2, r = 4;   // 求 a[2..4] 的和（下标从 0 开始）\n    cout << pre[r + 1] - pre[l] << endl;\n    cout << pre[6] << endl;\n    return 0;\n}", "in": "", "out": "9\n21\n"}];
+window.CPP_GALLERY = [{"id": "io", "h": "iostream", "t": "cin / cout / endl", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;            // 一次读两个整数\n    cout << a + b << endl;    // 输出后换行\n    cout << \"商 \" << a / b << \" 余 \" << a % b << endl;\n    return 0;\n}", "in": "17 5", "out": "22\n商 3 余 2\n"}, {"id": "iomanip", "h": "iomanip", "t": "fixed / setprecision 保留小数", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    double pi = 3.1415926535;\n    cout << fixed << setprecision(2) << pi << endl;\n    cout << setprecision(5) << pi << endl;\n    cout << (double)7 / 3 << endl;\n    return 0;\n}", "in": "", "out": "3.14\n3.14159\n2.00000\n"}, {"id": "string", "h": "string", "t": "字符串：长度 / 截取 / 查找 / 拼接", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"hello\";\n    s += \" world\";                 // 拼接\n    cout << s << endl;\n    cout << s.size() << endl;        // 长度\n    cout << s.substr(6, 5) << endl;  // 从下标 6 取 5 个\n    cout << s.find(\"world\") << endl; // 找不到返回很大一个数\n    for (char c : s) if (c == 'l') cout << c;\n    cout << endl;\n    return 0;\n}", "in": "", "out": "hello world\n11\nworld\n6\nlll\n"}, {"id": "vector", "h": "vector", "t": "vector：动态数组", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v;              // 不用先定长度\n    for (int i = 1; i <= 5; i++) v.push_back(i * i);\n    v.pop_back();               // 去掉最后一个\n    cout << v.size() << endl;\n    for (int x : v) cout << x << \" \";\n    cout << endl << v.front() << \" \" << v.back() << endl;\n    return 0;\n}", "in": "", "out": "4\n1 4 9 16 \n1 16\n"}, {"id": "sort", "h": "algorithm", "t": "sort 排序（默认 + 自定义比较）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {5, 2, 9, 1, 7};\n    sort(v.begin(), v.end());                    // 小到大\n    for (int x : v) cout << x << \" \";\n    cout << endl;\n    sort(v.begin(), v.end(), [](int a, int b) {   // 大到小\n        return a > b;\n    });\n    for (int x : v) cout << x << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "1 2 5 7 9 \n9 7 5 2 1 \n"}, {"id": "algmore", "h": "algorithm", "t": "max / min / swap / reverse / count", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 3, b = 8;\n    cout << max(a, b) << \" \" << min(a, b) << endl;\n    swap(a, b);\n    cout << a << \" \" << b << endl;\n    vector<int> v = {1, 2, 3, 2, 4, 2};\n    reverse(v.begin(), v.end());\n    for (int x : v) cout << x;\n    cout << endl;\n    cout << \"2 出现了 \" << count(v.begin(), v.end(), 2) << \" 次\" << endl;\n    return 0;\n}", "in": "", "out": "8 3\n8 3\n242321\n2 出现了 3 次\n"}, {"id": "acc", "h": "numeric", "t": "accumulate 求和", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 2, 3, 4, 5};\n    int s = accumulate(v.begin(), v.end(), 0);\n    cout << s << endl;\n    long long big = 0;\n    for (int i = 1; i <= 100; i++) big += i;\n    cout << big << endl;\n    return 0;\n}", "in": "", "out": "15\n5050\n"}, {"id": "map", "h": "map", "t": "map：计数 / 遍历", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string word;\n    map<string, int> cnt;\n    while (cin >> word) cnt[word]++;   // 没出现过就自动建 0\n    for (auto &p : cnt)\n        cout << p.first << \" 出现 \" << p.second << \" 次\" << endl;\n    cout << \"不同单词 \" << cnt.size() << \" 个\" << endl;\n    return 0;\n}", "in": "apple pear apple banana apple pear", "out": "apple 出现 3 次\nbanana 出现 1 次\npear 出现 2 次\n不同单词 3 个\n"}, {"id": "set", "h": "set", "t": "set：自动去重 + 有序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> a = {5, 3, 5, 9, 3, 1};\n    set<int> s;\n    for (int x : a) s.insert(x);\n    cout << \"不同数字 \" << s.size() << \" 个：\";\n    for (int x : s) cout << x << \" \";   // 自动从小到大\n    cout << endl;\n    cout << s.count(5) << \" \" << s.count(7) << endl;\n    return 0;\n}", "in": "", "out": "不同数字 4 个：1 3 5 9 \n1 0\n"}, {"id": "queue", "h": "queue", "t": "queue：先进先出（BFS 用）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    queue<int> q;\n    q.push(1); q.push(2); q.push(3);\n    while (!q.empty()) {\n        cout << q.front() << \" \";\n        q.pop();\n    }\n    cout << endl;\n    return 0;\n}", "in": "", "out": "1 2 3 \n"}, {"id": "stack", "h": "stack", "t": "stack：后进先出（括号匹配）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s = \"([]{()})\";\n    stack<char> st;\n    bool ok = true;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else {\n            if (st.empty()) { ok = false; break; }\n            char t = st.top(); st.pop();\n            if ((c == ')' && t != '(') || (c == ']' && t != '[') || (c == '}' && t != '{')) { ok = false; break; }\n        }\n    }\n    if (!st.empty()) ok = false;\n    cout << (ok ? \"匹配\" : \"不匹配\") << endl;\n    return 0;\n}", "in": "", "out": "匹配\n"}, {"id": "pq", "h": "queue", "t": "priority_queue：每次都取最大", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    priority_queue<int> pq;        // 默认大顶堆\n    int a[] = {3, 9, 5, 1, 7};\n    for (int i = 0; i < 5; i++) pq.push(a[i]);\n    while (!pq.empty()) {\n        cout << pq.top() << \" \";\n        pq.pop();\n    }\n    cout << endl;\n    return 0;\n}", "in": "", "out": "9 7 5 3 1 \n"}, {"id": "pair", "h": "utility", "t": "pair：成对数据 + 排序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<pair<int, string>> v;\n    v.push_back(make_pair(90, \"小明\"));\n    v.push_back(make_pair(97, \"小红\"));\n    v.push_back(make_pair(85, \"小刚\"));\n    sort(v.begin(), v.end());          // 先比分数\n    for (auto &p : v) cout << p.second << \" \" << p.first << endl;\n    return 0;\n}", "in": "", "out": "小刚 85\n小明 90\n小红 97\n"}, {"id": "bitset", "h": "bitset", "t": "bitset：按位看二进制", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    bitset<8> b(13);          // 13 = 00001101\n    cout << b << endl;\n    cout << b.count() << \" 个 1\" << endl;\n    cout << \"第 2 位是 \" << b[2] << endl;\n    b[0] = 1;\n    cout << b << endl;\n    return 0;\n}", "in": "", "out": "00001101\n3 个 1\n第 2 位是 1\n00001101\n"}, {"id": "cmath", "h": "cmath", "t": "sqrt / pow / gcd", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    cout << sqrt(16) << endl;\n    cout << pow(2, 10) << endl;\n    cout << abs(-7) << endl;\n    cout << gcd(12, 18) << endl;\n    cout << (int)sqrt(50) << endl;\n    return 0;\n}", "in": "", "out": "4\n1024\n7\n6\n7\n"}, {"id": "printf", "h": "cstdio", "t": "printf：格式化输出", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a = 7, b = 3;\n    printf(\"%d + %d = %d\\n\", a, b, a + b);\n    printf(\"%.3f\\n\", (double)a / b);\n    printf(\"%05d\\n\", a);\n    return 0;\n}", "in": "", "out": "7 + 3 = 10\n2.000\n00007\n"}, {"id": "fileio", "h": "fstream", "t": "文件读写（模拟沙盒）", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ofstream fout(\"scores.txt\");\n    fout << \"xiaoming 92\" << endl;\n    fout << \"xiaohong 97\" << endl;\n    fout.close();\n\n    ifstream fin(\"scores.txt\");\n    string name; int score, best = 0;\n    while (fin >> name >> score) best = max(best, score);\n    fin.close();\n    cout << \"最高分 \" << best << endl;\n    return 0;\n}", "in": "", "out": "最高分 97\n"}, {"id": "structsort", "h": "struct", "t": "结构体 + 自定义排序", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Stu {\n    string name;\n    int score;\n};\n\nbool cmp(Stu x, Stu y) {\n    if (x.score != y.score) return x.score > y.score;  // 分高在前\n    return x.name < y.name;                            // 同分按名字\n}\n\nint main() {\n    Stu a[3] = {{\"xiaoming\", 92}, {\"xiaohong\", 97}, {\"xiaogang\", 92}};\n    sort(a, a + 3, cmp);\n    for (int i = 0; i < 3; i++)\n        cout << a[i].name << \" \" << a[i].score << endl;\n    return 0;\n}", "in": "", "out": "xiaohong 97\nxiaogang 92\nxiaoming 92\n"}, {"id": "recursion", "h": "函数", "t": "递归：阶乘 / 斐波那契", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    cout << fact(10) << endl;\n    for (int i = 0; i < 10; i++) cout << fib(i) << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "3628800\n0 1 1 2 3 5 8 13 21 34 \n"}, {"id": "refptr", "h": "指针与引用", "t": "引用和指针改值", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid swapRef(int &x, int &y) { int t = x; x = y; y = t; }\nvoid swapPtr(int *x, int *y) { int t = *x; *x = *y; *y = t; }\n\nint main() {\n    int a = 3, b = 9;\n    swapRef(a, b);\n    cout << a << \" \" << b << endl;\n    swapPtr(&a, &b);\n    cout << a << \" \" << b << endl;\n    int x = 5;\n    int *p = &x;\n    *p = 100;\n    cout << x << endl;\n    return 0;\n}", "in": "", "out": "9 3\n3 9\n100\n"}, {"id": "matrix", "h": "多维数组", "t": "二维数组：行和列", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 4; j++)\n            sum += a[i][j];\n    cout << sum << endl;\n    for (int i = 0; i < 4; i++) cout << a[2][i] << \" \";\n    cout << endl;\n    return 0;\n}", "in": "", "out": "78\n9 10 11 12 \n"}, {"id": "bst", "h": "algorithm", "t": "lower_bound 二分查找", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> v = {1, 3, 5, 7, 9, 11};\n    auto it = lower_bound(v.begin(), v.end(), 7);\n    cout << \"第一个 >= 7 的位置偏移 \" << (it.start) << endl;\n    int lo = 0, hi = 5, target = 9, ans = -1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (v[mid] == target) { ans = mid; break; }\n        if (v[mid] < target) lo = mid + 1; else hi = mid - 1;\n    }\n    cout << \"手写二分找到下标 \" << ans << endl;\n    return 0;\n}", "in": "", "out": "第一个 >= 7 的位置偏移 3\n手写二分找到下标 4\n"}, {"id": "prefix", "h": "技巧", "t": "前缀和：区间求和 O(1)", "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a[6] = {2, 4, 1, 5, 3, 6};\n    int pre[7] = {0};\n    for (int i = 1; i <= 6; i++) pre[i] = pre[i - 1] + a[i - 1];\n    int l = 2, r = 4;   // 求 a[2..4] 的和（下标从 0 开始）\n    cout << pre[r + 1] - pre[l] << endl;\n    cout << pre[6] << endl;\n    return 0;\n}", "in": "", "out": "9\n21\n"}];
 window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    int c = 0;\n    for (char ch : s)\n        if (ch >= 'A' && ch <= 'Z') c++;\n    cout << c << endl;\n    return 0;\n}", "i": "AbC123xY"}, "q62": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, x;\n    cin >> n;\n    set<int> s;\n    for (int i = 0; i < n; i++) { cin >> x; s.insert(x); }\n    for (int v : s) cout << v << \" \";\n    cout << endl;\n    return 0;\n}", "i": "6\n5 3 5 9 3 1"}, "q63": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, t;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    cin >> t;\n    int l = 0, r = n - 1, ans = -1;\n    while (l <= r) {\n        int mid = (l + r) / 2;\n        if (a[mid] == t) { ans = mid; break; }\n        if (a[mid] < t) l = mid + 1;\n        else r = mid - 1;\n    }\n    cout << ans << endl;\n    return 0;\n}", "i": "7\n1 3 5 7 9 11 13\n9"}, "q64": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int money[4] = {20, 10, 5, 1}, cnt = 0;\n    for (int i = 0; i < 4; i++) {\n        cnt += n / money[i];\n        n %= money[i];\n    }\n    cout << cnt << endl;\n    return 0;\n}", "i": "37"}, "q66": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Stu {\n    string name;\n    int score;\n};\n\nbool cmp(Stu x, Stu y) {\n    if (x.score != y.score) return x.score > y.score;\n    return x.name < y.name;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    Stu a[100];\n    for (int i = 0; i < n; i++) cin >> a[i].name >> a[i].score;\n    sort(a, a + n, cmp);\n    for (int i = 0; i < n; i++)\n        cout << a[i].name << \" \" << a[i].score << endl;\n    return 0;\n}", "i": "3\nxiaoming 92\nxiaohong 97\nxiaogang 92"}, "q67": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    map<string, int> cnt;\n    string w;\n    while (cin >> w) cnt[w]++;\n    string best;\n    int mx = 0;\n    for (auto &p : cnt)\n        if (p.second > mx) { mx = p.second; best = p.first; }\n    cout << best << \" \" << mx << endl;\n    return 0;\n}", "i": "apple pear apple banana apple pear"}, "q68": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    stack<char> st;\n    bool ok = true;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else {\n            if (st.empty()) { ok = false; break; }\n            char t = st.top(); st.pop();\n            if ((c == ')' && t != '(') || (c == ']' && t != '[') || (c == '}' && t != '{')) {\n                ok = false; break;\n            }\n        }\n    }\n    if (!st.empty()) ok = false;\n    cout << (ok ? \"YES\" : \"NO\") << endl;\n    return 0;\n}", "i": "([]{()})"}};
 
 /* ==================== 代码工坊 · 界面 ==================== */
@@ -6827,32 +7107,34 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
 
   /* ---------- 能力表 ---------- */
   var CAP = [
-    ['iostream', 'cout / cin / endl / cerr，链式 << 和 >>', 'ok', '支持'],
+    ['iostream', 'cout / cin / endl / cerr，链式 << 和 >>，while (cin >> x) 读到没输入为止', 'ok', '支持'],
+    ['输入 getline', 'getline(cin, s) 读一整行（带空格），while (getline(cin, s)) 到末行自动停', 'ok', '支持'],
     ['iomanip', 'fixed / setprecision(n) / setw(暂不支持自动补位)', 'part', '部分'],
-    ['string', '声明、+、+=、=、[]、size()/length()、substr、find、at、front、back、empty、范围 for', 'ok', '支持'],
-    ['vector / deque', '声明（含定长）、= {..}、[]、push_back、pop_back、front、back、size、empty、clear、resize、begin/end、范围 for', 'ok', '支持'],
-    ['map', 'm[k] 自动建项、count、find、erase、size、clear、范围 for（按 key 排序）', 'ok', '支持'],
+    ['string', '声明、+、+=、=、[]（可赋值）、size()/length()、substr、find、rfind、compare、at、front、back、c_str、empty、begin/end（配 reverse/sort）、范围 for', 'ok', '支持'],
+    ['vector / deque', '声明（含定长）、= {..}、[]、at、push_back、pop_back、insert、erase（位置 / 区间）、front、back、size、empty、clear、resize、begin/end、范围 for', 'ok', '支持'],
+    ['map', 'm[k] 自动建项、at、count、find、erase、size、clear、范围 for（按 key 排序）', 'ok', '支持'],
     ['set', 'insert、count、erase、size、empty、clear、范围 for（自动有序去重）', 'ok', '支持'],
     ['queue', 'push、pop、front、back、size、empty（BFS 用）', 'ok', '支持'],
     ['stack', 'push、pop、top、size、empty', 'ok', '支持'],
-    ['priority_queue', 'push、pop、top（默认大顶堆）', 'ok', '支持'],
+    ['priority_queue', 'push、pop、top、size、empty；priority_queue<int, vector<int>, greater<int>> 是小顶堆', 'ok', '支持'],
     ['pair / utility', 'first、second、make_pair、比较、排序', 'ok', '支持'],
     ['bitset', 'bitset<N> b(x)、b[i]、count、test、set、reset、to_string、整体输出', 'ok', '支持'],
-    ['algorithm', 'sort（含 lambda / 比较函数）、reverse、max、min、swap、count、find、lower_bound、upper_bound、max_element / min_element', 'ok', '支持'],
-    ['numeric', 'accumulate 求和', 'ok', '支持'],
-    ['cmath', 'sqrt、pow、abs、fabs、floor、ceil、round、log、exp、sin、cos', 'part', '常用'],
-    ['cstdio', 'printf（%d %f %s %c %x %05d %.2f）、puts、putchar', 'ok', '支持'],
-    ['cstdlib / cstring', 'atoi / atof / strlen / strcmp、rand（假随机）', 'part', '部分'],
-    ['fstream', 'ofstream / ifstream / close / is_open（虚拟文件系统，写完能读回）', 'ok', '沙盒支持'],
-    ['struct', '成员变量、结构体数组、整体比较、配合 sort 自定义排序', 'ok', '支持'],
-    ['class', '成员变量、成员函数、private / public（构造函数只做清零）', 'part', '基础'],
-    ['指针 / 引用', 'int*、&x、*p、引用参数改值、swapPtr 这类写法', 'ok', '支持'],
+    ['algorithm', 'sort（含 lambda / 比较函数 / greater<int>()）、stable_sort、reverse、max、min、swap、count、find、fill、binary_search、lower_bound、upper_bound、max_element / min_element', 'ok', '支持'],
+    ['numeric', 'accumulate 求和、gcd、lcm', 'ok', '支持'],
+    ['cmath', 'sqrt、pow、abs、fabs、floor、ceil、round、log、log2、log10、exp、sin、cos、tan、atan2', 'part', '常用'],
+    ['cctype', 'toupper、tolower、isupper、islower、isdigit、isalpha、isalnum、isspace', 'ok', '支持'],
+    ['cstdio', 'printf（%d %f %s %c %x %05d %.2f %lld %lf）、puts、putchar、getchar', 'ok', '支持'],
+    ['cstdlib / cstring', 'atoi / atof / strlen / strcmp / strcpy / strcat、memset（数组清零）、sizeof(a)/sizeof(a[0]) 求长度、rand（假随机）', 'ok', '支持'],
+    ['fstream', 'ofstream / ifstream / close / is_open / getline(fin, s)（虚拟文件系统，写完能读回）', 'ok', '沙盒支持'],
+    ['struct', '成员变量、花括号初始化 Stu s = {"小明", 99}、结构体数组、整体比较、配合 sort 自定义排序', 'ok', '支持'],
+    ['class', '成员变量、成员函数、带参数的构造函数（Point p(3, 4)）、private / public', 'ok', '支持'],
+    ['指针 / 引用 / 迭代器', 'int*、&x、*p 读改写、p->成员、引用参数改值；v.begin()/end()、it + n、it - it、判 it != v.end()', 'ok', '支持'],
     ['多维数组', 'int a[3][4]、嵌套 { } 初始化、a[i][j]', 'ok', '支持'],
     ['函数', '自定义函数、递归、按值 / 按引用传参、返回各种基本类型', 'ok', '支持'],
     ['模板 template', '泛型函数 / 类模板', 'no', '不支持'],
     ['类继承 / 虚函数 / 运算符重载', '面向对象进阶写法', 'no', '不支持'],
     ['new / delete', '手动动态内存（请改用 vector）', 'no', '不支持'],
-    ['自写头文件', '本页支持上传 .txt 头文件（文件名即头名，只放函数），运行前自动并进来', 'part', '本页支持']
+    ['自写头文件', '上传 .txt 头文件（文件名即头名，只放函数），可 #include "别的.txt" 互相调用，缺哪个会直接点名', 'part', '本页支持']
   ];
   function fillCap(){
     var body = document.getElementById('capBody');
@@ -6968,11 +7250,15 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     return String(name || '').split(/[\\\/]/).pop().trim().slice(0, 40);
   }
   /* 用解释器空跑一遍，先看看这段代码能不能编译（防止导入一堆不是代码的 txt） */
-  function probe(code){
+  function probe(code, name){
     try {
       if (!window.CppMini) return null;
-      var r = window.CppMini.run('int main() { return 0; }', '', [{ name: '__probe.txt', code: code }]);
+      var all = items.filter(function(x){ return x.name.toLowerCase() !== String(name || '').toLowerCase(); })
+        .map(function(x){ return { name: x.name, code: x.code, __on: true }; });
+      all.push({ name: '__probe.txt', code: code, __on: true });
+      var r = window.CppMini.run('int main() { return 0; }', '', all);
       if (!r || !r.error) return null;
+      if (/仓库里没有|开关被关掉|成环/.test(r.error)) return null;
       return String(r.error).replace(/^头文件「__probe\.txt」有问题：/, '');
     } catch(e){ return String(e); }
   }
@@ -6982,7 +7268,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (!/\.txt$/i.test(name)) return '「' + name + '」不是 .txt 文件';
     if (nbytes(code) > MAXBYTES) return '「' + name + '」超过 20 KB';
     if (/(^|[^\w])main\s*\(/.test(code)) return '「' + name + '」里不要写 main';
-    var pe = probe(code);
+    var pe = probe(code, name);
     if (pe) return '「' + name + '」不是能用的 C++ 函数代码（' + pe.slice(0, 50) + '）';
     var rec = { name: name, code: code, on: true, at: Date.now() };
     for (var i = 0; i < items.length; i++) {
@@ -7242,7 +7528,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   /* ---------- 对外 ---------- */
   window.CPP_HDRS = {
     active: function(){
-      return enabled().map(function(x){ return { name: x.name, code: x.code }; });
+      return items.map(function(x){ return { name: x.name, code: x.code, __on: !!x.on }; });
     },
     count: function(){ return items.length; }
   };
