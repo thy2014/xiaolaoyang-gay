@@ -1434,6 +1434,17 @@ body.v2.v2 .clouddock .dock-dl:hover{border-color:var(--blue)!important;color:va
   body.v2.v2 .clouddock .dock-dl{padding:5px 7px!important;font-size:10.5px!important}
 }
 
+/* 浅色账号弹层：把深色主题残留的说明文字调回可读 */
+body.v2.v2.dash:not(.dark) .auth-card .auth-note{
+  background:#eef8f4!important;color:#41635b!important;border-color:#cfe8e0!important}
+body.v2.v2.dash:not(.dark) .auth-card .auth-note b{color:#0d6b58!important}
+body.v2.v2.dash:not(.dark) .auth-card label{color:#53766e!important}
+body.v2.v2.dash:not(.dark) .auth-card .saveline h4{color:#0d6b58!important}
+body.v2.v2.dash:not(.dark) .auth-card .saveline p{color:#6b8a83!important}
+body.v2.v2.dash:not(.dark) .auth-card .acc-hd{color:#6b8a83!important}
+body.v2.v2.dash:not(.dark) .auth-card .ss-btn{color:#2f5b52!important}
+body.v2.v2.dash #cloudDot{display:none!important}
+
 /* 弹层要压过右上角账号胶囊，避免挡住关闭按钮 */
 body.v2.v2.dash .auth-mask{z-index:400!important}
 body.v2.v2.dash.side-open .clouddock{opacity:0!important;pointer-events:none!important}
