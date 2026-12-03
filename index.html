@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>唐怀宇 · C++ 1–5 级知识星图</title>
-<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、133 道分级练习、内置代码工坊与本地学习档案，纯静态单文件网页。">
+<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、133 道分级练习、内置代码工坊与本地学习进度，纯静态单文件网页。">
 <meta name="theme-color" content="#07223c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="C++ 1–5 级知识星图 · 唐怀宇">
-<meta property="og:description" content="五个等级的知识点 + 133 道分级练习 + 内置代码工坊 + 本地档案，单文件静态页面。">
+<meta property="og:description" content="五个等级的知识点 + 133 道分级练习 + 内置代码工坊 + 本地进度，单文件静态页面。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307223c'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='26' font-weight='bold' fill='%235da3fb' text-anchor='middle'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -684,7 +684,7 @@ body.dark .opt span{color:#9dc0e8}
   font-family:var(--font-mono);background:rgba(3,10,20,.9);border:1px solid rgba(80,160,255,.3);color:#9fe0ff}
 .ss-msg{min-height:16px;margin:8px 0 0;font-size:12px;color:#6fe8c2}
 
-/* ===== 本机档案：附加样式 ===== */
+/* ===== 本机账号：附加样式 ===== */
 .auth-card .auth-note{font-size:12px;line-height:1.75;color:#7fa8d0;margin:14px 0 0;padding:10px 12px;
   border-left:2px solid rgba(63,225,255,.45);background:rgba(10,28,48,.5);border-radius:0 8px 8px 0}
 .auth-card .auth-note b{color:#cfe9ff}
@@ -5912,7 +5912,7 @@ cout &lt;&lt; v[0];</pre>
 <div class="auth-mask" id="authMask" hidden>
   <div class="auth-card">
     <button class="auth-x" type="button" id="authClose" aria-label="关闭">×</button>
-    <h3>本机学习档案</h3>
+    <h3>本机账号</h3>
     <p class="sub2">LOCAL:// cpp-lexicon · 免费注册 · 自动存档</p>
     <div class="auth-tabs">
       <button type="button" data-mode="signup" class="on">注册</button>
@@ -5922,12 +5922,12 @@ cout &lt;&lt; v[0];</pre>
     <input id="authName" type="text" autocomplete="username" placeholder="例如：名字123456">
     <label for="authPass">密码（至少 4 位）</label>
     <input id="authPass" type="password" autocomplete="current-password" placeholder="••••">
-    <button class="auth-go" type="button" id="authGo">创建档案</button>
+    <button class="auth-go" type="button" id="authGo">注册账号</button>
     <p class="auth-msg" id="authMsg"></p>
-    <button class="acc-reset" type="button" id="accReset" hidden>密码忘了？清掉这个档案重来</button>
+    <button class="acc-reset" type="button" id="accReset" hidden>密码忘了？清掉这个账号重来</button>
 
     <div class="acc-existing" id="accExisting" hidden>
-      <p class="acc-hd">这台电脑上已有的档案</p>
+      <p class="acc-hd">这台电脑上已有的账号</p>
       <div class="acc-list" id="accList"></div>
     </div>
 
@@ -7281,7 +7281,7 @@ document.addEventListener('click', function(e){
         if (n === me) { closeMask(); return; }
         setMode('login');
         elPass.focus();
-        say('输入密码就能进这个档案');
+        say('输入密码就能进这个账号');
       });
       list.appendChild(c);
     });
@@ -7291,7 +7291,7 @@ document.addEventListener('click', function(e){
     Array.prototype.forEach.call(document.querySelectorAll('.auth-tabs button'), function(x){
       x.classList.toggle('on', x.getAttribute('data-mode') === m);
     });
-    go.textContent = m === 'signup' ? '创建档案' : '登录并载入进度';
+    go.textContent = m === 'signup' ? '注册账号' : '登录并载入进度';
     rst.hidden = (m !== 'login');
     say('');
   }
@@ -7311,7 +7311,7 @@ document.addEventListener('click', function(e){
     if (p.length < 4) { say('密码至少 4 位'); return; }
     var u = readUsers();
     if (u[n]) { say('这台电脑上已经有「' + n + '」了，切到登录吧'); return; }
-    go.disabled = true; say('正在创建档案…');
+    go.disabled = true; say('正在注册账号…');
     var salt = newSalt();
     hashOf(p, salt).then(function(h){
       var us = readUsers();
@@ -7322,9 +7322,9 @@ document.addEventListener('click', function(e){
       try { localStorage.setItem(K_SES, me); } catch(e){}
       var has = readProg(me);
       if (!has && guest && ((guest.done || []).length || Object.keys(guest.ans || {}).length)) {
-        writeProg(me, guest);   /* 游客进度搬进新档案 */
+        writeProg(me, guest);   /* 游客进度搬进新账号 */
       }
-      try {   /* 游客的头文件也搬进新档案 */
+      try {   /* 游客的头文件也搬进新账号 */
         var gh = localStorage.getItem('cpp_hdr_v1_guest');
         if (gh && !localStorage.getItem('cpp_hdr_v1_' + n)) localStorage.setItem('cpp_hdr_v1_' + n, gh);
       } catch(e){}
@@ -7333,14 +7333,14 @@ document.addEventListener('click', function(e){
       go.disabled = false;
       paint(); closeMask();
       save(true);
-      flash('档案「' + n + '」已创建，进度会自动保存');
+      flash('账号「' + n + '」已创建，进度会自动保存');
     });
   }
   function doLogin(){
     var n = (elName.value || '').trim(), p = (elPass.value || '').trim();
     if (!n || !p) { say('昵称和密码都要填'); return; }
     var u = readUsers(), rec = u[n];
-    if (!rec) { say('这台电脑上没有「' + n + '」这个档案，先注册一个吧'); return; }
+    if (!rec) { say('这台电脑上没有「' + n + '」这个账号，先注册一个吧'); return; }
     go.disabled = true; say('正在核对…');
     hashOf(p, rec.s).then(function(h){
       go.disabled = false;
@@ -7366,7 +7366,7 @@ document.addEventListener('click', function(e){
   function resetAccount(){
     var n = (elName.value || '').trim();
     if (!n) { say('先填昵称'); return; }
-    if (!readUsers()[n]) { say('这台电脑上没有「' + n + '」这个档案'); return; }
+    if (!readUsers()[n]) { say('这台电脑上没有「' + n + '」这个账号'); return; }
     if (!confirm('清掉「' + n + '」的密码和进度？清掉后找不回来。')) return;
     var u = readUsers(); delete u[n]; writeUsers(u);
     try { localStorage.removeItem(pkey(n)); } catch(e){}
