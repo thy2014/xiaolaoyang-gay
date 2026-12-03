@@ -1,6 +1,6 @@
-size: 581014
+size: 622081
 cards: 133
-cppmini: 10
-headers: 3
-exe: 6536704
-Thu Dec  3 10:52:39 UTC 2026
+shell: 4
+ai: 3
+exe: 6895104
+Thu Dec  3 11:14:50 UTC 2026
