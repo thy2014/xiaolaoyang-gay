@@ -1,5 +1,5 @@
-size: 406852
-cards: 68
+size: 473238
+cards: 93
 cppmini: 8
 headers: 3
-Tue Dec  1 09:27:06 UTC 2026
+Thu Dec  3 10:05:02 UTC 2026
