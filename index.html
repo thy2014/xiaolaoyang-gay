@@ -1402,6 +1402,25 @@ body.v2.v2 .work-set:hover{border-color:var(--blue)!important;color:var(--blue)!
   body.v2.v2{padding-bottom:54px}
 }
 
+/* ---------- 账号同步码 ---------- */
+.set-sync{width:100%;box-sizing:border-box;background:#0a0e13;border:1px solid #31404f;color:#8fa3b8;
+  font:10.5px/1.6 "Cascadia Code",Consolas,monospace;padding:7px 8px;resize:vertical;outline:none;
+  min-height:54px;word-break:break-all}
+.set-sync:focus{border-color:#2dd4bf}
+.set-sync-row{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.set-sync-row button{background:transparent;border:1px solid #31404f;color:#a6b5c6;
+  font:11.5px/1 "PingFang SC",sans-serif;padding:6px 10px;cursor:pointer}
+.set-sync-row button:hover{border-color:#2dd4bf;color:#2dd4bf}
+.set-sync-msg{font:10.5px/1.5 "Cascadia Code",Consolas,monospace;color:#5eead4}
+.set-sync-msg.err{color:#ff8a8a}
+
+/* ---------- 桌面版离线条 ---------- */
+.deskbar{position:sticky;top:0;z-index:400;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:6px 14px;background:#0d1a1c;border-bottom:1px solid #1f4a44;color:#8fa3b8;
+  font:500 11px/1.5 "Cascadia Code",Consolas,monospace}
+.deskbar b{color:#2dd4bf;font-weight:700}
+.deskbar span{color:#7d8fa3}
+
 </style>
 </head>
 <body class="dark v2">
@@ -5479,6 +5498,16 @@ cout &lt;&lt; v[0];</pre>
         <label class="set-row" for="setRead"><span>正文字号</span><input type="range" id="setRead" min="13" max="22" step="1" value="16"><b id="setReadV">16</b><span>px</span></label>
         <label class="set-row" for="setLay"><span>题库排版</span><select id="setLay"><option value="col">竖排 · 一列</option><option value="row" selected>横排 · 两列</option></select></label>
       </section>
+      <section>
+        <h4>账号与数据</h4>
+        <p class="set-note">换浏览器、换电脑，或从网页版搬到桌面版：先生成同步码，再到另一边导入。同步码里有账号和密码散列，别发给别人。</p>
+        <textarea id="setSync" class="set-sync" rows="3" placeholder="CSTAR1.…" spellcheck="false"></textarea>
+        <div class="set-sync-row">
+          <button type="button" id="setSyncOut">生成并复制</button>
+          <button type="button" id="setSyncIn">导入这段码</button>
+          <span class="set-sync-msg" id="setSyncMsg"></span>
+        </div>
+      </section>
       <p class="set-note">设置按账号保存在这台电脑的浏览器里。游客的设置登录后不会自动搬过去，登录后可以再调一次。</p>
     </div>
     <div class="set-ft"><button type="button" id="setDefault">恢复默认</button><button type="button" id="setDone" class="pri">完成</button></div>
@@ -9534,6 +9563,17 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
 <script>
 /* ================= 个人设置 + 编辑器增强（字号 / 自动补全 / 括号配对 / 题库排版） ================= */
 (function(){
+  /* ---------- 桌面版离线提示 ---------- */
+  (function(){
+    var h = location.hostname;
+    if ((h === '127.0.0.1' || h === 'localhost') && /(?:^|[?&])desktop=1(?:&|$)/.test(location.search)) {
+      var d = document.createElement('div');
+      d.className = 'deskbar';
+      d.innerHTML = '<b>桌面版 · 离线模式</b><span>数据存在这台电脑；要和网页版互通，用「设置 → 账号与数据」里的同步码。</span>';
+      try { document.body.insertBefore(d, document.body.firstChild); } catch(e){}
+    }
+  })();
+
   var DEF = { ed: 15, read: 16, ac: true, pair: true, indent: 4, lay: 'row' };
   var S = null, saveTimer = null;
 
@@ -9595,6 +9635,48 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   }
 
   /* ---------- 表单 ---------- */
+  /* ---------- 同步码：把本机所有学习数据打包成一段文字 ---------- */
+  function b64enc(str){
+    try {
+      var bytes = new TextEncoder().encode(str), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    } catch(e){ return ''; }
+  }
+  function b64dec(b){
+    var bin = atob(b), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(arr);
+  }
+  function syncKeys(){
+    var out = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k === 'cpp_users_v1' || k === 'cpp_session_v1' || k === 'cpp_gh_map_v1' ||
+          /^cpp_(prog|hdr|set|blocks)_v1_/.test(k)) out.push(k);
+    }
+    return out;
+  }
+  function syncExport(){
+    var data = {};
+    syncKeys().forEach(function(k){ data[k] = localStorage.getItem(k); });
+    var payload = JSON.stringify({ v: 1, at: Date.now(), data: data });
+    return 'CSTAR1.' + b64enc(payload);
+  }
+  function syncImport(code){
+    code = String(code || '').trim();
+    if (code.indexOf('CSTAR1.') !== 0) throw new Error('这段不是同步码（要以 CSTAR1. 开头）');
+    var o = JSON.parse(b64dec(code.slice(7)));
+    if (!o || !o.data || typeof o.data !== 'object') throw new Error('同步码内容不完整');
+    var n = 0;
+    Object.keys(o.data).forEach(function(k){
+      if (typeof o.data[k] === 'string' && /^cpp_(users|session|gh_map|prog|hdr|set|blocks)_v1(_|$)/.test(k)) {
+        localStorage.setItem(k, o.data[k]); n++;
+      }
+    });
+    return n;
+  }
+
   function syncForm(){
     var ed = document.getElementById('setEd'), edv = document.getElementById('setEdV');
     var rd = document.getElementById('setRead'), rdv = document.getElementById('setReadV');
@@ -9624,6 +9706,29 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var dft = document.getElementById('setDefault');
     if (dft) dft.addEventListener('click', function(){
       S = clone(DEF); syncForm(); apply(); save();
+    });
+    var sOut = document.getElementById('setSyncOut');
+    var sIn = document.getElementById('setSyncIn');
+    var sMsg = document.getElementById('setSyncMsg');
+    var sTa = document.getElementById('setSync');
+    function say2(t, err){ if (sMsg) { sMsg.textContent = t || ''; sMsg.className = 'set-sync-msg' + (err ? ' err' : ''); } }
+    if (sOut) sOut.addEventListener('click', function(){
+      try {
+        var code = syncExport();
+        if (sTa) { sTa.value = code; sTa.focus(); sTa.select(); }
+        try {
+          navigator.clipboard.writeText(code).then(function(){ say2('已生成，并复制到剪贴板'); }, function(){ say2('已生成，手动复制下面的码'); });
+        } catch(e){ say2('已生成，手动复制下面的码'); }
+      } catch(e){ say2('生成失败：' + e.message, true); }
+    });
+    if (sIn) sIn.addEventListener('click', function(){
+      if (!sTa || !sTa.value.trim()) { say2('先把同步码粘贴到上面', true); return; }
+      if (!confirm('导入会覆盖这台电脑上同账号的数据，确定吗？')) return;
+      try {
+        var n = syncImport(sTa.value);
+        say2('导入成功，共 ' + n + ' 项，正在刷新…');
+        setTimeout(function(){ location.reload(); }, 600);
+      } catch(e){ say2('导入失败：' + e.message, true); }
     });
     var done = document.getElementById('setDone');
     if (done) done.addEventListener('click', close);
