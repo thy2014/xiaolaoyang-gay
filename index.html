@@ -1703,6 +1703,158 @@ body.v2.v2.dash:not(.dark) .deskbar span{color:#cdeee7!important}
 }
 
 </style>
+
+<style id="ui-radius-system">
+/* ============================================================
+   统一圆角：卡片 18px / 控件 12px / 标签胶囊 999px
+   所有页面（总览、等级、题库、工坊、设置、AI）共用同一套
+   ============================================================ */
+body.v2.v2.dash{
+  --r-card:18px;
+  --r-ctl:12px;
+  --r-pill:999px;
+}
+
+/* 大面：页面卡片、题目卡、等级卡、弹层、AI 面板、页脚 */
+body.v2.v2.dash .hero,
+body.v2.v2.dash .ov-card,
+body.v2.v2.dash .ov-panel,
+body.v2.v2.dash .panel,
+body.v2.v2.dash .level,
+body.v2.v2.dash .q-card,
+body.v2.v2.dash .appendix,
+body.v2.v2.dash .err,
+body.v2.v2.dash .foot,
+body.v2.v2.dash .auth-card,
+body.v2.v2.dash .set-card,
+body.v2.v2.dash .work,
+body.v2.v2.dash .ai-box,
+body.v2.v2.dash .ai-setup,
+body.v2.v2.dash .ai-lock,
+body.v2.v2.dash .bank-split{
+  border-radius:var(--r-card)!important;
+}
+
+/* 次级块：代码卡、答题区、筛选条、编辑器、输出框、聊天气泡 */
+body.v2.v2.dash .hero-card,
+body.v2.v2.dash .q-opt,
+body.v2.v2.dash .filter,
+body.v2.v2.dash .typebar,
+body.v2.v2.dash .laybar,
+body.v2.v2.dash .code,
+body.v2.v2.dash .mini,
+body.v2.v2.dash .ed-left,
+body.v2.v2.dash .ed-ta,
+body.v2.v2.dash .io-box,
+body.v2.v2.dash .io-out,
+body.v2.v2.dash .set-sync,
+body.v2.v2.dash .ai-msg{
+  border-radius:14px!important;
+}
+
+/* 控件：按钮、输入框、下拉、文本域、入口行、悬浮按钮 */
+body.v2.v2.dash button,
+body.v2.v2.dash input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+body.v2.v2.dash textarea,
+body.v2.v2.dash select,
+body.v2.v2.dash .ov-links a,
+body.v2.v2.dash .ov-links button,
+body.v2.v2.dash .ov-rows button,
+body.v2.v2.dash .dock-gear,
+body.v2.v2.dash .work-fab,
+body.v2.v2.dash #totop{
+  border-radius:var(--r-ctl)!important;
+}
+
+/* 标签、等级、题型、提示词：统一胶囊 */
+body.v2.v2.dash .chip,
+body.v2.v2.dash .shell-tag,
+body.v2.v2.dash .qlv,
+body.v2.v2.dash .qtype,
+body.v2.v2.dash .qno,
+body.v2.v2.dash .ai-chip,
+body.v2.v2.dash .ai-badge,
+body.v2.v2.dash .tag,
+body.v2.v2.dash .badge{
+  border-radius:var(--r-pill)!important;
+}
+
+/* 圆角复选框，和整套圆角一致 */
+body.v2.v2.dash input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;
+  width:16px;height:16px;border-radius:5px;
+  border:1.5px solid var(--line-strong,#c3dad4);
+  background:var(--surface,#fff);
+  display:inline-block;vertical-align:-3px;position:relative;
+  cursor:pointer;
+}
+body.v2.v2.dash input[type="checkbox"]:checked{
+  background:#0e9384;border-color:#0e9384;
+}
+body.v2.v2.dash input[type="checkbox"]:checked::after{
+  content:"";position:absolute;left:4px;top:1px;
+  width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+
+/* 表格四角跟着卡片一起圆 */
+body.v2.v2.dash .err{border-collapse:separate;border-spacing:0;overflow:hidden}
+body.v2.v2.dash .err tr:first-child th:first-child{border-top-left-radius:var(--r-card)}
+body.v2.v2.dash .err tr:first-child th:last-child{border-top-right-radius:var(--r-card)}
+body.v2.v2.dash .err tr:last-child td:first-child{border-bottom-left-radius:var(--r-card)}
+body.v2.v2.dash .err tr:last-child td:last-child{border-bottom-right-radius:var(--r-card)}
+
+/* 等级页里的折叠卡、提示条、代码框、样例框 */
+body.v2.v2.dash .lv-head,
+body.v2.v2.dash .acc{border-radius:var(--r-card)!important}
+body.v2.v2.dash .acc{overflow:hidden}
+body.v2.v2.dash summary{border-radius:var(--r-ctl)!important}
+body.v2.v2.dash .tip,
+body.v2.v2.dash .codebox,
+body.v2.v2.dash .sample{border-radius:14px!important}
+body.v2.v2.dash .codebox{overflow:hidden}
+body.v2.v2.dash .sample pre{border-radius:10px!important}
+
+/* 内容表格也收进圆角卡片 */
+body.v2.v2.dash .acc table{
+  border-collapse:separate!important;border-spacing:0!important;
+  border-radius:12px!important;overflow:hidden!important;
+}
+body.v2.v2.dash .acc table tr:first-child th:first-child,
+body.v2.v2.dash .acc table tr:first-child td:first-child{border-top-left-radius:12px}
+body.v2.v2.dash .acc table tr:first-child th:last-child,
+body.v2.v2.dash .acc table tr:first-child td:last-child{border-top-right-radius:12px}
+body.v2.v2.dash .acc table tr:last-child td:first-child{border-bottom-left-radius:12px}
+body.v2.v2.dash .acc table tr:last-child td:last-child{border-bottom-right-radius:12px}
+
+/* 设置弹层底部留一点呼吸空间 */
+body.v2.v2.dash .set-body{padding-bottom:18px!important}
+body.v2.v2.dash .set-card{max-height:calc(100vh - 20px)!important}
+
+/* 行内代码也给小圆角，和整体一致 */
+body.v2.v2.dash :not(pre) > code{border-radius:6px!important}
+
+/* 手机端用侧栏的「代码工坊」，不再放悬浮按钮压住题库 */
+@media(max-width:760px){
+  body.v2.v2.dash .work-fab{display:none!important}
+}
+
+/* 压过旧样式里更具体的 7px / 6px / 0px 圆角 */
+body.v2.v2.dash .clouddock button,
+body.v2.v2.dash .clouddock .dock-dl,
+body.v2.v2.dash .set-card .set-ft button,
+body.v2.v2.dash .set-card .set-sync-row button,
+body.v2.v2.dash .ed-bar button,
+body.v2.v2.dash .work-x,
+body.v2.v2.dash .work-set{border-radius:var(--r-ctl)!important}
+
+/* 设置底栏：浅色主题不要再出现黑条，并跟卡片底部同圆角 */
+body.v2.v2.dash .set-ft{border-radius:0 0 var(--r-card) var(--r-card)!important}
+body.v2.v2.dash:not(.dark) .set-ft{
+  background:#f4faf8!important;border-top:1px solid #dcebe7!important;
+}
+</style>
+
 </head>
 <body class="dash v2">
 <script>try{if(localStorage.getItem('cpp_theme_v1')==='dark')document.body.classList.add('dark');}catch(e){}</script>
