@@ -14,12 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: 下载页面
         run: |
-          curl -fL --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o index.html "https://aka.doubaocdn.com/s/CeTbWq724P" && echo FETCH_OK || echo FETCH_FAIL
+          curl -fL --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o index.html "https://aka.doubaocdn.com/s/v8yyS1C7ef" && echo FETCH_OK || echo FETCH_FAIL
           ls -l index.html || true
       - name: 下载桌面版
         run: |
           mkdir -p desktop
-          curl -fL --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o desktop/cppstar.exe "https://aka.doubaocdn.com/s/7Pk7WZiMLy" && echo EXE_OK || echo EXE_FAIL
+          curl -fL --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o desktop/cppstar.exe "https://aka.doubaocdn.com/s/u2Oq6qeV1h" && echo EXE_OK || echo EXE_FAIL
           ls -l desktop/cppstar.exe || true
       - name: 写 CNAME
         run: echo "xn--v4q48vlqai6qtufw2bn11f.xn--0iv.gay" > CNAME
@@ -28,13 +28,13 @@ jobs:
           git config user.name "thy2014"
           git config user.email "thy2014@users.noreply.github.com"
           git add index.html CNAME desktop/cppstar.exe
-          if git diff --cached --quiet; then echo NO_CHANGE; else git commit -m "题库133题、横竖排版、图形化积木、个人设置、账号同步码、桌面版下载"; git push; fi
+          if git diff --cached --quiet; then echo NO_CHANGE; else git commit -m "工作台布局、免费AI助教、桌面版"; git push; fi
       - name: 推到 gh-pages
         run: |
           git push origin HEAD:gh-pages --force && echo GHPAGES_PUSHED || echo GHPAGES_FAIL
       - name: 记录状态
         run: |
-          { echo "size: $(wc -c < index.html)"; echo "cards: $(grep -c 'class=\"q-card\"' index.html)"; echo "cppmini: $(grep -c 'CppMini' index.html)"; echo "headers: $(grep -c 'cpp_hdr_v1' index.html)"; echo "exe: $(wc -c < desktop/cppstar.exe)"; date -u; } > deploy-status.txt
+          { echo "size: $(wc -c < index.html)"; echo "cards: $(grep -c 'class=\"q-card\"' index.html)"; echo "shell: $(grep -c 'shell-side' index.html)"; echo "ai: $(grep -c '__cppstar/ai' index.html)"; echo "exe: $(wc -c < desktop/cppstar.exe)"; date -u; } > deploy-status.txt
           git add deploy-status.txt
           git commit -m "记录部署状态" || echo skip
           git push || true
