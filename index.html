@@ -8330,10 +8330,15 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
 
   /* ---------- GitHub 仓库导入 ---------- */
   /* 不写死任何用户名：只填仓库名时，按仓库名去 GitHub 查它属于谁 */
-  var OWNER_KEY = 'cpp_gh_owner_v1';
-  function savedOwner(){ try { return localStorage.getItem(OWNER_KEY) || ''; } catch(e){ return ''; } }
-  function rememberOwner(o){ try { if (o) localStorage.setItem(OWNER_KEY, o); } catch(e){} }
-  function forgetOwner(){ try { localStorage.removeItem(OWNER_KEY); } catch(e){} }
+  /* 仓库名 → 账号 的对应表（按仓库名分开记，换仓库不会拿错用户名） */
+  var MAP_KEY = 'cpp_gh_map_v1';
+  function ownerMap(){ try { return JSON.parse(localStorage.getItem(MAP_KEY) || '{}') || {}; } catch(e){ return {}; } }
+  function savedOwner(repo){ return ownerMap()[String(repo || '').toLowerCase()] || ''; }
+  function rememberOwner(repo, owner){
+    if (!repo || !owner) return;
+    var m = ownerMap(); m[String(repo).toLowerCase()] = owner;
+    try { localStorage.setItem(MAP_KEY, JSON.stringify(m)); } catch(e){}
+  }
 
   function parseRepo(q){
     q = String(q || '').trim()
@@ -8346,12 +8351,12 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var p = q.split('/').filter(Boolean);
     if (!p.length) return null;
     if (p.length > 1) return { owner: p[p.length - 2], repo: p[p.length - 1], explicit: true };
-    return { owner: savedOwner(), repo: p[0], explicit: false };
+    return { owner: savedOwner(p[0]), repo: p[0], explicit: false };
   }
 
   /* 用仓库名反查 owner：GitHub 搜索接口，挑名字完全一致、优先非 fork、星多的 */
-  async function resolveOwner(r){
-    if (r.owner) return r;
+  async function resolveOwner(r, force){
+    if (r.owner && !force) return r;
     try {
       var res = await fetch('https://api.github.com/search/repositories?q=' + encodeURIComponent(r.repo) + '+in:name&per_page=20', {
         headers: { 'Accept': 'application/vnd.github+json' }
@@ -8368,7 +8373,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         });
         if (list.length && list[0].owner && list[0].owner.login) {
           r.owner = list[0].owner.login;
-          rememberOwner(r.owner);
+          rememberOwner(r.repo, r.owner);
           return r;
         }
       }
@@ -8421,9 +8426,13 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
 
       /* ① 先走 jsDelivr（无需登录、次数宽松） */
       var jd = await jdList(r.owner, r.repo);
+      if (!jd && !r.explicit) {
+        var alt = await resolveOwner({ repo: r.repo }, true);
+        if (alt.owner && alt.owner !== r.owner) { r = alt; jd = await jdList(r.owner, r.repo); }
+      }
       if (jd) {
         used = 'jsDelivr';
-        rememberOwner(r.owner);
+        rememberOwner(r.repo, r.owner);
         var roots = jd.files.filter(function(f){ return /^\/[^\/]+\.txt$/i.test(f.name || ''); });
         dirs = jd.files.filter(function(f){ return /^\/[^\/]+\//.test(f.name || ''); }).length;
         if (!roots.length) {
