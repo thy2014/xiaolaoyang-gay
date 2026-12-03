@@ -12,11 +12,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 下载桌面版
+      - name: 下载桌面版压缩包
+        run: |
+          curl -fL --max-time 180 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/cppstar_exe.zip "https://aka.doubaocdn.com/s/o66JARLGql" && echo ZIP_OK || echo ZIP_FAIL
+          test -s /tmp/cppstar_exe.zip || exit 1
+          unzip -o /tmp/cppstar_exe.zip -d /tmp/cppstar_unzip
+          ls -l /tmp/cppstar_unzip
+      - name: 放入仓库
         run: |
           mkdir -p desktop
-          curl -fL --max-time 240 --retry 2 --retry-delay 5 -A "Mozilla/5.0" -o desktop/cppstar.exe "https://aka.doubaocdn.com/s/wcUKmwhbeA" && echo EXE_OK || echo EXE_FAIL
-          test -s desktop/cppstar.exe || exit 1
+          cp "/tmp/cppstar_unzip/C++知识星图.exe" desktop/cppstar.exe
           test $(wc -c < desktop/cppstar.exe) -gt 6000000 || exit 1
           wc -c desktop/cppstar.exe
       - name: 提交
