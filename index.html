@@ -1421,6 +1421,19 @@ body.v2.v2 .work-set:hover{border-color:var(--blue)!important;color:var(--blue)!
 .deskbar b{color:#2dd4bf;font-weight:700}
 .deskbar span{color:#7d8fa3}
 
+/* ---------- 桌面版下载 ---------- */
+body.v2.v2 .clouddock .dock-dl{display:inline-flex;align-items:center;text-decoration:none;
+  background:transparent!important;color:var(--ink-2)!important;border:1px solid var(--line-strong)!important;
+  padding:5px 10px!important;font:600 11.5px/1 var(--font-mono)!important;cursor:pointer}
+body.v2.v2 .clouddock .dock-dl:hover{border-color:var(--blue)!important;color:var(--blue)!important}
+.set-dl{display:block;margin:2px 0 4px;padding:11px 12px;text-align:center;text-decoration:none;
+  background:var(--blue);border:1px solid var(--blue);color:#04120f!important;
+  font:700 12px/1.2 var(--font-mono);letter-spacing:.04em}
+.set-dl:hover{filter:brightness(1.1)}
+@media (max-width:760px){
+  body.v2.v2 .clouddock .dock-dl{padding:5px 7px!important;font-size:10.5px!important}
+}
+
 </style>
 </head>
 <body class="dark v2">
@@ -5499,6 +5512,11 @@ cout &lt;&lt; v[0];</pre>
         <label class="set-row" for="setLay"><span>题库排版</span><select id="setLay"><option value="col">竖排 · 一列</option><option value="row" selected>横排 · 两列</option></select></label>
       </section>
       <section>
+        <h4>桌面版</h4>
+        <p class="set-note">Windows 10 / 11 64 位，一个 exe，双击就能用，不用安装运行库。账号、进度、头文件、积木和网页版互通；没网时会自动打开内置版。</p>
+        <a class="set-dl" id="dlExe" href="desktop/cppstar.exe" download="C++知识星图.exe">下载 Windows 桌面版 · 约 6.2 MB</a>
+      </section>
+      <section>
         <h4>账号与数据</h4>
         <p class="set-note">换浏览器、换电脑，或从网页版搬到桌面版：先生成同步码，再到另一边导入。同步码里有账号和密码散列，别发给别人。</p>
         <textarea id="setSync" class="set-sync" rows="3" placeholder="CSTAR1.…" spellcheck="false"></textarea>
@@ -5520,6 +5538,7 @@ cout &lt;&lt; v[0];</pre>
 <div class="clouddock" id="cloudDock">
   <span class="dot on" id="cloudDot"></span>
   <span class="who" id="cloudWho">本地游客</span>
+  <a class="dock-gear dock-dl" id="dlBtn" href="desktop/cppstar.exe" download="C++知识星图.exe" title="下载 Windows 桌面版">桌面版</a>
   <button type="button" class="dock-gear" id="setBtn">⚙ 设置</button>
   <button type="button" id="cloudBtn">登录 / 注册</button>
 </div>
