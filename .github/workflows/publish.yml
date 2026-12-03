@@ -14,12 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: 下载页面
         run: |
-          curl -fL --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o index.html "https://aka.doubaocdn.com/s/v8yyS1C7ef" && echo FETCH_OK || echo FETCH_FAIL
+          curl -fL --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o index.html "https://aka.doubaocdn.com/s/8sllzr2bEZ" && echo FETCH_OK || echo FETCH_FAIL
           ls -l index.html || true
       - name: 下载桌面版
         run: |
           mkdir -p desktop
-          curl -fL --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o desktop/cppstar.exe "https://aka.doubaocdn.com/s/u2Oq6qeV1h" && echo EXE_OK || echo EXE_FAIL
+          curl -fL --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o desktop/cppstar.exe "https://aka.doubaocdn.com/s/wcUKmwhbeA" && echo EXE_OK || echo EXE_FAIL
           ls -l desktop/cppstar.exe || true
       - name: 写 CNAME
         run: echo "xn--v4q48vlqai6qtufw2bn11f.xn--0iv.gay" > CNAME
