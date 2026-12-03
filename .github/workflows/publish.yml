@@ -29,7 +29,7 @@ jobs:
           git push origin HEAD:gh-pages --force && echo GHPAGES_PUSHED || echo GHPAGES_FAIL
       - name: 记录状态
         run: |
-          { echo "size: $(wc -c < index.html)"; echo "cards: $(grep -c 'class=\"q-card\"' index.html)"; echo "cppmini: $(grep -c 'CppMini' index.html)"; echo "headers: $(grep -c 'cpp_hdr_v1' index.html)"; date -u; } > deploy-status.txt
+          { echo "size: $(wc -c < index.html)"; echo "cards: $(grep -c 'class="q-card"' index.html)"; echo "cppmini: $(grep -c 'CppMini' index.html)"; echo "headers: $(grep -c 'cpp_hdr_v1' index.html)"; date -u; } > deploy-status.txt
           git add deploy-status.txt
           git commit -m "记录部署状态" || echo skip
           git push || true
