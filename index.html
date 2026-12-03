@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>唐怀宇 · C++ 1–5 级知识星图</title>
-<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、68 道分级练习、内置代码工坊与本地学习档案，纯静态单文件网页。">
+<meta name="description" content="唐怀宇（六年级 6 班）的 C++ 1–5 级知识星图：五个等级的知识点、93 道分级练习、内置代码工坊与本地学习档案，纯静态单文件网页。">
 <meta name="theme-color" content="#07223c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="C++ 1–5 级知识星图 · 唐怀宇">
-<meta property="og:description" content="五个等级的知识点 + 68 道分级练习 + 内置代码工坊 + 本地档案，单文件静态页面。">
+<meta property="og:description" content="五个等级的知识点 + 93 道分级练习 + 内置代码工坊 + 本地档案，单文件静态页面。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307223c'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='26' font-weight='bold' fill='%235da3fb' text-anchor='middle'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -911,9 +911,339 @@ body.dark table{background:rgba(6,14,26,.7)}
 body.dark table th{background:rgba(18,44,80,.85)}
 body.dark table td:first-child{background:rgba(10,28,48,.55);color:#cfe6ff}
 body.dark table.err td:first-child{background:rgba(62,14,20,.5);color:#ffb4b4}
+
+/* ============================================================
+   v2 皮肤 · 工作台
+   目标：像本地软件（IDE / 终端），不是落地页；直角、细线、等宽标签
+   ============================================================ */
+:root{
+  --bg:#eceff3;
+  --surface:#ffffff;
+  --surface-2:#f5f7fa;
+  --line:#d5dce5;
+  --line-strong:#b4c0cf;
+  --ink:#0e1621;
+  --ink-2:#334459;
+  --muted:#6c7d92;
+  --blue:#0f766e;
+  --blue-600:#0b5f59;
+  --blue-400:#14b8a6;
+  --cyan:#0e7490;
+  --navy:#0b1520;
+  --code-bg:#0b1220;
+  --code-ink:#d6e2f2;
+  --shadow-sm:none;
+  --shadow:none;
+  --shadow-lg:0 18px 48px rgba(2,8,20,.45);
+  --font-sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono","Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;
+}
+body.dark{
+  --bg:#0a0d11;
+  --surface:#10151b;
+  --surface-2:#0c1117;
+  --line:#1f2a36;
+  --line-strong:#31404f;
+  --ink:#d8e0ea;
+  --ink-2:#a6b5c6;
+  --muted:#74849a;
+  --blue:#2dd4bf;
+  --blue-600:#14b8a6;
+  --blue-400:#5eead4;
+  --cyan:#22d3ee;
+  --navy:#05080c;
+  --code-bg:#080d13;
+  --code-ink:#d3e0f0;
+}
+body.v2.v2 *{border-radius:0}
+body{background:var(--bg)!important;color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(45,212,191,.28)}
+body.v2.v2 #progress{background:transparent}
+body.v2.v2 #progress span{background:var(--blue)!important;box-shadow:none!important}
+
+/* ---------- 封面：压缩成应用标题区 ---------- */
+body.v2.v2 .hero{padding:0!important;background:var(--surface)!important;color:var(--ink)!important;
+  border-bottom:1px solid var(--line);overflow:visible!important}
+body.v2.v2 .hero::before, body.v2.v2 .hero::after{display:none!important;content:none!important}
+body.v2.v2 #fx{display:none!important}
+body.v2.v2 .hero-inner{max-width:1220px!important;margin:0 auto!important;padding:30px 28px 26px!important;
+  padding-right:412px!important;position:relative}
+body.v2.v2 .hero .eyebrow{font:600 10.5px/1 var(--font-mono)!important;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--blue);display:inline-flex;align-items:center;gap:8px;margin:0 0 12px}
+body.v2.v2 .hero .eyebrow::before{content:"";width:18px;height:1px;background:var(--blue);display:inline-block}
+body.v2.v2 .hero h1{font-size:clamp(26px,3.2vw,38px)!important;line-height:1.18;margin:0 0 12px!important;
+  letter-spacing:-.02em!important;color:var(--ink)!important;font-weight:800}
+body.v2.v2 .hero h1 em{font-style:normal;color:var(--blue)!important;background:none!important;-webkit-text-fill-color:currentColor}
+body.v2.v2 .hero .lead{font-size:14px!important;line-height:1.85!important;color:var(--ink-2)!important;max-width:64ch;margin:0 0 16px}
+body.v2.v2 .hero .lead b{color:var(--ink)!important}
+body.v2.v2 .hero .meta{gap:6px!important;margin:0 0 14px!important}
+body.v2.v2 .hero .chip{background:transparent!important;border:1px solid var(--line)!important;color:var(--muted)!important;
+  font:500 10.5px/1 var(--font-mono)!important;letter-spacing:.06em;padding:5px 8px!important;border-radius:0!important}
+body.v2.v2 .hero .chip b{color:var(--ink-2)!important}
+body.v2.v2 .hero .ladder{display:none!important}
+body.v2.v2 .hero-card{position:absolute!important;right:24px!important;top:26px!important;width:360px!important;
+  border:1px solid var(--line-strong)!important;border-radius:0!important;background:var(--code-bg)!important;
+  box-shadow:none!important;overflow:hidden!important}
+body.v2.v2 .hc-bar{background:#0a1119!important;border-bottom:1px solid #1b2634!important;padding:7px 10px!important}
+body.v2.v2 .hc-dot{width:7px!important;height:7px!important;background:#2b3a4a!important;border-radius:0!important}
+body.v2.v2 .hc-bar em{font:500 10.5px/1 var(--font-mono)!important;color:#7d90a6!important;letter-spacing:.06em}
+body.v2.v2 .hero-card pre{font-size:11.6px!important;line-height:1.75!important;padding:12px 14px!important;color:var(--code-ink)!important}
+body.v2.v2 .hc-foot{font:500 10.5px/1 var(--font-mono)!important;color:#57c7b5!important;padding:0 14px 12px!important}
+
+/* ---------- 顶部标签栏：像软件菜单 ---------- */
+body.v2.v2 .tabbar{background:var(--surface)!important;border-bottom:1px solid var(--line)!important;
+  box-shadow:none!important;backdrop-filter:none!important;padding:0!important}
+body.v2.v2 .tabbar-in{max-width:1220px!important;padding:0 24px!important;gap:0!important;flex-wrap:nowrap!important;overflow-x:auto}
+body.v2.v2 .tab{border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;
+  background:transparent!important;color:var(--muted)!important;font:600 12.5px/1 var(--font-sans)!important;
+  letter-spacing:.02em;padding:14px 14px 12px!important;white-space:nowrap;transform:none!important;box-shadow:none!important}
+body.v2.v2 .tab i{display:none!important}
+body.v2.v2 .tab:hover{color:var(--ink)!important;background:var(--surface-2)!important}
+body.v2.v2 .tab.active{color:var(--blue)!important;border-bottom-color:var(--blue)!important;background:transparent!important}
+body.v2.v2 .tab-ind{display:none!important}
+
+/* ---------- 版面 ---------- */
+body.v2.v2 .stage{max-width:1220px!important;padding:24px 24px 8px!important}
+body.v2.v2 .panel.on{animation:none!important}
+body.v2.v2 .lv-head{background:var(--surface-2)!important;border:1px solid var(--line)!important;
+  border-left:3px solid var(--blue)!important;border-radius:0!important;padding:22px 24px!important;
+  box-shadow:none!important;overflow:hidden}
+body.v2.v2 .lv-head::before{display:none!important}
+body.v2.v2 .lv-water{color:var(--line-strong)!important;opacity:.55!important;font-family:var(--font-mono)!important}
+body.v2.v2 .lv-kicker{font:600 10.5px/1 var(--font-mono)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)!important}
+body.v2.v2 .lv-head h2{font-size:22px!important;letter-spacing:-.01em!important;margin:8px 0 10px!important}
+body.v2.v2 .lv-head p{color:var(--ink-2)!important;font-size:13.5px!important;line-height:1.8!important}
+body.v2.v2 .lv-goals span{border:1px solid var(--line)!important;background:transparent!important;border-radius:0!important;
+  font:500 10.5px/1 var(--font-mono)!important;color:var(--muted)!important;padding:5px 7px!important}
+body.v2.v2 .level, body.v2.v2 .sub, body.v2.v2 .acc, body.v2.v2 .samples, body.v2.v2 .codebox, body.v2.v2 .tablewrap{box-shadow:none!important}
+body.v2.v2 .level{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;
+  padding:24px!important;margin:16px 0!important}
+body.v2.v2 .level h3{letter-spacing:-.01em}
+body.v2.v2 .sub{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;
+  border-radius:0!important;padding:18px 0 0!important;margin-top:18px!important}
+body.v2.v2 .sub h4{font-size:15.5px!important}
+body.v2.v2 .sub p, body.v2.v2 .sub li{color:var(--ink-2)!important;font-size:13.6px!important;line-height:1.85!important}
+body.v2.v2 .acc{background:var(--surface-2)!important;border:1px solid var(--line)!important;border-radius:0!important}
+body.v2.v2 summary{font-weight:600}
+body.v2.v2 code{background:rgba(45,212,191,.09)!important;color:var(--blue-600)!important;border-radius:0!important;padding:1px 4px!important}
+body.dark code{color:var(--blue-400)!important;background:rgba(45,212,191,.1)!important}
+body.v2.v2 pre.code, body.v2.v2 .codebox pre, body.v2.v2 .samples pre, body.v2.v2 .mini{
+  background:var(--code-bg)!important;color:var(--code-ink)!important;border:1px solid var(--line)!important;
+  border-radius:0!important;box-shadow:none!important}
+body.v2.v2 pre.code, body.v2.v2 .codebox pre{font-size:12.6px!important;line-height:1.78!important}
+body.v2.v2 table{border-collapse:collapse!important}
+body.v2.v2 th{font:600 10.5px/1.4 var(--font-mono)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)!important;
+  border-bottom:1px solid var(--line-strong)!important;padding:8px 10px!important;text-align:left}
+body.v2.v2 td{border-bottom:1px solid var(--line)!important;padding:8px 10px!important;font-size:13px!important}
+
+/* ---------- 题库 ---------- */
+body.v2.v2 .practice{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+body.v2.v2 .filter{background:var(--surface-2)!important;border:1px solid var(--line)!important;border-radius:0!important;
+  padding:8px 10px!important;gap:6px!important;margin-top:12px!important}
+body.v2.v2 .fbtn, body.v2.v2 .tbtn{background:transparent!important;border:1px solid var(--line-strong)!important;border-radius:0!important;
+  color:var(--ink-2)!important;font:600 11.5px/1 var(--font-mono)!important;letter-spacing:.03em;
+  padding:7px 9px!important;transform:none!important;box-shadow:none!important}
+body.v2.v2 .fbtn:hover, body.v2.v2 .tbtn:hover{border-color:var(--blue)!important;color:var(--blue)!important;transform:none!important}
+body.v2.v2 .fbtn.on, body.v2.v2 .tbtn.on{background:var(--blue)!important;border-color:var(--blue)!important;color:#04120f!important}
+body.dark .fbtn.on,body.dark .tbtn.on{color:#04120f!important}
+body.v2.v2 .fbtn .fc{opacity:.65!important;font-size:10px!important;margin-left:4px}
+body.v2.v2 .flabel{font:600 10.5px/1 var(--font-mono)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)!important;padding:0 4px}
+body.v2.v2 .typebar{margin-top:8px!important}
+body.v2.v2 .f-count{margin-left:auto!important;font:500 11px/1 var(--font-mono)!important;color:var(--muted)!important}
+body.v2.v2 .opt{font-size:12px!important;color:var(--ink-2)!important}
+body.v2.v2 .opt input{accent-color:var(--blue)}
+
+body.v2.v2 .bank-split{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;padding:10px 12px;
+  border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);background:var(--surface-2)}
+body.v2.v2 .bs-k{font:700 11px/1 var(--font-mono);letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+body.v2.v2 .bs-t{font:500 11px/1 var(--font-mono);color:var(--muted);letter-spacing:.06em}
+body.v2.v2 .bank-split.hide{display:none}
+
+body.v2.v2 .q-card{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;
+  padding:16px 18px!important;margin:10px 0!important;box-shadow:none!important;transform:none!important}
+body.v2.v2 .q-card::before{display:none!important}
+body.v2.v2 .q-card:hover{border-color:var(--line-strong)!important;box-shadow:none!important;transform:none!important}
+body.v2.v2 .q-card.done{background:rgba(45,212,191,.055)!important;border-color:rgba(45,212,191,.45)!important}
+body.v2.v2 .q-card.done::before{display:none!important}
+body.v2.v2 .q-card.wrong{border-color:#e06c6c!important;animation:shake .35s ease}
+body.v2.v2 .q-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+body.v2.v2 .qlv{font:700 10px/1 var(--font-mono)!important;letter-spacing:.08em;padding:4px 6px!important;border-radius:0!important;
+  background:transparent!important;border:1px solid var(--line-strong)!important;color:var(--ink-2)!important}
+body.v2.v2 .qtype{font:600 10.5px/1 var(--font-mono)!important;letter-spacing:.08em;color:var(--ink-2)!important;
+  background:transparent!important;border:1px dashed var(--line-strong)!important;padding:4px 6px!important;border-radius:0!important}
+body.v2.v2 .qno{font:500 10.5px/1 var(--font-mono)!important;color:var(--muted)!important;margin-left:auto!important}
+body.v2.v2 .q-card.done .qno::after{content:"  ✓";color:var(--blue)!important;font-weight:700}
+body.v2.v2 .q-text{font-size:14.2px!important;line-height:1.8!important;color:var(--ink)!important}
+body.v2.v2 .mini{font-size:12px!important;line-height:1.75!important;padding:10px 12px!important;margin:8px 0 10px!important;
+  border-left:2px solid var(--line-strong)!important}
+body.v2.v2 .q-answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 8px}
+body.v2.v2 .q-in{background:var(--surface-2)!important;border:1px solid var(--line)!important;border-radius:0!important;
+  color:var(--ink)!important;font:13px/1.7 var(--font-mono)!important;padding:9px 10px!important;box-shadow:none!important}
+body.v2.v2 .q-in:focus{border-color:var(--blue)!important;outline:0!important;box-shadow:0 0 0 2px rgba(45,212,191,.14)!important}
+body.v2.v2 .q-in::placeholder{color:var(--muted)!important}
+body.v2.v2 .qbtn{background:transparent!important;border:1px solid var(--line-strong)!important;border-radius:0!important;
+  color:var(--ink-2)!important;font:600 11.5px/1 var(--font-mono)!important;letter-spacing:.03em;
+  padding:8px 10px!important;transform:none!important;box-shadow:none!important}
+body.v2.v2 .qbtn:hover{border-color:var(--blue)!important;color:var(--blue)!important;transform:none!important}
+body.v2.v2 .qbtn.go, body.v2.v2 .qbtn.primary{background:var(--blue)!important;border-color:var(--blue)!important;color:#04120f!important}
+body.v2.v2 .qbtn:disabled{opacity:.55;cursor:not-allowed}
+body.v2.v2 .q-try{font:600 10.5px/1 var(--font-mono)!important;color:var(--muted)!important;letter-spacing:.04em}
+body.v2.v2 .q-try.ok{color:var(--blue)!important}
+body.v2.v2 .q-try.warn{color:#d97706!important}
+body.v2.v2 .q-freetip{font:500 10.5px/1 var(--font-mono)!important;color:var(--muted)!important;letter-spacing:.04em}
+body.v2.v2 .q-actions{gap:6px!important;margin-top:4px}
+body.v2.v2 .q-body .q-hint, body.v2.v2 .q-body .q-ans{border-left:2px solid var(--line-strong)!important;background:var(--surface-2)!important;
+  border-radius:0!important;padding:10px 12px!important;font-size:12.8px!important;line-height:1.8!important}
+body.v2.v2 .q-body .q-hint::before{content:"HINT · ";font:600 10px/1 var(--font-mono);letter-spacing:.1em;color:var(--muted)}
+body.v2.v2 .q-body .q-ans::before{content:"ANSWER · ";font:600 10px/1 var(--font-mono);letter-spacing:.1em;color:var(--blue)}
+body.v2.v2 .q-opts{display:grid;gap:6px;margin:10px 0 6px}
+body.v2.v2 .q-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  background:var(--surface-2)!important;border:1px solid var(--line)!important;border-radius:0!important;
+  padding:9px 11px!important;color:var(--ink-2)!important;font-size:13.2px!important;line-height:1.6;
+  transition:border-color .12s,background .12s}
+body.v2.v2 .q-opt i{font:700 10.5px/1 var(--font-mono);width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);color:var(--muted);flex:none}
+body.v2.v2 .q-opt:hover{border-color:var(--blue)!important}
+body.v2.v2 .q-opt.sel{border-color:var(--blue)!important;background:rgba(45,212,191,.1)!important}
+body.v2.v2 .q-opt.sel i{border-color:var(--blue);color:var(--blue)}
+body.v2.v2 .q-opt.right{border-color:#2f9e6b!important;background:rgba(47,158,107,.12)!important}
+body.v2.v2 .q-opt:disabled{cursor:default}
+body.v2.v2 .pager button{background:transparent!important;border:1px solid var(--line-strong)!important;border-radius:0!important;
+  color:var(--ink-2)!important;font:600 11.5px/1 var(--font-mono)!important;padding:9px 11px!important}
+body.v2.v2 .pager button:hover{border-color:var(--blue)!important;color:var(--blue)!important;transform:none!important}
+
+
+/* ---------- 细节补丁 ---------- */
+body.v2.v2 #stars,body.v2.v2 .hud,body.v2.v2 #fx{display:none!important}
+body.v2.v2 .lv-head::after{display:none!important}
+body.v2.v2 .lv-water{font-size:120px!important;opacity:.18!important;line-height:1;letter-spacing:-.06em}
+body.v2.v2 .clouddock{top:12px!important;right:16px!important;border-radius:0!important;border:1px solid var(--line)!important;
+  background:var(--surface)!important;box-shadow:none!important;backdrop-filter:none!important;
+  color:var(--muted)!important;padding:6px 6px 6px 10px!important;gap:8px!important}
+body.v2.v2 .clouddock .dot{width:6px!important;height:6px!important;border-radius:0!important;box-shadow:none!important;background:#d9534f!important}
+body.v2.v2 .clouddock .dot.on{background:var(--blue)!important}
+body.v2.v2 .clouddock .who{font:500 11px/1 var(--font-mono)!important;color:var(--ink-2)!important;max-width:130px}
+body.v2.v2 .clouddock button{border-radius:0!important;background:var(--blue)!important;color:#04120f!important;
+  font:700 11px/1 var(--font-mono)!important;padding:6px 8px!important;border:1px solid var(--blue)!important}
+body.v2.v2 .hero-card{top:58px!important}
+body.v2.v2 .hero-inner{padding-bottom:44px!important}
+
+/* 折叠块与提示条 */
+body.v2.v2 .acc{border-left:2px solid transparent!important}
+body.v2.v2 .acc[open]{border-left-color:var(--blue)!important}
+body.v2.v2 summary{padding:11px 12px!important;background:transparent!important}
+body.v2.v2 summary:hover{background:var(--surface-2)!important}
+body.v2.v2 .s-tag{font:700 10.5px/1 var(--font-mono)!important;color:var(--blue)!important;background:transparent!important;
+  border:1px solid var(--line-strong)!important;padding:4px 5px!important;border-radius:0!important}
+body.v2.v2 .s-title{font-weight:650!important;font-size:14px!important}
+body.v2.v2 .s-note{font:500 10.5px/1 var(--font-mono)!important;color:var(--muted)!important;letter-spacing:.04em}
+body.v2.v2 .chev{color:var(--muted)!important}
+body.v2.v2 .tip{background:var(--surface-2)!important;border:1px solid var(--line)!important;border-left:3px solid var(--blue)!important;
+  border-radius:0!important;padding:10px 12px!important;color:var(--ink-2)!important;font-size:13px!important;box-shadow:none!important}
+body.v2.v2 .tip b{color:var(--blue)!important}
+body.v2.v2 .acc-body{padding:4px 12px 16px!important}
+body.v2.v2 .acc-body h4{font:700 10.5px/1 var(--font-mono)!important;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted)!important;margin:16px 0 8px!important}
+body.v2.v2 .acc-body h4::before{content:"// ";color:var(--blue)}
+body.v2.v2 .acc-body p{font-size:13.6px!important;line-height:1.9!important;color:var(--ink-2)!important}
+body.v2.v2 .acc-body li{font-size:13.4px!important;line-height:1.85!important}
+
+/* 章节快捷标签 */
+body.v2.v2 .secnav,body.v2.v2 .jump,body.v2.v2 .lv-pills{background:transparent!important;border:0!important}
+body.v2.v2 .lv-pills a,body.v2.v2 .lv-pills button,body.v2.v2 .jump a{background:transparent!important;border:1px solid var(--line)!important;
+  border-radius:0!important;color:var(--ink-2)!important;font:600 11px/1 var(--font-mono)!important;padding:6px 8px!important}
+body.v2.v2 .lv-pills a:hover{border-color:var(--blue)!important;color:var(--blue)!important}
+
+/* 登录弹层 */
+body.v2.v2 .auth-card{border-radius:0!important;border:1px solid var(--line-strong)!important;
+  background:var(--surface)!important;box-shadow:var(--shadow-lg)!important;color:var(--ink)!important;padding:22px!important}
+body.v2.v2 .auth-card h3{font-size:18px!important;letter-spacing:-.01em}
+body.v2.v2 .auth-card .sub2{font:500 10.5px/1.5 var(--font-mono)!important;color:var(--muted)!important;letter-spacing:.06em}
+body.v2.v2 .auth-tabs{border:1px solid var(--line)!important;border-radius:0!important;overflow:hidden;display:flex}
+body.v2.v2 .auth-tabs button{flex:1;border-radius:0!important;background:transparent!important;color:var(--muted)!important;
+  font:600 12px/1 var(--font-sans)!important;padding:8px 0!important}
+body.v2.v2 .auth-tabs button.on{background:var(--blue)!important;color:#04120f!important}
+body.v2.v2 .auth-card input{background:var(--surface-2)!important;border:1px solid var(--line)!important;border-radius:0!important;
+  color:var(--ink)!important;padding:9px 10px!important;font:13px/1.5 var(--font-mono)!important}
+body.v2.v2 .auth-card input:focus{border-color:var(--blue)!important;outline:0!important}
+body.v2.v2 .auth-go,body.v2.v2 .auth-card button.primary{border-radius:0!important;background:var(--blue)!important;color:#04120f!important;
+  border:1px solid var(--blue)!important;font-weight:700!important}
+
+/* 代码工坊 */
+body.v2.v2 .work-mask{background:rgba(3,7,12,.86)!important;backdrop-filter:blur(4px)!important}
+body.v2.v2 .work{border-radius:0!important;border:1px solid var(--line-strong)!important;
+  background:var(--surface)!important;box-shadow:var(--shadow-lg)!important;color:var(--ink)!important}
+body.v2.v2 .work-top{background:var(--surface-2)!important;border-bottom:1px solid var(--line)!important;padding:10px 14px!important}
+body.v2.v2 .work-tabs button,body.v2.v2 .work-top button{border-radius:0!important;border:1px solid var(--line)!important;
+  background:transparent!important;color:var(--muted)!important;font:600 11.5px/1 var(--font-mono)!important;padding:7px 9px!important}
+body.v2.v2 .work-tabs button.on{background:var(--blue)!important;border-color:var(--blue)!important;color:#04120f!important}
+body.v2.v2 .ed-bar,body.v2.v2 .io-head{background:var(--surface-2)!important;border-color:var(--line)!important;
+  font:600 10.5px/1.4 var(--font-mono)!important;color:var(--muted)!important;letter-spacing:.06em}
+body.v2.v2 .ed-ta,body.v2.v2 .io-box textarea,body.v2.v2 .io-out{background:var(--code-bg)!important;color:var(--code-ink)!important;
+  border-color:var(--line)!important;font-family:var(--font-mono)!important}
+body.v2.v2 .hdr-repo{background:var(--surface-2)!important;border:1px solid var(--line)!important;border-radius:0!important}
+body.v2.v2 .hdr-repo input{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;
+  color:var(--ink)!important;font:12.5px/1.4 var(--font-mono)!important;padding:8px 9px!important}
+body.v2.v2 .hdr-repo button{border-radius:0!important;border:1px solid var(--blue)!important;background:var(--blue)!important;color:#04120f!important;
+  font:700 11.5px/1 var(--font-mono)!important;padding:8px 10px!important}
+body.v2.v2 .hdr-up{border-radius:0!important;border:1px solid var(--blue)!important;background:transparent!important;color:var(--blue)!important;
+  font:700 11.5px/1 var(--font-mono)!important;padding:8px 10px!important}
+body.v2.v2 .hdr-item,body.v2.v2 .gal-card{border-radius:0!important;border:1px solid var(--line)!important;
+  background:var(--surface-2)!important;box-shadow:none!important}
+body.v2.v2 .gal-code,body.v2.v2 .hdr-code{background:var(--code-bg)!important;color:var(--code-ink)!important;border-radius:0!important}
+
+/* 页脚 / 回到顶部 */
+body.v2.v2 #totop{border-radius:0!important;background:var(--surface)!important;border:1px solid var(--line-strong)!important;
+  color:var(--ink-2)!important;box-shadow:none!important}
+body.v2.v2 .work-fab{border-radius:0!important;background:var(--surface)!important;border:1px solid var(--line-strong)!important;
+  color:var(--ink)!important;box-shadow:none!important;font:700 11.5px/1 var(--font-mono)!important;letter-spacing:.05em}
+body.v2.v2 .work-fab:hover{border-color:var(--blue)!important;color:var(--blue)!important}
+body.v2.v2 footer,body.v2.v2 .foot{background:var(--surface-2)!important;border-top:1px solid var(--line)!important;color:var(--muted)!important}
+
+
+body.v2.v2 .ed-run{border-radius:0!important;background:var(--blue)!important;color:#04120f!important;
+  border:1px solid var(--blue)!important;box-shadow:none!important;font:700 12px/1 var(--font-mono)!important}
+body.v2.v2 .ed-run kbd{background:rgba(0,0,0,.14)!important;border-radius:0!important;color:#04120f!important}
+body.v2.v2 .ed-bar select{border-radius:0!important;background:var(--surface)!important;border:1px solid var(--line)!important;
+  color:var(--ink)!important;font:12px/1.4 var(--font-mono)!important}
+body.v2.v2 .ed-bar button:not(.ed-run){border-radius:0!important;border:1px solid var(--line-strong)!important;
+  background:transparent!important;color:var(--ink-2)!important;font:600 11.5px/1 var(--font-mono)!important;padding:7px 9px!important}
+body.v2.v2 .q-card[data-type="tf"] .q-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.v2.v2 .q-card[data-type="tf"] .q-opt{padding:8px 10px!important}
+body.v2.v2 .q-card[data-type="multi"] [data-act="submit"]{background:var(--blue)!important;color:#04120f!important;border-color:var(--blue)!important}
+body.v2.v2 .typebar .tbtn{font-size:11px!important}
+
+@media (max-width:1120px){
+  body.v2.v2 .hero-inner{padding-right:28px!important}
+  body.v2.v2 .hero-card{display:none!important}
+}
+@media (max-width:760px){
+  body.v2.v2 .stage{padding:16px 12px 6px!important}
+  body.v2.v2 .hero-inner{padding:22px 16px 18px!important}
+  body.v2.v2 .tabbar-in{padding:0 12px!important}
+  body.v2.v2 .f-count{display:none!important}
+  body.v2.v2 .q-card{padding:14px 12px!important}
+  body.v2.v2 .q-opts{grid-template-columns:1fr!important}
+}
+
+body.v2.v2 .auth-card label,body.v2.v2 .auth-card .note,body.v2.v2 .auth-note,body.v2.v2 .auth-card p{text-align:left!important}
+body.v2.v2 .auth-card .ghost,body.v2.v2 .auth-card button:not(.primary):not(.auth-go){border-radius:0!important;
+  background:transparent!important;border:1px solid var(--line-strong)!important;color:var(--ink-2)!important;
+  font:600 11.5px/1 var(--font-mono)!important}
+body.v2.v2 .auth-card .auth-x{background:transparent!important;border:0!important;color:var(--muted)!important}
+@media (max-width:760px){
+  body.v2.v2 .clouddock .who,body.v2.v2 .clouddock .dot{display:none!important}
+  body.v2.v2 .clouddock{padding:4px!important;top:8px!important;right:8px!important}
+}
+
+body.v2.v2 .hdr-demo{border-radius:0!important;background:transparent!important;border:1px solid var(--blue)!important;
+  color:var(--blue)!important;box-shadow:none!important;font:700 11.5px/1 var(--font-mono)!important;padding:8px 10px!important}
+body.v2.v2 .hdr-empty{border:1px dashed var(--line-strong)!important;background:transparent!important;color:var(--ink-2)!important}
+body.v2.v2 .hdr-note{color:var(--muted)!important}
+body.v2.v2 .hdr-note b{color:var(--ink-2)!important}
 </style>
 </head>
-<body class="dark">
+<body class="dark v2">
 
 <div id="progress"><span></span></div>
 
@@ -923,11 +1253,11 @@ body.dark table.err td:first-child{background:rgba(62,14,20,.5);color:#ffb4b4}
   <div class="hero-inner">
     <p class="eyebrow">期末成果展示 · 电子作品</p>
     <h1>C++ <em>1–5 级</em> 知识星图</h1>
-    <p class="lead">五个等级的知识讲解、一个练习题库，再加一个能直接跑的<b>代码工坊</b>。68 道题可以按等级筛着做，每题下面都能直接写答案检查；左下角点开工坊，就能自己写、自己跑 C++，覆盖万能头（bits/stdc++.h）的常用功能。</p>
+    <p class="lead">五个等级的知识讲解、一个练习题库，再加一个能直接跑的<b>代码工坊</b>。93 道题可以按等级筛着做，每题下面都能直接写答案检查；左下角点开工坊，就能自己写、自己跑 C++，覆盖万能头（bits/stdc++.h）的常用功能。</p>
     <div class="meta">
       <span class="chip">作者：<b>唐怀宇</b></span>
       <span class="chip">六年级 6 班</span>
-      <span class="chip">5 个等级 · 68 道练习 · 可运行代码</span>
+      <span class="chip">5 个等级 · 93 道练习 · 可运行代码</span>
       <span class="chip">2026 年 12 月 15 日提交</span>
     </div>
     <div class="ladder" aria-hidden="true">
@@ -955,7 +1285,7 @@ body.dark table.err td:first-child{background:rgba(62,14,20,.5);color:#ffb4b4}
     <button class="tab t3" data-tab="p3" role="tab" aria-selected="false"><i></i>三级 · 函数与算法</button>
     <button class="tab t5" data-tab="p4" role="tab" aria-selected="false"><i></i>四级 · 指针与结构体</button>
     <button class="tab t6" data-tab="p5" role="tab" aria-selected="false"><i></i>五级 · 类与 STL</button>
-    <button class="tab t4" data-tab="px" role="tab" aria-selected="false"><i></i>练习 · 68 题题库</button>
+    <button class="tab t4" data-tab="px" role="tab" aria-selected="false"><i></i>练习 · 93 题题库</button>
     <span class="tab-ind" id="tabInd"></span>
   </div>
 </nav>
@@ -1955,14 +2285,14 @@ xiaogang 85
   <div class="lv-head reveal">
     <div class="lv-water">Q</div>
     <p class="lv-kicker">Question Bank · 题库</p>
-    <h2>练习题库：68 道题，按等级挑着做</h2>
-    <p>练习从五个等级里独立抽出来放在这里。上面的按钮可以按等级筛选：填空和阅读题考“看得懂”，编程题考“写得出”。每题下面都有一个答题框，写完点「检查答案」；同一题答错 3 次会自动把答案摊开（这个开关在下面筛选栏最右边）。答对或点「标记完成」都会记进进度。<br>编程题后面多了一个「在工坊里跑」，点一下就把参考代码送进左下角的代码工坊，直接看输出。</p>
+    <h2>练习题库：93 道题，按等级和题型挑着做</h2>
+    <p>练习从五个等级里独立抽出来放在这里。两排按钮可以叠加筛选：上面按等级，下面按题型——<b>判断题、单选题、多选题</b>直接点选项就判对错，<b>填空题、阅读题、问答题、编程题</b>在框里写，点「检查答案」。同一题答错 3 次会自动把答案摊开（开关在筛选栏右边）。答对或点「标记完成」都会记进进度。<br>部分编程题后面有「在工坊里跑」，点一下就把参考代码送进左下角的代码工坊，直接看输出。</p>
     <div class="lv-goals">
-      <span>一级 17 题 · 基础</span>
-      <span>二级 17 题 · 数组</span>
-      <span>三级 21 题 · 算法</span>
-      <span>四级 6 题 · 指针</span>
-      <span>五级 7 题 · 类与 STL</span>
+      <span>一级 24 题 · 基础</span>
+      <span>二级 24 题 · 数组</span>
+      <span>三级 26 题 · 算法</span>
+      <span>四级 8 题 · 指针</span>
+      <span>五级 11 题 · 类与 STL</span>
     </div>
   </div>
 
@@ -1974,13 +2304,25 @@ xiaogang 85
     <button class="fbtn" type="button" data-f="4">四级<b class="fc">0/6</b></button>
     <button class="fbtn" type="button" data-f="5">五级<b class="fc">0/7</b></button>
     <label class="opt"><input type="checkbox" id="autoAns" checked><span>答错 3 次自动显示答案</span></label>
-    <span class="f-count" id="bankCount">已完成 0 / 68</span>
+    <span class="f-count" id="bankCount">已完成 0 / 93</span>
+  </div>
+
+  <div class="filter typebar" id="typeFilters">
+    <span class="flabel">题型</span>
+    <button class="tbtn on" type="button" data-ty="all">全部</button>
+    <button class="tbtn" type="button" data-ty="tf">判断题</button>
+    <button class="tbtn" type="button" data-ty="single">单选题</button>
+    <button class="tbtn" type="button" data-ty="multi">多选题</button>
+    <button class="tbtn" type="button" data-ty="blank">填空 / 阅读</button>
+    <button class="tbtn" type="button" data-ty="short">问答题</button>
+    <button class="tbtn" type="button" data-ty="code">编程题</button>
+    <span class="f-count" id="typeCount"></span>
   </div>
 
   <div class="practice bank" id="bank">
 
     <!-- ---------- 一级 ---------- -->
-    <div class="q-card" data-lv="1" data-ok="8 16">
+    <div class="q-card" data-lv="1" data-ok="8 16" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">填空</span><span class="qno">第 1 题</span></div>
       <p class="q-text">下面四行程序跑完，屏幕上输出什么？</p>
       <pre class="mini">int a = 5, b = 2;
@@ -2002,7 +2344,7 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b;</pre>
         <div class="q-ans">输出 <b>8 16</b>：a = 5 + 3 = 8；b = 8 × 2 = 16。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-ok="3 1 3.5">
+    <div class="q-card" data-lv="1" data-ok="3 1 3.5" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">求值</span><span class="qno">第 2 题</span></div>
       <p class="q-text">三个表达式依次输出什么？</p>
       <pre class="mini">cout &lt;&lt; 7 / 2 &lt;&lt; " " &lt;&lt; 7 % 2 &lt;&lt; " " &lt;&lt; (double)7 / 2;</pre>
@@ -2021,7 +2363,7 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b;</pre>
         <div class="q-ans">输出 <b>3 1 3.5</b>：7 / 2 只留整数 3；7 % 2 是余数 1；(double)7 / 2 变成 3.5。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-ok="246">
+    <div class="q-card" data-lv="1" data-ok="246" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">阅读程序</span><span class="qno">第 3 题</span></div>
       <p class="q-text">这段循环输出什么？</p>
       <pre class="mini">for (int i = 1; i &lt;= 3; i++) {
@@ -2042,7 +2384,7 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b;</pre>
         <div class="q-ans">输出 <b>246</b>：i 依次是 1、2、3，分别输出 2、4、6，挤在同一行。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-loose="不能|不对|否|no|不行">
+    <div class="q-card" data-lv="1" data-loose="不能|不对|否|no|不行" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">判断</span><span class="qno">第 4 题</span></div>
       <p class="q-text">如果我写 <code>if (a &gt; b); { cout &lt;&lt; "大"; }</code>，这句话能实现“a 比 b 大才输出”吗？</p>
       <div class="q-answer">
@@ -2060,7 +2402,7 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b;</pre>
         <div class="q-ans"><b>不能</b>。分号让 if 变成一条空语句，大括号里的输出会无条件执行。正确写法是去掉那个分号。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-loose="良好">
+    <div class="q-card" data-lv="1" data-loose="良好" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">阅读程序</span><span class="qno">第 5 题</span></div>
       <p class="q-text">用下面的成绩链判断，输入 <b>85</b> 会输出哪一个词？</p>
       <pre class="mini">if (score &gt;= 90)      cout &lt;&lt; "优秀";
@@ -2082,7 +2424,7 @@ else                  cout &lt;&lt; "不及格";</pre>
         <div class="q-ans">输出 <b>良好</b>。85 &gt;= 90 不成立，85 &gt;= 80 成立，输出后立刻跳出。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-ok="24">
+    <div class="q-card" data-lv="1" data-ok="24" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">填空</span><span class="qno">第 6 题</span></div>
       <p class="q-text">复合赋值连着用，最后 x 是多少？</p>
       <pre class="mini">int x = 10;
@@ -2105,7 +2447,7 @@ cout &lt;&lt; x;</pre>
         <div class="q-ans">输出 <b>24</b>：10 → 15 → 12 → 24。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-kw="cin|cout|double|setprecision">
+    <div class="q-card" data-lv="1" data-kw="cin|cout|double|setprecision" data-type="code">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">编程</span><span class="qno">第 7 题</span></div>
       <p class="q-text">输入两个整数 a、b，输出它们的和、差、积、商（商保留 2 位小数，每行一个）。</p>
       <div class="q-answer">
@@ -2127,7 +2469,7 @@ cout &lt;&lt; x;</pre>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-kw="for|while|10">
+    <div class="q-card" data-lv="1" data-kw="for|while|10" data-type="code">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">编程</span><span class="qno">第 8 题</span></div>
       <p class="q-text">输入一个正整数 n，输出 1 + 2 + … + n 的结果，再输出 n 是几位数（分两行）。</p>
       <div class="q-answer">
@@ -2149,7 +2491,7 @@ cout &lt;&lt; x;</pre>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-kw="for|+=2">
+    <div class="q-card" data-lv="1" data-kw="for|+=2" data-type="code">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">编程</span><span class="qno">第 9 题</span></div>
       <p class="q-text">输入 n，输出 2 到 n 之间所有<b>偶数</b>的和。</p>
       <div class="q-answer">
@@ -2171,7 +2513,7 @@ cout &lt;&lt; x;</pre>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-kw="if|cout">
+    <div class="q-card" data-lv="1" data-kw="if|cout" data-type="code">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">编程</span><span class="qno">第 10 题</span></div>
       <p class="q-text">输入三个整数，输出其中最大的一个。</p>
       <div class="q-answer">
@@ -2193,7 +2535,7 @@ cout &lt;&lt; x;</pre>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-ok="2">
+    <div class="q-card" data-lv="1" data-ok="2" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">填空</span><span class="qno">第 11 题</span></div>
       <p class="q-text">下面两行跑完，屏幕上输出什么？</p>
       <pre class="mini">double x = 5 / 2;
@@ -2213,7 +2555,7 @@ cout &lt;&lt; x;</pre>
         <div class="q-ans">输出 <b>2</b>。5 / 2 是整数除法，早就定成 2 了，再交给 double 也变不回 2.5。想得到 2.5 要写 5.0 / 2。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-ok="3+4=7">
+    <div class="q-card" data-lv="1" data-ok="3+4=7" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">阅读程序</span><span class="qno">第 12 题</span></div>
       <p class="q-text">下面这一行输出什么？</p>
       <pre class="mini">cout &lt;&lt; "3 + 4 = " &lt;&lt; 3 + 4;</pre>
@@ -2232,7 +2574,7 @@ cout &lt;&lt; x;</pre>
         <div class="q-ans">输出 <b>3 + 4 = 7</b>。引号里原样输出，后面的 3 + 4 先算成 7 再输出。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-loose="优良">
+    <div class="q-card" data-lv="1" data-loose="优良" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">阅读程序</span><span class="qno">第 13 题</span></div>
       <p class="q-text">grade 是 <b>A</b>，下面这段输出什么？</p>
       <pre class="mini">switch (grade) {
@@ -2255,7 +2597,7 @@ cout &lt;&lt; x;</pre>
         <div class="q-ans">输出 <b>优良</b>。没有 break 就会“穿透”到下一个 case，一直执行到遇见 break 为止。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-ok="10">
+    <div class="q-card" data-lv="1" data-ok="10" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">阅读程序</span><span class="qno">第 14 题</span></div>
       <p class="q-text">输入 <b>1234</b>，循环结束后 s 是多少？</p>
       <pre class="mini">int n = 1234, s = 0;
@@ -2278,7 +2620,7 @@ while (n &gt; 0) {
         <div class="q-ans">s = <b>10</b>。依次加 4、3、2、1，n 最后变成 0，循环结束。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="1" data-kw="if|else|cout">
+    <div class="q-card" data-lv="1" data-kw="if|else|cout" data-type="code">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">编程</span><span class="qno">第 15 题</span></div>
       <p class="q-text">输入两个整数，输出其中较大的一个（两个相等时输出哪个都算对）。</p>
       <div class="q-answer">
@@ -2303,7 +2645,7 @@ else        cout &lt;&lt; b;</pre></div>
 
 
     <!-- ---------- 二级 ---------- -->
-    <div class="q-card" data-lv="2" data-loose="0到9|0~9|0-9">
+    <div class="q-card" data-lv="2" data-loose="0到9|0~9|0-9" data-type="blank">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">填空</span><span class="qno">第 16 题</span></div>
       <p class="q-text">定义 <code>int a[10];</code> 之后，合法下标的范围是多少？</p>
       <div class="q-answer">
@@ -2321,7 +2663,7 @@ else        cout &lt;&lt; b;</pre></div>
         <div class="q-ans"><b>0 到 9</b>。a[10] 已经越界，访问到的是内存里的其他数据。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-ok="2 6 10">
+    <div class="q-card" data-lv="2" data-ok="2 6 10" data-type="blank">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">阅读程序</span><span class="qno">第 17 题</span></div>
       <p class="q-text">下面程序输出什么？</p>
       <pre class="mini">int a[5] = {2, 4, 6, 8, 10};
@@ -2342,7 +2684,7 @@ for (int i = 0; i &lt; 5; i += 2)
         <div class="q-ans">输出 <b>2 6 10</b>：对应 a[0]、a[2]、a[4]。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-ok="-1">
+    <div class="q-card" data-lv="2" data-ok="-1" data-type="blank">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">阅读程序</span><span class="qno">第 18 题</span></div>
       <p class="q-text">用 2.1 的求最大值程序，输入下面的数据，输出是多少？</p>
       <div class="q-answer">
@@ -2360,7 +2702,7 @@ for (int i = 0; i &lt; 5; i += 2)
         <div class="q-ans">输出 <b>-1</b>。程序用的是 <code>mx = a[0]</code>（-3）做初值，逐个比较后最大的就是 -1。若初值写成 0，四个数都比 0 小，答案会错成 0。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-loose="不会|没有|不含|no">
+    <div class="q-card" data-lv="2" data-loose="不会|没有|不含|no" data-type="blank">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">判断</span><span class="qno">第 19 题</span></div>
       <p class="q-text">用 <code>cin &gt;&gt; s;</code> 读入 <code>hello world</code>，s 里会有空格吗？</p>
       <div class="q-answer">
@@ -2378,7 +2720,7 @@ for (int i = 0; i &lt; 5; i += 2)
         <div class="q-ans"><b>不会</b>，s 只会是 <code>hello</code>。要读整行（含空格）得用 <code>getline(cin, s);</code>。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-kw="mx|mn|for">
+    <div class="q-card" data-lv="2" data-kw="mx|mn|for" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 20 题</span></div>
       <p class="q-text">输入 n 个整数，输出其中的最大值和最小值（空格隔开）。</p>
       <div class="q-answer">
@@ -2400,7 +2742,7 @@ for (int i = 0; i &lt; 5; i += 2)
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-kw="for|if|size">
+    <div class="q-card" data-lv="2" data-kw="for|if|size" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 21 题</span></div>
       <p class="q-text">输入一个只含字母和数字的字符串，分别输出字母个数和数字个数。</p>
       <div class="q-answer">
@@ -2422,7 +2764,7 @@ for (int i = 0; i &lt; 5; i += 2)
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-kw="for|endl">
+    <div class="q-card" data-lv="2" data-kw="for|endl" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 22 题</span></div>
       <p class="q-text">输入 n，打印 n 行直角三角形，第 i 行有 i 个星号。</p>
       <div class="q-answer">
@@ -2444,7 +2786,7 @@ for (int i = 0; i &lt; 5; i += 2)
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-kw="for|endl">
+    <div class="q-card" data-lv="2" data-kw="for|endl" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 23 题</span></div>
       <p class="q-text">输入 n，打印 n 行 n 列的方阵，每个位置都是星号。</p>
       <div class="q-answer">
@@ -2466,7 +2808,7 @@ for (int i = 0; i &lt; 5; i += 2)
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-kw="%10|/10">
+    <div class="q-card" data-lv="2" data-kw="%10|/10" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 24 题</span></div>
       <p class="q-text">输入一个正整数，把它倒过来输出（1234 变成 4321）。</p>
       <div class="q-answer">
@@ -2488,7 +2830,7 @@ for (int i = 0; i &lt; 5; i += 2)
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-kw="size|if">
+    <div class="q-card" data-lv="2" data-kw="size|if" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 25 题</span></div>
       <p class="q-text">输入一个字符串，判断它是不是回文（正着读和倒着读一样）。是输出 YES，否则输出 NO。</p>
       <div class="q-answer">
@@ -2510,7 +2852,7 @@ for (int i = 0; i &lt; 5; i += 2)
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-ok="3">
+    <div class="q-card" data-lv="2" data-ok="3" data-type="blank">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">阅读程序</span><span class="qno">第 26 题</span></div>
       <p class="q-text">下面输出什么？</p>
       <pre class="mini">int a[5] = {1, 2, 3, 4, 5};
@@ -2530,7 +2872,7 @@ cout &lt;&lt; a[a[1]];</pre>
         <div class="q-ans">输出 <b>3</b>。a[1] 是 2，于是变成 a[2]，a[2] 是 3。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-ok="5e">
+    <div class="q-card" data-lv="2" data-ok="5e" data-type="blank">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">阅读程序</span><span class="qno">第 27 题</span></div>
       <p class="q-text">下面两行输出什么？</p>
       <pre class="mini">string s = "hello";
@@ -2550,7 +2892,7 @@ cout &lt;&lt; s.size() &lt;&lt; s[1];</pre>
         <div class="q-ans">输出 <b>5e</b>。s.size() 是 5，s[1] 是第二个字符 e。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-ok="6">
+    <div class="q-card" data-lv="2" data-ok="6" data-type="blank">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">阅读程序</span><span class="qno">第 28 题</span></div>
       <p class="q-text">下面两层循环一共输出多少个星号？</p>
       <pre class="mini">for (int i = 1; i &lt;= 3; i++) {
@@ -2572,7 +2914,7 @@ cout &lt;&lt; s.size() &lt;&lt; s[1];</pre>
         <div class="q-ans">一共 <b>6</b> 个：第 1 行 1 个、第 2 行 2 个、第 3 行 3 个。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-ok="66">
+    <div class="q-card" data-lv="2" data-ok="66" data-type="blank">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">阅读程序</span><span class="qno">第 29 题</span></div>
       <p class="q-text">下面两行输出什么？</p>
       <pre class="mini">char c = 'A';
@@ -2592,7 +2934,7 @@ cout &lt;&lt; c + 1;</pre>
         <div class="q-ans">输出 <b>66</b>。'A' 按 ASCII 编号 65 参与加法，65 + 1 = 66。想输出字母 B 要写成 char(c + 1)。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="2" data-kw="for|%2">
+    <div class="q-card" data-lv="2" data-kw="for|%2" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 30 题</span></div>
       <p class="q-text">输入 n 个整数，输出其中<b>偶数</b>的个数。</p>
       <div class="q-answer">
@@ -2620,7 +2962,7 @@ cout &lt;&lt; cnt;</pre></div>
 
 
     <!-- ---------- 三级 ---------- -->
-    <div class="q-card" data-lv="3" data-kw="终止|靠近">
+    <div class="q-card" data-lv="3" data-kw="终止|靠近" data-type="short">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">概念</span><span class="qno">第 31 题</span></div>
       <p class="q-text">写一个递归函数，必须要有哪两样东西？缺了会怎样？</p>
       <div class="q-answer">
@@ -2638,7 +2980,7 @@ cout &lt;&lt; cnt;</pre></div>
         <div class="q-ans">必须要有 <b>终止条件</b>（如 <code>if (n &lt;= 1) return 1;</code>）和 <b>向终止条件靠近的步伐</b>（如 n − 1）。缺了会无限调用自己，最后栈溢出崩溃。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-ok="12">
+    <div class="q-card" data-lv="3" data-ok="12" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 32 题</span></div>
       <p class="q-text">用辗转相除的函数，调用 <code>gcd(24, 36)</code> 返回多少？</p>
       <pre class="mini">int gcd(int a, int b) {
@@ -2660,7 +3002,7 @@ cout &lt;&lt; cnt;</pre></div>
         <div class="q-ans">返回 <b>12</b>。第一轮 t = 12，a = 36，b = 12；第二轮 t = 0，a = 12，b = 0，循环结束，返回 12。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-kw="24|3">
+    <div class="q-card" data-lv="3" data-kw="24|3" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 33 题</span></div>
       <p class="q-text">递归函数 <code>fact(4)</code> 的结果是多少？它一共调用了几次自己？</p>
       <pre class="mini">long long fact(int n) {
@@ -2682,7 +3024,7 @@ cout &lt;&lt; cnt;</pre></div>
         <div class="q-ans">结果 <b>24</b>（4 × 3 × 2 × 1）。除了最初那次，函数又调用自己 <b>3 次</b>：fact(3)、fact(2)、fact(1)。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-kw="for|sum|i==j">
+    <div class="q-card" data-lv="3" data-kw="for|sum|i==j" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 34 题</span></div>
       <p class="q-text">输入 9 个整数组成 3×3 的矩阵，输出所有元素之和，以及主对角线元素之和。</p>
       <div class="q-answer">
@@ -2704,7 +3046,7 @@ cout &lt;&lt; cnt;</pre></div>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-kw="for|a[j][i]">
+    <div class="q-card" data-lv="3" data-kw="for|a[j][i]" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 35 题</span></div>
       <p class="q-text">输入 3×3 的矩阵，输出它的转置（行列互换）。</p>
       <div class="q-answer">
@@ -2726,7 +3068,7 @@ cout &lt;&lt; cnt;</pre></div>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-kw="for|if">
+    <div class="q-card" data-lv="3" data-kw="for|if" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 36 题</span></div>
       <p class="q-text">输入 n 个整数，用冒泡排序把它们从小到大输出。</p>
       <div class="q-answer">
@@ -2748,7 +3090,7 @@ cout &lt;&lt; cnt;</pre></div>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-kw="for|%">
+    <div class="q-card" data-lv="3" data-kw="for|%" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 37 题</span></div>
       <p class="q-text">输入 n，输出 2 到 n 之间所有的素数，每行一个。</p>
       <div class="q-answer">
@@ -2770,7 +3112,7 @@ cout &lt;&lt; cnt;</pre></div>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-kw="while|mid">
+    <div class="q-card" data-lv="3" data-kw="while|mid" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 38 题</span></div>
       <p class="q-text">输入 n 个<b>有序</b>整数，再输入一个 key，用二分查找输出 key 的下标；找不到输出 -1。</p>
       <div class="q-answer">
@@ -2792,7 +3134,7 @@ cout &lt;&lt; cnt;</pre></div>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-kw="for|b">
+    <div class="q-card" data-lv="3" data-kw="for|b" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 39 题</span></div>
       <p class="q-text">输入 n，输出斐波那契数列的前 n 项（每项空格隔开，1 1 2 3 5 8 …）。</p>
       <div class="q-answer">
@@ -2814,7 +3156,7 @@ cout &lt;&lt; cnt;</pre></div>
           </div></div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-loose="不会|不变|没变|no">
+    <div class="q-card" data-lv="3" data-loose="不会|不变|没变|no" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">判断</span><span class="qno">第 40 题</span></div>
       <p class="q-text">写一个 <code>void change(int x)</code> 把参数加 1，调用后主函数里的变量会变吗？</p>
       <div class="q-answer">
@@ -2832,7 +3174,7 @@ cout &lt;&lt; cnt;</pre></div>
         <div class="q-ans"><b>不会变</b>。改的只是副本。想改回主函数，得把参数写成引用 <code>int &amp;x</code>，或者用 return 把结果带回去。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-ok="10">
+    <div class="q-card" data-lv="3" data-ok="10" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 41 题</span></div>
       <p class="q-text"><code>f(4)</code> 返回多少？</p>
       <pre class="mini">int f(int n) {
@@ -2854,7 +3196,7 @@ cout &lt;&lt; cnt;</pre></div>
         <div class="q-ans">返回 <b>10</b>：4 + 3 + 2 + 1 + 0。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-ok="6">
+    <div class="q-card" data-lv="3" data-ok="6" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 42 题</span></div>
       <p class="q-text">调用 <code>add(a)</code> 之后，主函数里的 a 是多少？</p>
       <pre class="mini">void add(int &amp;x) { x++; }
@@ -2875,7 +3217,7 @@ add(a);</pre>
         <div class="q-ans"><b>6</b>。带 &amp; 是引用传递，函数里改的就是主函数那个 a 本身；去掉 &amp; 就只会改副本。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-ok="10">
+    <div class="q-card" data-lv="3" data-ok="10" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">填空</span><span class="qno">第 43 题</span></div>
       <p class="q-text">5 个数做冒泡排序（外层跑 4 轮），一共比较多少次？</p>
       <pre class="mini">for (int i = 0; i &lt; n - 1; i++)
@@ -2896,7 +3238,7 @@ add(a);</pre>
         <div class="q-ans">一共 <b>10</b> 次：4 + 3 + 2 + 1 = 10，公式是 n×(n−1)/2。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-loose="不能|不行|不可以|no">
+    <div class="q-card" data-lv="3" data-loose="不能|不行|不可以|no" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">判断</span><span class="qno">第 44 题</span></div>
       <p class="q-text">对一个没有排好序的数组直接用二分查找，能保证找到目标吗？</p>
       <div class="q-answer">
@@ -2914,7 +3256,7 @@ add(a);</pre>
         <div class="q-ans"><b>不能</b>。二分依赖“数组有序”这个前提，乱序时丢掉的那一半可能正好装着目标。用之前必须先排序。</div>
       </div>
     </div>
-    <div class="q-card" data-lv="3" data-kw="return|n-1">
+    <div class="q-card" data-lv="3" data-kw="return|n-1" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 45 题</span></div>
       <p class="q-text">用递归写出 n! 的函数（n ≥ 1），可以用 long long 返回。</p>
       <div class="q-answer">
@@ -2937,7 +3279,7 @@ add(a);</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="3" data-ok="3">
+    <div class="q-card" data-lv="3" data-ok="3" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 46 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>set&lt;int&gt; s;</code><br><code>s.insert(3); s.insert(1); s.insert(3); s.insert(2);</code><br><code>cout &lt;&lt; s.size();</code></p>
       <div class="q-answer">
@@ -2956,7 +3298,7 @@ add(a);</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="3" data-ok="21">
+    <div class="q-card" data-lv="3" data-ok="21" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 47 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>map&lt;string,int&gt; m;</code><br><code>m["apple"]++; m["banana"]++; m["apple"]++;</code><br><code>cout &lt;&lt; m["apple"] &lt;&lt; m.size();</code></p>
       <div class="q-answer">
@@ -2975,7 +3317,7 @@ add(a);</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="3" data-ok="32">
+    <div class="q-card" data-lv="3" data-ok="32" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 48 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>stack&lt;int&gt; st;</code><br><code>st.push(1); st.push(2); st.push(3);</code><br><code>cout &lt;&lt; st.top(); st.pop();</code><br><code>cout &lt;&lt; st.top();</code></p>
       <div class="q-answer">
@@ -2994,7 +3336,7 @@ add(a);</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="4" data-ok="8">
+    <div class="q-card" data-lv="4" data-ok="8" data-type="blank">
       <div class="q-top"><span class="qlv">L4</span><span class="qtype">阅读程序</span><span class="qno">第 49 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>int a = 5;</code><br><code>int *p = &amp;a;</code><br><code>*p = 8;</code><br><code>cout &lt;&lt; a;</code></p>
       <div class="q-answer">
@@ -3013,7 +3355,7 @@ add(a);</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="4" data-ok="6">
+    <div class="q-card" data-lv="4" data-ok="6" data-type="blank">
       <div class="q-top"><span class="qlv">L4</span><span class="qtype">阅读程序</span><span class="qno">第 50 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>void f(int &amp;x) { x *= 2; }</code><br><code>int a = 3;</code><br><code>f(a);</code><br><code>cout &lt;&lt; a;</code></p>
       <div class="q-answer">
@@ -3032,7 +3374,7 @@ add(a);</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="4" data-ok="3">
+    <div class="q-card" data-lv="4" data-ok="3" data-type="blank">
       <div class="q-top"><span class="qlv">L4</span><span class="qtype">阅读程序</span><span class="qno">第 51 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>int a[5] = {1, 2, 3, 4, 5};</code><br><code>int *p = a;</code><br><code>cout &lt;&lt; *(p + 2);</code></p>
       <div class="q-answer">
@@ -3051,7 +3393,7 @@ add(a);</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="4" data-ok="18">
+    <div class="q-card" data-lv="4" data-ok="18" data-type="blank">
       <div class="q-top"><span class="qlv">L4</span><span class="qtype">阅读程序</span><span class="qno">第 52 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>cout &lt;&lt; (7 &amp; 1);</code><br><code>cout &lt;&lt; (1 &lt;&lt; 3);</code></p>
       <div class="q-answer">
@@ -3070,7 +3412,7 @@ add(a);</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="4" data-kw="struct|Point">
+    <div class="q-card" data-lv="4" data-kw="struct|Point" data-type="code">
       <div class="q-top"><span class="qlv">L4</span><span class="qtype">编程</span><span class="qno">第 53 题</span></div>
       <p class="q-text">定义一个结构体 <code>Point</code>，包含两个 int 成员 <code>x</code>、<code>y</code>，再在 main 里创建一个变量并给 x 赋 3、y 赋 4。</p>
       <div class="q-answer">
@@ -3097,7 +3439,7 @@ int main() {
       </div>
     </div>
 
-    <div class="q-card" data-lv="5" data-ok="2">
+    <div class="q-card" data-lv="5" data-ok="2" data-type="blank">
       <div class="q-top"><span class="qlv">L5</span><span class="qtype">阅读程序</span><span class="qno">第 54 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>class A {</code><br><code>&nbsp;&nbsp;int n;</code><br><code>public:</code><br><code>&nbsp;&nbsp;A() : n(0) {}</code><br><code>&nbsp;&nbsp;void inc() { n++; }</code><br><code>&nbsp;&nbsp;int get() { return n; }</code><br><code>};</code><br><code>A a; a.inc(); a.inc();</code><br><code>cout &lt;&lt; a.get();</code></p>
       <div class="q-answer">
@@ -3116,7 +3458,7 @@ int main() {
       </div>
     </div>
 
-    <div class="q-card" data-lv="5" data-ok="ell">
+    <div class="q-card" data-lv="5" data-ok="ell" data-type="blank">
       <div class="q-top"><span class="qlv">L5</span><span class="qtype">阅读程序</span><span class="qno">第 55 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>string s = "hello";</code><br><code>cout &lt;&lt; s.substr(1, 3);</code></p>
       <div class="q-answer">
@@ -3135,7 +3477,7 @@ int main() {
       </div>
     </div>
 
-    <div class="q-card" data-lv="5" data-ok="9">
+    <div class="q-card" data-lv="5" data-ok="9" data-type="blank">
       <div class="q-top"><span class="qlv">L5</span><span class="qtype">阅读程序</span><span class="qno">第 56 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>priority_queue&lt;int&gt; q;</code><br><code>q.push(3); q.push(9); q.push(5);</code><br><code>cout &lt;&lt; q.top();</code></p>
       <div class="q-answer">
@@ -3154,7 +3496,7 @@ int main() {
       </div>
     </div>
 
-    <div class="q-card" data-lv="5" data-kw="ofstream|close">
+    <div class="q-card" data-lv="5" data-kw="ofstream|close" data-type="code">
       <div class="q-top"><span class="qlv">L5</span><span class="qtype">编程</span><span class="qno">第 57 题</span></div>
       <p class="q-text">用 <code>ofstream</code> 打开 <code>out.txt</code>，往里面写一行 <code>hello</code>，然后正确关闭文件。</p>
       <div class="q-answer">
@@ -3176,7 +3518,7 @@ fout.close();</pre></div>
       </div>
     </div>
 
-    <div class="q-card" data-lv="5" data-ok="1">
+    <div class="q-card" data-lv="5" data-ok="1" data-type="blank">
       <div class="q-top"><span class="qlv">L5</span><span class="qtype">阅读程序</span><span class="qno">第 58 题</span></div>
       <p class="q-text">下面这段程序输出什么？<br><code>pair&lt;int, int&gt; p = {3, 5};</code><br><code>pair&lt;int, int&gt; q = {3, 4};</code><br><code>cout &lt;&lt; (q &lt; p);</code></p>
       <div class="q-answer">
@@ -3195,7 +3537,7 @@ fout.close();</pre></div>
       </div>
     </div>
     <!-- ---------- 第 59–68 题：新增 ---------- -->
-    <div class="q-card" data-lv="1" data-ok="15">
+    <div class="q-card" data-lv="1" data-ok="15" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">求值</span><span class="qno">第 59 题</span></div>
       <p class="q-text">这段 while 循环跑完，输出什么？</p>
       <pre class="mini">int i = 0, s = 0;
@@ -3220,7 +3562,7 @@ cout &lt;&lt; s;</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="1" data-ok="4">
+    <div class="q-card" data-lv="1" data-ok="4" data-type="blank">
       <div class="q-top"><span class="qlv">L1</span><span class="qtype">阅读程序</span><span class="qno">第 60 题</span></div>
       <p class="q-text">do-while 至少会执行一次。下面这段输出什么？</p>
       <pre class="mini">int n = 27, c = 0;
@@ -3245,7 +3587,7 @@ cout &lt;&lt; c;</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="2" data-kw="cin|for|cout">
+    <div class="q-card" data-lv="2" data-kw="cin|for|cout" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 61 题</span></div>
       <p class="q-text">输入一个只含字母和数字的字符串（不含空格），输出其中<b>大写字母的个数</b>。<br>
         样例输入：<code>AbC123xY</code>　样例输出：<code>3</code></p>
@@ -3266,7 +3608,7 @@ cout &lt;&lt; c;</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="2" data-kw="set|insert">
+    <div class="q-card" data-lv="2" data-kw="set|insert" data-type="code">
       <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 62 题</span></div>
       <p class="q-text">输入 n 个整数，<b>去掉重复的</b>，再按<b>从小到大</b>输出。<br>
         样例输入：<code>6 / 5 3 5 9 3 1</code>　样例输出：<code>1 3 5 9</code></p>
@@ -3287,7 +3629,7 @@ cout &lt;&lt; c;</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="3" data-kw="while|mid">
+    <div class="q-card" data-lv="3" data-kw="while|mid" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 63 题</span></div>
       <p class="q-text">在一个<b>从小到大排好序</b>的数组里找目标数，找到输出它的下标（从 0 开始），找不到输出 <code>-1</code>。要求用<b>二分查找</b>。<br>
         样例输入：<code>7 / 1 3 5 7 9 11 13 / 9</code>　样例输出：<code>4</code></p>
@@ -3308,7 +3650,7 @@ cout &lt;&lt; c;</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="3" data-kw="while|/">
+    <div class="q-card" data-lv="3" data-kw="while|/" data-type="code">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程 · 贪心</span><span class="qno">第 64 题</span></div>
       <p class="q-text">只有 <b>20 元、10 元、5 元、1 元</b> 四种面额，凑出 n 元，求<b>最少几张</b>。<br>
         样例输入：<code>37</code>　样例输出：<code>5</code>（20+10+5+1+1）</p>
@@ -3329,7 +3671,7 @@ cout &lt;&lt; c;</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="3" data-ok="6">
+    <div class="q-card" data-lv="3" data-ok="6" data-type="blank">
       <div class="q-top"><span class="qlv">L3</span><span class="qtype">阅读程序</span><span class="qno">第 65 题</span></div>
       <p class="q-text">前缀和：pre[i] 存的是前 i 个数的和。下面输出什么？</p>
       <pre class="mini">int a[5] = {3, 1, 4, 1, 5};
@@ -3353,7 +3695,7 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="4" data-kw="struct|sort">
+    <div class="q-card" data-lv="4" data-kw="struct|sort" data-type="code">
       <div class="q-top"><span class="qlv">L4</span><span class="qtype">编程 · 结构体</span><span class="qno">第 66 题</span></div>
       <p class="q-text">输入 n 个学生的姓名和分数，按<b>分数从高到低</b>输出；分数相同的按<b>姓名字典序</b>小的在前。<br>
         样例输入：<code>3 / xiaoming 92 / xiaohong 97 / xiaogang 92</code><br>样例输出：<code>xiaohong 97 / xiaogang 92 / xiaoming 92</code></p>
@@ -3374,7 +3716,7 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="5" data-kw="map">
+    <div class="q-card" data-lv="5" data-kw="map" data-type="code">
       <div class="q-top"><span class="qlv">L5</span><span class="qtype">编程 · STL</span><span class="qno">第 67 题</span></div>
       <p class="q-text">输入一串单词（空格隔开，读到结束），输出<b>出现次数最多</b>的那个单词和次数（保证答案唯一）。<br>
         样例输入：<code>apple pear apple banana apple pear</code>　样例输出：<code>apple 3</code></p>
@@ -3395,7 +3737,7 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
       </div>
     </div>
 
-    <div class="q-card" data-lv="5" data-kw="stack|push|pop">
+    <div class="q-card" data-lv="5" data-kw="stack|push|pop" data-type="code">
       <div class="q-top"><span class="qlv">L5</span><span class="qtype">编程 · 栈</span><span class="qno">第 68 题</span></div>
       <p class="q-text">输入一个只含 <code>()[]{}</code> 的字符串，判断括号是否<b>成对且顺序正确</b>，是输出 <code>YES</code>，否输出 <code>NO</code>。<br>
         样例输入：<code>([]{()})</code>　样例输出：<code>YES</code></p>
@@ -3413,6 +3755,506 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
       <div class="q-body">
         <div class="q-hint">最后还要检查栈是不是空的——只剩左括号的话也不匹配。</div>
         <div class="q-ans"><code>stack&lt;char&gt; st;</code><br><code>for (char c : s) {</code><br><code>&nbsp;&nbsp;if (c == '(' || c == '[' || c == '{') st.push(c);</code><br><code>&nbsp;&nbsp;else { if (st.empty()) { ok = false; break; }</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;char t = st.top(); st.pop(); ... 配对检查 }</code><br><code>if (!st.empty()) ok = false;</code></div>
+      </div>
+    </div>
+
+    <!-- ---------- 题型特训：判断 / 单选 / 多选 / 问答 / 编程 ---------- -->
+    <div class="bank-split" id="typeSplit">
+      <span class="bs-k">题型特训</span>
+      <span class="bs-t">判断 · 单选 · 多选 · 问答 · 编程</span>
+    </div>
+<div class="q-card" data-lv="1" data-type="tf" data-ans="T">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">判断</span><span class="qno">第 69 题</span></div>
+      <p class="q-text">变量声明 <code>int a = 3.9;</code> 以后，a 里面存的是 3。</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="T"><i>T</i><span>正确</span></button>
+        <button class="q-opt" type="button" data-pick="F"><i>F</i><span>错误</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">int 装不下小数，赋值时小数部分会被直接丢掉（不是四舍五入）。</div>
+        <div class="q-ans"><b>对。</b>3.9 赋给 int 只留整数部分，a 是 3；想保留小数要用 double。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="1" data-type="tf" data-ans="F">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">判断</span><span class="qno">第 70 题</span></div>
+      <p class="q-text"><code>cout &lt;&lt; 7 / 2;</code> 会输出 3.5。</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="T"><i>T</i><span>正确</span></button>
+        <button class="q-opt" type="button" data-pick="F"><i>F</i><span>错误</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">两个 int 相除，做的是整除。</div>
+        <div class="q-ans"><b>错。</b>7 / 2 得 3，要得到 3.5 得写成 <code>7.0 / 2</code> 或 <code>(double)7 / 2</code>。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="2" data-type="tf" data-ans="F">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">判断</span><span class="qno">第 71 题</span></div>
+      <p class="q-text"><code>int a[10];</code> 的合法下标是 1 到 10。</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="T"><i>T</i><span>正确</span></button>
+        <button class="q-opt" type="button" data-pick="F"><i>F</i><span>错误</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">数组下标从 0 开始数。</div>
+        <div class="q-ans"><b>错。</b>10 个元素的合法下标是 <b>0 到 9</b>，写 a[10] 就越界了。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="2" data-type="tf" data-ans="T">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">判断</span><span class="qno">第 72 题</span></div>
+      <p class="q-text"><code>char s[10] = "hello";</code> 时，<code>strlen(s)</code> 的结果是 5。</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="T"><i>T</i><span>正确</span></button>
+        <button class="q-opt" type="button" data-pick="F"><i>F</i><span>错误</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">strlen 数的是第一个 \0 前面有几个字符。</div>
+        <div class="q-ans"><b>对。</b>hello 是 5 个字符，字符串末尾还有一个隐藏的 \0，strlen 不算它。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="3" data-type="tf" data-ans="T">
+      <div class="q-top"><span class="qlv">L3</span><span class="qtype">判断</span><span class="qno">第 73 题</span></div>
+      <p class="q-text">按值传参时，函数里修改参数，不会影响外面的变量。</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="T"><i>T</i><span>正确</span></button>
+        <button class="q-opt" type="button" data-pick="F"><i>F</i><span>错误</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">按值传参是复制一份进去。</div>
+        <div class="q-ans"><b>对。</b>函数拿到的是副本；想让外面跟着变，要传引用 <code>int &amp;x</code> 或传指针。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="5" data-type="tf" data-ans="F">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">判断</span><span class="qno">第 74 题</span></div>
+      <p class="q-text"><code>vector</code> 用 <code>v[100]</code> 越界访问时，会自动报错提醒你。</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="T"><i>T</i><span>正确</span></button>
+        <button class="q-opt" type="button" data-pick="F"><i>F</i><span>错误</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">vector 的 [] 和普通数组一样，不检查边界。</div>
+        <div class="q-ans"><b>错。</b>[] 不检查边界，越界属于未定义行为；想检查要用 <code>v.at(100)</code>，越界会抛异常。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="1" data-type="single" data-ans="B">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">单选</span><span class="qno">第 75 题</span></div>
+      <p class="q-text">表达式 <code>3 + 4 * 2</code> 的值是多少？</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>14</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>11</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>10</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>9</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">先乘除后加减。</div>
+        <div class="q-ans"><b>B · 11。</b>先算 4 × 2 = 8，再加 3。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="1" data-type="single" data-ans="C">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">单选</span><span class="qno">第 76 题</span></div>
+      <p class="q-text">下面哪个变量名是合法的？</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>2sum</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>int</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>sum_2</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>my name</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">变量名不能以数字开头，不能用关键字，也不能有空格。</div>
+        <div class="q-ans"><b>C · sum_2。</b>2sum 数字开头不行，int 是关键字，my name 有空格。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="2" data-type="single" data-ans="B">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">单选</span><span class="qno">第 77 题</span></div>
+      <p class="q-text">下面程序输出什么？</p>
+      <pre class="mini">int a[5] = {1, 2, 3};
+cout &lt;&lt; a[3];</pre>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>3</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>0</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>4</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>程序报错</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">只初始化了前 3 个元素，剩下的自动是 0。</div>
+        <div class="q-ans"><b>B · 0。</b>a = {1,2,3} 只填了 a[0] 到 a[2]，a[3] 默认是 0。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="3" data-type="single" data-ans="C">
+      <div class="q-top"><span class="qlv">L3</span><span class="qtype">单选</span><span class="qno">第 78 题</span></div>
+      <p class="q-text"><code>f(1) = 1</code>，<code>f(n) = n * f(n-1)</code>，那么 f(4) 等于多少？</p>
+      <pre class="mini">int f(int n){
+    if (n &lt;= 1) return 1;
+    return n * f(n - 1);
+}</pre>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>4</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>12</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>24</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>120</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">一层层展开：f(4)=4×f(3)=4×3×f(2)…</div>
+        <div class="q-ans"><b>C · 24。</b>4 × 3 × 2 × 1 = 24（就是 4 的阶乘）。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="4" data-type="single" data-ans="C">
+      <div class="q-top"><span class="qlv">L4</span><span class="qtype">单选</span><span class="qno">第 79 题</span></div>
+      <p class="q-text">有 <code>struct Stu { string name; int score; };</code> 和变量 <code>Stu s;</code>，访问成绩的正确写法是？</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>Stu.score</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>s-&gt;score</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>s.score</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>s[score]</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">普通结构体变量用点，指针才用箭头。</div>
+        <div class="q-ans"><b>C · s.score。</b>结构体变量用 <code>.</code>；只有 <code>Stu* p</code> 这种指针才写 <code>p-&gt;score</code>。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="5" data-type="single" data-ans="A">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">单选</span><span class="qno">第 80 题</span></div>
+      <p class="q-text">下面程序输出什么？</p>
+      <pre class="mini">vector&lt;int&gt; v = {3, 1, 2};
+sort(v.begin(), v.end());
+cout &lt;&lt; v[0];</pre>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>1</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>2</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>3</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>随机值</span></button>
+      </div>
+      <div class="q-answer"><span class="q-freetip">点选项直接判对错</span><span class="q-try">还没选</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">sort 默认从小到大。</div>
+        <div class="q-ans"><b>A · 1。</b>排序后是 1 2 3，v[0] 是 1。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="1" data-type="multi" data-ans="A,C">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">多选</span><span class="qno">第 81 题</span></div>
+      <p class="q-text">下面哪些是 C++ 的关键字？</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>int</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>cout</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>for</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>main</span></button>
+      </div>
+      <div class="q-answer"><button class="qbtn go" type="button" data-act="submit">提交多选</button><span class="q-try">选好再点提交</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">关键字是语言自己保留的词，不能拿来当变量名。</div>
+        <div class="q-ans"><b>A、C。</b>int、for 是关键字；cout 是对象，main 是函数名，都不是关键字。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="2" data-type="multi" data-ans="A,C">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">多选</span><span class="qno">第 82 题</span></div>
+      <p class="q-text">下面哪些循环能正好输出 1 2 3 4 5？</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>for (int i=1; i&lt;=5; i++) cout&lt;&lt;i&lt;&lt;" ";</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>for (int i=0; i&lt;5; i++) cout&lt;&lt;i&lt;&lt;" ";</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>for (int i=1; i&lt;6; i++) cout&lt;&lt;i&lt;&lt;" ";</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>for (int i=5; i&gt;=1; i--) cout&lt;&lt;i&lt;&lt;" ";</span></button>
+      </div>
+      <div class="q-answer"><button class="qbtn go" type="button" data-act="submit">提交多选</button><span class="q-try">选好再点提交</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">看起点、终点和步长三个地方。</div>
+        <div class="q-ans"><b>A、C。</b>A 从 1 到 5；C 从 1 到 5（i&lt;6）。B 输出 0~4，D 是倒着输出。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="2" data-type="multi" data-ans="A,C">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">多选</span><span class="qno">第 83 题</span></div>
+      <p class="q-text">下面哪些数组定义是合法的（标准 C++）？</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>int a[5];</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>int n = 5; int b[n];</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>int c[] = {1, 2, 3};</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>int d[3] = {1, 2, 3, 4};</span></button>
+      </div>
+      <div class="q-answer"><button class="qbtn go" type="button" data-act="submit">提交多选</button><span class="q-try">选好再点提交</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">数组长度要是编译时确定的常量。</div>
+        <div class="q-ans"><b>A、C。</b>A 长度写死；C 让编译器自己数。B 用变量当长度（变长数组，标准 C++ 不支持）；D 初始化项比长度多。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="3" data-type="multi" data-ans="A,B,D">
+      <div class="q-top"><span class="qlv">L3</span><span class="qtype">多选</span><span class="qno">第 84 题</span></div>
+      <p class="q-text">下面哪些属于排序算法？</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>冒泡排序</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>选择排序</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>二分查找</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>插入排序</span></button>
+      </div>
+      <div class="q-answer"><button class="qbtn go" type="button" data-act="submit">提交多选</button><span class="q-try">选好再点提交</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">排序是把数据按大小重新排；查找是在里面找某个值。</div>
+        <div class="q-ans"><b>A、B、D。</b>冒泡、选择、插入都是排序；二分查找是查找算法，前提是数据已经有序。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="5" data-type="multi" data-ans="A,B,C">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">多选</span><span class="qno">第 85 题</span></div>
+      <p class="q-text">下面哪些是 STL 容器？</p>
+      <div class="q-opts">
+        <button class="q-opt" type="button" data-pick="A"><i>A</i><span>vector</span></button>
+        <button class="q-opt" type="button" data-pick="B"><i>B</i><span>map</span></button>
+        <button class="q-opt" type="button" data-pick="C"><i>C</i><span>set</span></button>
+        <button class="q-opt" type="button" data-pick="D"><i>D</i><span>cout</span></button>
+      </div>
+      <div class="q-answer"><button class="qbtn go" type="button" data-act="submit">提交多选</button><span class="q-try">选好再点提交</span></div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">容器是能装一堆同类型数据的“盒子”。</div>
+        <div class="q-ans"><b>A、B、C。</b>vector、map、set 都是容器；cout 是输出流对象，不是容器。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="1" data-type="short" data-ans="A" data-any="次数|初始化|知道|条件|一行">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">问答</span><span class="qno">第 86 题</span></div>
+      <p class="q-text">用自己的话说说：<code>for</code> 和 <code>while</code> 有什么区别？</p>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="用自己的话写下来（检查会看关键词）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">想一想：什么时候用 for 更顺手？</div>
+        <div class="q-ans"><b>参考：</b>for 把初始化、条件、变化写在一行，适合<b>次数已知</b>的循环；while 只写条件，适合<b>不知道要循环几次、只知道什么时候停</b>的情况。两者可以互相改写。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="2" data-type="short" data-ans="A" data-any="偏移|首地址|距离|开头|0">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">问答</span><span class="qno">第 87 题</span></div>
+      <p class="q-text">数组下标为什么从 0 开始？</p>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="用自己的话写下来（检查会看关键词）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">提示：a[i] 其实等于“首地址往后走 i 个”。</div>
+        <div class="q-ans"><b>参考：</b>a[i] 的含义是「从数组开头往后数 i 个位置」，开头那个元素往后走 0 步，所以是 a[0]。这样算地址最快，a[i] 就是 首地址 + i。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="3" data-type="short" data-ans="A" data-any="复用|重复|清晰|模块|调用|简洁">
+      <div class="q-top"><span class="qlv">L3</span><span class="qtype">问答</span><span class="qno">第 88 题</span></div>
+      <p class="q-text">把代码写进函数里，有什么好处？</p>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="用自己的话写下来（检查会看关键词）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">想一想：同一段代码要写三遍时会怎样？</div>
+        <div class="q-ans"><b>参考：</b>① 不用重复写，改一处就够；② 主程序更短、更清楚；③ 函数可以反复调用、方便检查对错。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="4" data-type="short" data-ans="A" data-any="地址|别名|重新|空|指向">
+      <div class="q-top"><span class="qlv">L4</span><span class="qtype">问答</span><span class="qno">第 89 题</span></div>
+      <p class="q-text">指针和引用有什么不同？</p>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="用自己的话写下来（检查会看关键词）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">提示：引用像“别名”，指针像“地址纸条”。</div>
+        <div class="q-ans"><b>参考：</b>引用是变量的<b>别名</b>，定义时必须绑定，之后不能换人；指针存的是<b>地址</b>，可以为空、可以改指向别的变量，用的时候要 <code>*p</code> 取值。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="5" data-type="short" data-ans="A" data-any="动态|长度|扩容|push_back|size|变长">
+      <div class="q-top"><span class="qlv">L5</span><span class="qtype">问答</span><span class="qno">第 90 题</span></div>
+      <p class="q-text"><code>vector</code> 比普通数组好在哪里？</p>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="用自己的话写下来（检查会看关键词）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">提示：数组长度能中途改吗？</div>
+        <div class="q-ans"><b>参考：</b>vector 长度可以<b>动态变化</b>，push_back 自动扩容，还能直接问 size()；普通数组长度写死，越界也不提醒。</div>
+      </div>
+    </div>
+<div class="q-card" data-lv="1" data-type="code" data-ans="A" data-any="cin|cout|+">
+      <div class="q-top"><span class="qlv">L1</span><span class="qtype">编程</span><span class="qno">第 91 题</span></div>
+      <p class="q-text">输入两个整数，输出它们的和。</p>
+      <pre class="mini">输入：
+3 5
+输出：
+8</pre>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="写出关键代码（检查会看关键字）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">用 cin 读两个数，cout 输出相加的结果。</div>
+        <div class="q-ans"><b>参考：</b><code>int a, b; cin &gt;&gt; a &gt;&gt; b; cout &lt;&lt; a + b;</code></div>
+      </div>
+    </div>
+<div class="q-card" data-lv="2" data-type="code" data-ans="A" data-any="for|max|cin|if">
+      <div class="q-top"><span class="qlv">L2</span><span class="qtype">编程</span><span class="qno">第 92 题</span></div>
+      <p class="q-text">先输入 n，再输入 n 个整数，输出其中的最大值。</p>
+      <pre class="mini">输入：
+5
+3 9 2 7 4
+输出：
+9</pre>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="写出关键代码（检查会看关键字）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">先把第一个数当最大值，后面每读一个就比一次。</div>
+        <div class="q-ans"><b>参考：</b><code>int n, x, mx; cin &gt;&gt; n &gt;&gt; mx; for (int i = 1; i &lt; n; i++) { cin &gt;&gt; x; if (x &gt; mx) mx = x; } cout &lt;&lt; mx;</code></div>
+      </div>
+    </div>
+<div class="q-card" data-lv="3" data-type="code" data-ans="A" data-any="for|return|%|bool|sqrt">
+      <div class="q-top"><span class="qlv">L3</span><span class="qtype">编程</span><span class="qno">第 93 题</span></div>
+      <p class="q-text">写一个函数 <code>bool isPrime(int n)</code>，判断 n 是不是素数。</p>
+      <pre class="mini">输入：
+7
+输出：
+1（是素数）</pre>
+      <div class="q-answer">
+        <textarea class="q-in" rows="3" placeholder="写出关键代码（检查会看关键字）" spellcheck="false"></textarea>
+        <button class="qbtn go" type="button" data-act="check">检查答案</button>
+        <span class="q-try">3 次机会</span>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn" data-act="hint">看提示</button>
+        <button class="qbtn primary" data-act="ans">看答案</button>
+        <button class="qbtn donebtn" data-act="done">标记完成</button>
+      </div>
+      <div class="q-body">
+        <div class="q-hint">从 2 试到 sqrt(n)，能整除就不是素数。</div>
+        <div class="q-ans"><b>参考：</b><code>bool isPrime(int n){ if (n &lt; 2) return false; for (int i = 2; i * i &lt;= n; i++) if (n % i == 0) return false; return true; }</code></div>
       </div>
     </div>
   </div>
@@ -3589,9 +4431,9 @@ cout &lt;&lt; pre[4] - pre[1];</pre>
 
         <div class="hdr-repo">
           <span class="hdr-repo-t">GitHub</span>
-          <input id="hdrRepo" type="text" placeholder="仓库名，例如 thy2014/xiaolaoyang-gay" autocomplete="off" spellcheck="false">
+          <input id="hdrRepo" type="text" placeholder="只填仓库名，例如 xiaolaoyang-gay" autocomplete="off" spellcheck="false">
           <button id="hdrPull" type="button">从仓库导入 txt</button>
-          <p class="hdr-msg" id="hdrMsg">只读仓库根目录里的 .txt，子文件夹里的会跳过；不填用户名默认用 thy2014 的仓库。</p>
+          <p class="hdr-msg" id="hdrMsg">只填仓库名就行，会自动找到它属于哪个账号；也可以写成「用户名/仓库名」。只读仓库根目录里的 .txt，子文件夹里的跳过。</p>
         </div>
 
         <div class="hdr-list" id="hdrList"></div>
@@ -4577,48 +5419,66 @@ document.addEventListener('click', function(e){
 })();
 /* ================= 题库筛选与进度统计 ================= */
 (function(){
-  var cards = document.querySelectorAll('#bank .q-card');
-  var btns = document.querySelectorAll('.fbtn');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#bank .q-card'));
+  var lvBtns = Array.prototype.slice.call(document.querySelectorAll('.fbtn[data-f]'));
+  var tyBtns = Array.prototype.slice.call(document.querySelectorAll('.tbtn[data-ty]'));
   var bc = document.getElementById('bankCount');
+  var tc = document.getElementById('typeCount');
   if (!cards.length) return;
+  var curLv = 'all', curTy = 'all';
 
-  function stat(f){
+  function stat(lv, ty){
     var t = 0, d = 0;
     for (var i = 0; i < cards.length; i++) {
-      if (f !== 'all' && cards[i].getAttribute('data-lv') !== f) continue;
+      var c = cards[i];
+      if (lv !== 'all' && c.getAttribute('data-lv') !== lv) continue;
+      if (ty && ty !== 'all' && c.getAttribute('data-type') !== ty) continue;
       t++;
-      if (cards[i].classList.contains('done')) d++;
+      if (c.classList.contains('done')) d++;
     }
     return { t: t, d: d };
   }
 
   function updateChips(){
-    for (var i = 0; i < btns.length; i++) {
-      var s = stat(btns[i].getAttribute('data-f'));
-      var el = btns[i].querySelector('.fc');
-      if (el) el.textContent = s.d + '/' + s.t;
+    for (var i = 0; i < lvBtns.length; i++) {
+      var s1 = stat(lvBtns[i].getAttribute('data-f'), 'all');
+      var el = lvBtns[i].querySelector('.fc');
+      if (el) el.textContent = s1.d + '/' + s1.t;
     }
-    if (bc) { var a = stat('all'); bc.textContent = '已完成 ' + a.d + ' / ' + a.t; }
+    for (var k = 0; k < tyBtns.length; k++) {
+      var ty = tyBtns[k].getAttribute('data-ty');
+      var s2 = stat('all', ty);
+      var lab = tyBtns[k].getAttribute('data-label') || tyBtns[k].textContent.replace(/\s*\d+\/\d+$/, '');
+      tyBtns[k].setAttribute('data-label', lab);
+      tyBtns[k].textContent = lab + (ty === 'all' ? ' ' + s2.d + '/' + s2.t : ' ' + s2.d + '/' + s2.t);
+    }
+    if (bc) { var a = stat('all', 'all'); bc.textContent = '已完成 ' + a.d + ' / ' + a.t; }
+    if (tc) { var b = stat(curLv, curTy); tc.textContent = '当前显示 ' + b.t + ' 题 · 已完成 ' + b.d; }
   }
   window.updateChips = updateChips;
 
-  function apply(f){
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('on', btns[i].getAttribute('data-f') === f);
-    }
+  function apply(){
+    for (var i = 0; i < lvBtns.length; i++) lvBtns[i].classList.toggle('on', lvBtns[i].getAttribute('data-f') === curLv);
+    for (var k = 0; k < tyBtns.length; k++) tyBtns[k].classList.toggle('on', tyBtns[k].getAttribute('data-ty') === curTy);
     for (var j = 0; j < cards.length; j++) {
-      cards[j].classList.toggle('hide', f !== 'all' && cards[j].getAttribute('data-lv') !== f);
+      var c = cards[j];
+      var lvOk = curLv === 'all' || c.getAttribute('data-lv') === curLv;
+      var tyOk = curTy === 'all' || c.getAttribute('data-type') === curTy;
+      c.classList.toggle('hide', !(lvOk && tyOk));
     }
+    var split = document.getElementById('typeSplit');
+    if (split) split.classList.toggle('hide', curTy !== 'all' && curTy !== 'tf' && curTy !== 'single' && curTy !== 'multi' && curTy !== 'short' && curTy !== 'code' ? true : false);
     updateChips();
   }
 
   document.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('[data-f]') : null;
-    if (!b) return;
-    apply(b.getAttribute('data-f'));
+    var lb = e.target.closest ? e.target.closest('[data-f]') : null;
+    if (lb) { curLv = lb.getAttribute('data-f'); apply(); return; }
+    var tb = e.target.closest ? e.target.closest('[data-ty]') : null;
+    if (tb) { curTy = tb.getAttribute('data-ty'); apply(); }
   });
 
-  updateChips();
+  apply();
 })();
 
 
@@ -4637,6 +5497,18 @@ document.addEventListener('click', function(e){
   function tight(s){ return loose(s).replace(/[^a-z0-9+\-*\/<>=!.]/g, ''); }    // 只留数字与运算符号
 
   function judge(card, val){
+    var typ = card.getAttribute('data-type');
+    if (typ === 'tf' || typ === 'single') return String(val) === String(card.getAttribute('data-ans'));
+    if (typ === 'multi') {
+      var want = (card.getAttribute('data-ans') || '').split(',').filter(Boolean).sort().join(',');
+      var got = String(val || '').split(',').filter(Boolean).sort().join(',');
+      return !!want && want === got;
+    }
+    if (card.hasAttribute('data-any')) {
+      var rawAny = loose(val), anyList = card.getAttribute('data-any').split('|');
+      for (var q = 0; q < anyList.length; q++) { if (anyList[q] && rawAny.indexOf(loose(anyList[q])) >= 0) return true; }
+      return false;
+    }
     var ok = card.getAttribute('data-ok');
     var lo = card.getAttribute('data-loose');
     var kw = card.getAttribute('data-kw');
@@ -4665,6 +5537,11 @@ document.addEventListener('click', function(e){
   }
 
   function showAnswer(card){
+    var ansKeys = (card.getAttribute('data-ans') || '').split(',');
+    var opts = card.querySelectorAll('.q-opt');
+    for (var oi = 0; oi < opts.length; oi++) {
+      if (ansKeys.indexOf(opts[oi].getAttribute('data-pick')) >= 0) opts[oi].classList.add('right');
+    }
     var a = card.querySelector('.q-ans');
     var hnt = card.querySelector('.q-hint');
     if (a) a.classList.add('show');
@@ -4680,6 +5557,10 @@ document.addEventListener('click', function(e){
     var btn = card.querySelector('[data-act="check"]');
     if (inp) inp.disabled = true;
     if (btn) { btn.disabled = true; btn.textContent = label; }
+    var sb = card.querySelector('[data-act="submit"]');
+    if (sb) { sb.disabled = true; sb.textContent = '已提交'; }
+    var opts = card.querySelectorAll('.q-opt');
+    for (var oi = 0; oi < opts.length; oi++) opts[oi].disabled = true;
   }
 
   bank.addEventListener('click', function(e){
@@ -4696,8 +5577,10 @@ document.addEventListener('click', function(e){
       return;
     }
 
-    var res = judge(card, val);
+    finish(card, judge(card, val));
+  });
 
+  function finish(card, res){
     if (res === true) {
       card.classList.remove('wrong');
       card.classList.add('done');
@@ -4730,6 +5613,37 @@ document.addEventListener('click', function(e){
     } else {
       say(card, '再想想 · 还剩 2 次', 'warn');
     }
+  }
+
+  /* 点选项：判断 / 单选点一下直接判，多选先勾再提交 */
+  bank.addEventListener('click', function(e){
+    var opt = e.target.closest ? e.target.closest('.q-opt') : null;
+    if (!opt || opt.disabled) return;
+    var card = opt.closest('.q-card');
+    if (!card || card.classList.contains('done')) return;
+    var typ = card.getAttribute('data-type');
+    if (typ === 'multi') {
+      opt.classList.toggle('sel');
+      var picked = card.querySelectorAll('.q-opt.sel').length;
+      say(card, picked ? ('已选 ' + picked + ' 项') : '选好再点提交', '');
+      return;
+    }
+    var sibs = card.querySelectorAll('.q-opt');
+    for (var i = 0; i < sibs.length; i++) sibs[i].classList.remove('sel');
+    opt.classList.add('sel');
+    finish(card, judge(card, opt.getAttribute('data-pick')));
+  });
+
+  bank.addEventListener('click', function(e){
+    var sb = e.target.closest ? e.target.closest('[data-act="submit"]') : null;
+    if (!sb || sb.disabled) return;
+    var card = sb.closest('.q-card');
+    if (!card) return;
+    var sel = card.querySelectorAll('.q-opt.sel');
+    if (!sel.length) { say(card, '先选一个再提交', 'warn'); return; }
+    var arr = [];
+    for (var i = 0; i < sel.length; i++) arr.push(sel[i].getAttribute('data-pick'));
+    finish(card, judge(card, arr.join(',')));
   });
 
   bank.addEventListener('keydown', function(e){
@@ -7415,12 +8329,51 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   });
 
   /* ---------- GitHub 仓库导入 ---------- */
+  /* 不写死任何用户名：只填仓库名时，按仓库名去 GitHub 查它属于谁 */
+  var OWNER_KEY = 'cpp_gh_owner_v1';
+  function savedOwner(){ try { return localStorage.getItem(OWNER_KEY) || ''; } catch(e){ return ''; } }
+  function rememberOwner(o){ try { if (o) localStorage.setItem(OWNER_KEY, o); } catch(e){} }
+  function forgetOwner(){ try { localStorage.removeItem(OWNER_KEY); } catch(e){} }
+
   function parseRepo(q){
-    q = String(q || '').trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+    q = String(q || '').trim()
+      .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
+      .replace(/^git@github\.com:/i, '')
+      .replace(/\.git$/i, '')
+      .replace(/[?#].*$/, '')
+      .replace(/\/+$/, '');
     if (!q) return null;
     var p = q.split('/').filter(Boolean);
     if (!p.length) return null;
-    return p.length > 1 ? { owner: p[0], repo: p[1] } : { owner: 'thy2014', repo: p[0] };
+    if (p.length > 1) return { owner: p[p.length - 2], repo: p[p.length - 1], explicit: true };
+    return { owner: savedOwner(), repo: p[0], explicit: false };
+  }
+
+  /* 用仓库名反查 owner：GitHub 搜索接口，挑名字完全一致、优先非 fork、星多的 */
+  async function resolveOwner(r){
+    if (r.owner) return r;
+    try {
+      var res = await fetch('https://api.github.com/search/repositories?q=' + encodeURIComponent(r.repo) + '+in:name&per_page=20', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      if (res.ok) {
+        var j = await res.json();
+        var list = (j.items || []).filter(function(x){ return x && x.name && x.name.toLowerCase() === r.repo.toLowerCase(); });
+        list.sort(function(a, b){
+          var fa = a.fork ? 1 : 0, fb = b.fork ? 1 : 0;
+          if (fa !== fb) return fa - fb;
+          var sa = a.stargazers_count || 0, sb = b.stargazers_count || 0;
+          if (sa !== sb) return sb - sa;
+          return new Date(b.updated_at || 0) - new Date(a.updated_at || 0);
+        });
+        if (list.length && list[0].owner && list[0].owner.login) {
+          r.owner = list[0].owner.login;
+          rememberOwner(r.owner);
+          return r;
+        }
+      }
+    } catch(e){}
+    return r;
   }
   /* jsDelivr 的目录接口：不用 token、基本不限次数，比 GitHub API 更稳 */
   async function jdList(owner, repo){
@@ -7450,9 +8403,19 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   }
   async function pull(){
     var r = parseRepo(repoEl.value);
-    if (!r) { say('先填仓库名，例如 thy2014/xiaolaoyang-gay', 'err'); return; }
+    if (!r) { say('先填仓库名，例如 xiaolaoyang-gay；也可以写「用户名/仓库名」', 'err'); return; }
     pullBtn.disabled = true;
-    say('正在读 ' + r.owner + '/' + r.repo + ' 的根目录…');
+    if (!r.owner) {
+      say('正在查「' + r.repo + '」属于哪个 GitHub 账号…');
+      r = await resolveOwner(r);
+      if (!r.owner) {
+        pullBtn.disabled = false;
+        say('没查到这个仓库名，换成「用户名/仓库名」再试一次', 'err');
+        return;
+      }
+    } else {
+      say('正在读 ' + r.owner + '/' + r.repo + ' 的根目录…');
+    }
     try {
       var added = 0, skip = [], fail = 0, dirs = 0, used = '';
 
@@ -7460,6 +8423,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       var jd = await jdList(r.owner, r.repo);
       if (jd) {
         used = 'jsDelivr';
+        rememberOwner(r.owner);
         var roots = jd.files.filter(function(f){ return /^\/[^\/]+\.txt$/i.test(f.name || ''); });
         dirs = jd.files.filter(function(f){ return /^\/[^\/]+\//.test(f.name || ''); }).length;
         if (!roots.length) {
