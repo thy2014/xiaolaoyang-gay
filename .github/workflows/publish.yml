@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 下载页面
         run: |
-          curl -fL --max-time 120 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o index.html "https://aka.doubaocdn.com/s/VwmNJHDkIY" && echo FETCH_OK || echo FETCH_FAIL
+          curl -fL --max-time 120 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o index.html "https://aka.doubaocdn.com/s/mKDAokHlNe" && echo FETCH_OK || echo FETCH_FAIL
           test -s index.html || exit 1
           test $(wc -c < index.html) -gt 700000 || exit 1
           grep -q '硬件工坊' index.html || exit 1
@@ -26,7 +26,7 @@ jobs:
           wc -c index.html
       - name: 下载桌面版压缩包
         run: |
-          curl -fL --max-time 180 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/cppstar_exe.zip "https://aka.doubaocdn.com/s/smyEL88EYB" && echo ZIP_OK || echo ZIP_FAIL
+          curl -fL --max-time 180 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/cppstar_exe.zip "https://aka.doubaocdn.com/s/GWlU7GIrRO" && echo ZIP_OK || echo ZIP_FAIL
           test -s /tmp/cppstar_exe.zip || exit 1
           unzip -o /tmp/cppstar_exe.zip -d /tmp/cppstar_unzip
           ls -l /tmp/cppstar_unzip
@@ -43,13 +43,13 @@ jobs:
           git config user.name "thy2014"
           git config user.email "thy2014@users.noreply.github.com"
           git add index.html CNAME desktop/cppstar.exe
-          if git diff --cached --quiet; then echo NO_CHANGE; else git commit -m "3D 独立模型、焊接演示与自适应视图"; git push; fi
+          if git diff --cached --quiet; then echo NO_CHANGE; else git commit -m "3D 独立模型、焊接演示与 LED 细模"; git push; fi
       - name: 推到 gh-pages
         run: |
           git push origin HEAD:gh-pages --force && echo GHPAGES_PUSHED || echo GHPAGES_FAIL
       - name: 记录状态
         run: |
-          { echo "size: $(wc -c < index.html)"; echo "cards: $(grep -c 'class=\"q-card\"' index.html)"; echo "shell: $(grep -c 'shell-side' index.html)"; echo "ai: $(grep -c '__cppstar/ai' index.html)"; echo "hw: $(grep -c 'hwBoard' index.html)"; echo "hw3d: $(grep -c 'hw3dCanvas' index.html)"; echo "models: $(grep -c 't3partModel' index.html)"; echo "solder: $(grep -c 'hw3dSolder' index.html)"; echo "weld: $(grep -c 'hw3dWeld' index.html)"; echo "exe: $(wc -c < desktop/cppstar.exe)"; date -u; } > deploy-status.txt
+          { echo "size: $(wc -c < index.html)"; echo "cards: $(grep -c 'class=\"q-card\"' index.html)"; echo "hw: $(grep -c 'hwBoard' index.html)"; echo "hw3d: $(grep -c 'hw3dCanvas' index.html)"; echo "models: $(grep -c 't3partModel' index.html)"; echo "solder: $(grep -c 'hw3dSolder' index.html)"; echo "weld: $(grep -c 'hw3dWeld' index.html)"; echo "exe: $(wc -c < desktop/cppstar.exe)"; date -u; } > deploy-status.txt
           git add deploy-status.txt
           git commit -m "记录部署状态" || echo skip
           git push || true
