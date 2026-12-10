@@ -1738,6 +1738,7 @@ body.v2.v2.dash:not(.dark) .deskbar span{color:#cdeee7!important}
   font:500 9px/1.25 var(--font-sans);color:var(--hw-ink-2,var(--hw-ink));min-width:0}
 #phw .hw-3d-item i{width:5px;height:15px;border-radius:2px;background:var(--pc);flex:0 0 auto}
 #phw .hw-3d-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#phw .hw-3d-item span small{display:block;color:var(--hw-muted);font:500 8px/1.2 var(--font-mono);margin-top:2px}
 #phw .hw-3d-item b{margin-left:auto;font:700 8px/1 var(--font-mono);color:var(--hw-muted);flex:0 0 auto}
 #phw .hw-3d-legend{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}
 #phw .hw-3d-legend span{font:600 8px/1 var(--font-mono);border:1px solid var(--hw-line);background:var(--hw-soft);border-radius:999px;padding:4px 6px;color:var(--hw-muted)}
@@ -6407,7 +6408,7 @@ cout &lt;&lt; v[0];</pre>
       <div class="hw-head-t">
         <span class="hw-eyebrow">HARDWARE STUDIO · C++</span>
         <h2>硬件工坊 <em>LAB</em></h2>
-        <p>拖元件、连引脚、画电路板，再配外壳和 LED 屏幕；最后直接生成能烧录的 C++。</p>
+        <p>拖元件、连引脚、画 PCB 走线，再配 3D 模型、焊点和外壳；最后生成能烧录的 C++。</p>
       </div>
       <div class="hw-actions">
         <button type="button" data-hw="demo">示例板</button>
@@ -6519,7 +6520,9 @@ cout &lt;&lt; v[0];</pre>
             <button type="button" data-hw3v="side">侧视</button>
             <button type="button" data-hw3v="top">顶视</button>
           </div>
-          <label class="hw-3d-check"><input type="checkbox" id="hw3dCase" checked>外壳</label>
+          <label class="hw-3d-check"><input type="checkbox" id="hw3dCase">外壳</label>
+          <label class="hw-3d-check"><input type="checkbox" id="hw3dTraces" checked>走线</label>
+          <label class="hw-3d-check"><input type="checkbox" id="hw3dSolder" checked>焊点</label>
           <label class="hw-3d-check"><input type="checkbox" id="hw3dSpin">自动旋转</label>
           <span class="hw-3d-spacer"></span>
           <button type="button" id="hw3dReset">重置</button>
@@ -6531,10 +6534,10 @@ cout &lt;&lt; v[0];</pre>
       </section>
       <aside class="hw-3d-side">
         <h3>3D 硬件预览 <em>REAL TIME</em></h3>
-        <p>把电路设计、元件高度和外壳配置实时拼成 3D。拖动看结构，导出 OBJ 可以继续在 Blender、Fusion 或切片软件里做外壳。</p>
+        <p>电路、铜走线、焊点、元件模型和外壳实时拼成 3D。每个元件按类型生成独立模型，拖动能看结构，导出 OBJ 可继续在 Blender、Fusion 或切片软件里加工。</p>
         <div class="hw-3d-stats" id="hw3dStats"></div>
         <div class="hw-3d-field"><span>爆炸视图</span><input type="range" id="hw3dExplode" min="0" max="100" value="0"><b id="hw3dExplodeV">0%</b></div>
-        <div class="hw-3d-legend"><span>PCB</span><span>元件</span><span>铜柱</span><span>外壳</span><span>屏幕</span></div>
+        <div class="hw-3d-legend"><span>PCB</span><span>走线</span><span>焊点</span><span>元件模型</span><span>外壳</span></div>
         <div class="hw-3d-list" id="hw3dList"></div>
         <p class="hw-3d-tip">3D 坐标按毫米生成：板子 X/Y 对应宽度和高度，元件高度按类型估算。外壳开启时是半透明剖视，方便检查干涉。</p>
       </aside>
@@ -13428,8 +13431,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   /* ---------- 3D 硬件预览 ---------- */
   var T3 = {
     canvas:null, ctx:null, stage:null, w:0, h:0, cx:0, cy:0, dpr:1,
-    yaw:-0.62, pitch:0.38, zoom:1, dist:190, focal:920,
-    auto:false, caseOn:true, explode:0, drag:null, raf:0, timer:0, ready:false
+    yaw:-0.58, pitch:0.46, zoom:1.16, dist:190, focal:920,
+    auto:false, caseOn:false, traces:true, solder:true, explode:0, drag:null, raf:0, timer:0, ready:false, viewed:false, record:false, recordFaces:[], group:'HARDWARE'
   };
 
   function t3hex(hex){
@@ -13459,12 +13462,13 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var z1=px*sy + pz*cy;
     var cp=Math.cos(T3.pitch), sp=Math.sin(T3.pitch);
     var y1=py*cp - z1*sp;
-    var z2=py*sp + z1*cp + T3.dist;
+    var z2=-py*sp + z1*cp + T3.dist;
     var s=T3.focal*T3.zoom/Math.max(24,z2);
     return { x:T3.cx + x1*s, y:T3.cy - (y1-7)*s, z:z2, s:s };
   }
   function t3quad(list, pts, color, opts){
     if (!pts || pts.length < 3) return;
+    if (T3.record) T3.recordFaces.push({pts:pts.map(function(p){ return Array.isArray(p)?p.slice():[p.x,p.y,p.z]; }),group:T3.group||'HARDWARE'});
     var q=pts.map(t3point), d=0;
     for (var i=0;i<q.length;i++) d += q[i].z;
     list.push({ pts:q, color:color, depth:d/q.length, alpha:(opts&&opts.alpha!=null)?opts.alpha:1,
@@ -13506,18 +13510,652 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       ctx.globalAlpha=1;
     }
   }
-  function t3partHeight(p){
-    var base = {mcu:7, chip:5, sbc:8, display:5, sensor:7, power:9, comm:6, actuator:8, input:5, mem:7, passive:4, connector:6, case:0};
-    var h=base[p.cat] != null ? base[p.cat] : 6;
-    if (/LiPo|电池|电池组/.test(p.name || '')) h=12;
-    if (/喇叭|扬声器|电机|舵机/.test(p.name || '')) h=10;
-    if (/DDR|内存|SSD|HDD|eMMC/.test(p.name || '')) h=8;
-    return Math.max(3, h);
+  function t3fam(p){
+    var c=p.cat||'', n=String(p.badge||'')+' '+String(p.name||'');
+    if (c==='display') return 'display';
+    if (c==='mem') return 'mem';
+    if (c==='sensor') return 'sensor';
+    if (c==='power') return 'power';
+    if (c==='comm') return 'comm';
+    if (c==='actuator') return 'actuator';
+    if (c==='input') return 'input';
+    if (c==='passive') return 'passive';
+    if (c==='connector') return 'connector';
+    if (c==='case') return 'case';
+    if (c==='mcu') return 'mcu';
+    if (c==='sbc') return 'sbc';
+    if (c==='chip') return 'chip';
+    return 'module';
   }
+  function t3modelLabel(p){
+    return ({mcu:'主控板',sbc:'单板机',chip:'芯片',display:'屏幕',sensor:'传感器',
+      power:'电源',comm:'通信',actuator:'执行器',input:'输入',passive:'分立元件',
+      connector:'连接器',case:'结构件',mem:'存储',module:'模块'})[t3fam(p)]||'模块';
+  }
+  function t3modelHeight(p){
+    var f=t3fam(p), n=String(p.badge||'')+' '+String(p.name||'');
+    var h={mcu:6.4,sbc:8,chip:2.8,display:4.2,sensor:4.4,power:9,comm:4.6,
+      actuator:8,input:4.2,passive:2.6,connector:3.2,case:7,mem:3.4,module:4}[f]||4.2;
+    if (f==='mcu') h=/UNO|MEGA|NANO|STC89|Blue Pill|Black Pill/i.test(n)?6.8:5.4;
+    if (f==='display') h=/LCD|HDMI|TFT/i.test(n)?6.2:/MATRIX|SEG/i.test(n)?4.4:3.6;
+    if (f==='sensor') h=/HC-SR04|MQ-|PIR|CAM|AS608|DHT/i.test(n)?5.4:3.2;
+    if (f==='power') h=/18650|LiPo|9V|SOLAR|HOLDER/i.test(n)?8:/RELAY|LM2596|MT3608/i.test(n)?5.2:3.5;
+    if (f==='actuator') h=/SG90|MG996|STEP|DCM|FAN|PUMP/i.test(n)?10:/A4988|L298N/i.test(n)?3.2:5.8;
+    if (f==='mem') h=/DDR|LPDDR|EMMC|HDD|NVME/i.test(n)?3.6:2.4;
+    if (f==='chip') h=/CPU|GPU|SOC|FPGA|Jetson/i.test(n)?3.4:2.2;
+    if (f==='connector') h=/HDR|RJ45|USBC|MICRO|SCREW/i.test(n)?3.4:2.4;
+    if (f==='case') h=/STAND|SCREW/i.test(n)?7:/HEATSINK/i.test(n)?5:2.8;
+    return h;
+  }
+  function t3partHeight(p){ return t3modelHeight(p); }
+  function t3pcbColor(p){
+    var n=String(p.name||'')+' '+String(p.badge||''), c=p.cat||'';
+    if (c==='display') return '#0b1220';
+    if (c==='mem') return '#14532d';
+    if (c==='power') return /SOLAR/i.test(n)?'#0b1f33':'#14532d';
+    if (c==='comm') return '#1e3a8a';
+    if (c==='sensor') return /HC-SR04|RC522|PIR|MQ-|DHT|AS608/i.test(n)?'#1d4ed8':'#14532d';
+    if (c==='mcu') return /UNO|MEGA|NANO|Blue Pill|Black Pill|STM32/i.test(n)?'#1e3a8a':'#14532d';
+    if (c==='sbc') return /Pi|Orange|Banana/i.test(n)?'#14532d':'#1e3a8a';
+    if (c==='chip') return '#14532d';
+    if (c==='actuator') return '#1e40af';
+    if (c==='input') return '#1f2937';
+    if (c==='passive') return '#92400e';
+    if (c==='connector') return '#111827';
+    return '#14532d';
+  }
+  function t3addCyl(list,cx,y0,cz,r,h,color,opts){
+    opts=opts||{}; var seg=Math.max(6,opts.seg||10), top=y0+h;
+    var ring=[], ringT=[];
+    for (var i=0;i<seg;i++){
+      var a=i/seg*Math.PI*2, x=cx+Math.cos(a)*r, z=cz+Math.sin(a)*r;
+      ring.push([x,y0,z]); ringT.push([x,top,z]);
+    }
+    for (var j=0;j<seg;j++){
+      var k=(j+1)%seg;
+      t3quad(list,[ring[j],ring[k],ringT[k],ringT[j]],opts.side||t3shade(color,-.16),{alpha:opts.alpha,edge:opts.edge||'rgba(2,12,9,.3)',line:opts.line||.4});
+    }
+    t3quad(list,ringT,opts.top||t3shade(color,.28),{alpha:opts.alpha,edge:opts.edge||'rgba(2,12,9,.3)',line:opts.line||.4,glow:!!opts.glow});
+    if (opts.bottom) t3quad(list,ring.slice().reverse(),t3shade(color,-.3),{alpha:opts.alpha,edge:opts.edge,line:.3});
+  }
+  function t3addCylX(list,cx,cy,cz,r,len,color,opts){
+    opts=opts||{}; var seg=Math.max(6,opts.seg||10), x0=cx-len/2, x1=cx+len/2;
+    var r0=[], r1=[];
+    for (var i=0;i<seg;i++){
+      var a=i/seg*Math.PI*2, y=cy+Math.cos(a)*r, z=cz+Math.sin(a)*r;
+      r0.push([x0,y,z]); r1.push([x1,y,z]);
+    }
+    for (var j=0;j<seg;j++){
+      var k=(j+1)%seg;
+      t3quad(list,[r0[j],r1[j],r1[k],r0[k]],opts.side||t3shade(color,-.14),{alpha:opts.alpha,edge:opts.edge||'rgba(2,12,9,.3)',line:opts.line||.4});
+    }
+    t3quad(list,r0.slice().reverse(),t3shade(color,-.22),{alpha:opts.alpha,edge:opts.edge,line:.3});
+    t3quad(list,r1,opts.top||t3shade(color,.2),{alpha:opts.alpha,edge:opts.edge,line:.3});
+  }
+  function t3addDome(list,cx,y0,cz,r,h,color,opts){
+    opts=opts||{}; var seg=Math.max(8,opts.seg||12), rings=4, prev=null;
+    for (var k=0;k<=rings;k++){
+      var f=k/rings, yy=y0+h*f, rr=r*Math.cos(f*Math.PI/2);
+      var ring=[];
+      for (var i=0;i<seg;i++){ var a=i/seg*Math.PI*2; ring.push([cx+Math.cos(a)*rr,yy,cz+Math.sin(a)*rr]); }
+      if (prev){ for (var j=0;j<seg;j++){ var n=(j+1)%seg; t3quad(list,[prev[j],prev[n],ring[n],ring[j]],t3shade(color,.08-f*.12),{alpha:opts.alpha||.86,edge:opts.edge||'rgba(0,0,0,.18)',line:.3,glow:!!opts.glow}); } }
+      prev=ring;
+    }
+    if (prev) t3quad(list,prev,opts.top||t3shade(color,.45),{alpha:opts.alpha||.9,edge:opts.edge,line:.3,glow:!!opts.glow});
+  }
+  function t3addChip(list,cx,y0,cz,w,h,d,color,opts){
+    opts=opts||{}; var c=color||'#111827';
+    t3box(list,cx,y0,cz,w,h,d,c,{top:opts.top||t3shade(c,.13),edge:opts.edge||'rgba(0,0,0,.35)',line:.4});
+    var pc='#c9a227', n=Math.min(7,Math.max(2,opts.pins||4));
+    for (var i=0;i<n;i++){
+      var f=(i+.5)/n-.5;
+      t3box(list,cx+f*w*.8,y0,cz-d/2-.2,.34,.35,.42,pc,{edge:'#6b4a10',line:.25});
+      t3box(list,cx+f*w*.8,y0,cz+d/2+.2,.34,.35,.42,pc,{edge:'#6b4a10',line:.25});
+      t3box(list,cx-w/2-.2,y0,cz+f*d*.8,.42,.35,.34,pc,{edge:'#6b4a10',line:.25});
+      t3box(list,cx+w/2+.2,y0,cz+f*d*.8,.42,.35,.34,pc,{edge:'#6b4a10',line:.25});
+    }
+    t3box(list,cx-w/2+.7,y0+h,cz-d/2+.7,.55,.12,.55,'#d1d5db',{edge:'#6b7280',line:.2});
+  }
+  function t3addHeader(list,cx,y0,cz,length,d,count,axis,color){
+    var horiz=axis!=='z', n=Math.min(20,Math.max(2,count||4));
+    var stripColor=color||'#111827';
+    if (horiz) t3box(list,cx,y0,cz,length,1.2,d,stripColor,{top:'#1f2937',edge:'#030712',line:.3});
+    else t3box(list,cx,y0,cz,d,1.2,length,stripColor,{top:'#1f2937',edge:'#030712',line:.3});
+    for (var i=0;i<n;i++){
+      var f=(i+.5)/n-.5;
+      if (horiz) t3box(list,cx+f*length*.9,y0+1.2,cz,.38,1.15,.38,'#d4a72c',{top:'#f3d27a',edge:'#71500d',line:.22});
+      else t3box(list,cx,y0+1.2,cz+f*length*.9,.38,1.15,.38,'#d4a72c',{top:'#f3d27a',edge:'#71500d',line:.22});
+    }
+  }
+  function t3addSolder(list,x,y,z,r){
+    t3addCyl(list,x,y,z,Math.max(.24,r||.46),.2,'#94a3b8',{seg:8,top:'#dbe3ea',edge:'#475569',line:.22});
+  }
+  function t3addScrew(list,cx,y0,cz,r,h){
+    t3addCyl(list,cx,y0,cz,r,h,'#9ca3af',{seg:9,top:'#e5e7eb',edge:'#4b5563',line:.3});
+    t3box(list,cx-r*.55,y0+h,cz-r*.12,r*1.1,.12,r*.24,'#374151',{edge:'#111827',line:.2});
+  }
+  function t3addPanel(list,cx,y0,cz,w,d,color){
+    t3box(list,cx,y0,cz,w,.55,d,color,{top:t3shade(color,.2),edge:t3shade(color,-.38),line:.35});
+  }
+
+  function t3partModel(list,p,px,ex,pz,idx){
+    var f=t3fam(p), n=String(p.badge||'')+' '+String(p.name||'');
+    var w=Math.max(2.6,p.w/7), d=Math.max(2.6,p.h/7), h=t3modelHeight(p);
+    var y=ex, t=y+0.65, pcb=t3pcbColor(p), body=(p.color||'#0f766e'), accent=body;
+    var silver='#cbd5e1', dark='#0b1220', gold='#d4a72c', black='#111827', white='#e5e7eb';
+
+    if (f==='mcu'){
+      t3addPanel(list,px,y,pz,w,d,pcb);
+      var shieldColor=/ESP32|ESP8266|Pico|RP2040/i.test(n)?'#b8c6c4':/UNO|MEGA|NANO/i.test(n)?'#2563eb':'#1f2937';
+      var shieldW=w*.48, shieldD=d*.5;
+      t3box(list,px,y+.65,pz,w*.99,.18,d*.99,'#0b3b2a',{edge:'#052e16',line:.3});
+      t3box(list,px-w*.06,t, pz, shieldW, 2.15, shieldD, shieldColor,{top:t3shade(shieldColor,.18),edge:t3shade(shieldColor,-.35),line:.45});
+      t3box(list,px-w*.06,t+2.16,pz,shieldW*.86,.06,shieldD*.82,'#8fa6a3',{line:.15});
+      t3addChip(list,px-w*.06,t+2.15,pz,w*.19,.55,d*.16,'#101820',{pins:3});
+      for (var sv=0;sv<3;sv++) t3box(list,px-w*.18+sv*w*.055,t+2.7,pz+d*.08,w*.03,.08,d*.18,'#334155',{line:.1});
+      var usbX=px-w/2+1.45;
+      t3box(list,usbX,t,pz,2.7,1.7,d*.31,silver,{top:'#e2e8f0',edge:'#475569',line:.35});
+      t3box(list,usbX-1.35,t+.35,pz,1.2,.65,d*.16,dark,{edge:'#020617',line:.2});
+      t3addHeader(list,px,y+.7,pz-d*.39,w*.82,1.3,10,'x',black);
+      t3addHeader(list,px,y+.7,pz+d*.39,w*.82,1.3,10,'x',black);
+      if (/ESP32|ESP8266/i.test(n)){
+        for (var ai=0;ai<4;ai++) t3box(list,px+w*.33-ai*w*.045,t+2.35,pz-d*.46,w*.035,.22,.9,'#0f172a',{top:'#f3d27a',edge:'#71500d',line:.18});
+        t3box(list,px+w*.18,t+1.25,pz+w*.0,w*.06,.5,.5,'#0f172a',{edge:'#020617',line:.2});
+        t3box(list,px-w*.28,t+1.7,pz+d*.34,1.9,.55,.9,'#e5e7eb',{top:'#f8fafc',edge:'#64748b',line:.2});
+      } else if (/UNO|MEGA/i.test(n)){
+        t3addCyl(list,px-w*.42,t+.2,pz-d*.38,1.5,2.4,'#111827',{seg:9,top:'#374151'});
+        t3addCyl(list,px-w*.42,t+2.6,pz-d*.38,.6,.9,'#9ca3af',{seg:8,top:'#e5e7eb'});
+        t3addChip(list,px+w*.05,y+.7,pz,w*.16,.55,d*.2,'#101820',{pins:7});
+      } else if (/TINY/i.test(n)){
+        t3addChip(list,px,y+.7,pz,w*.32,.7,d*.3,'#101820',{pins:4});
+      } else if (/STC89/i.test(n)){
+        t3addChip(list,px,y+.7,pz,w*.34,.8,d*.28,'#101820',{pins:7});
+      }
+      t3box(list,px+w*.36,t+1.7,pz+d*.2,.45,.45,.45,'#ef4444',{top:'#fca5a5',edge:'#7f1d1d',line:.2,glow:true});
+    } else if (f==='sbc'){
+      t3addPanel(list,px,y,pz,w,d,pcb);
+      var cpuW=w*.27;
+      t3box(list,px-w*.08,t,pz,cpuW,1.0,d*.3,'#9ca3af',{top:'#e5e7eb',edge:'#475569',line:.35});
+      for (var fi=0;fi<5;fi++) t3box(list,px-w*.08-cpuW*.36+fi*cpuW*.18,t+1.0,pz,cpuW*.06,.85,d*.28,silver,{edge:'#64748b',line:.25});
+      var portX=px+w/2-1.2;
+      t3box(list,portX,t,pz-d*.26,2.4,1.7,d*.18,silver,{top:'#e2e8f0',edge:'#475569',line:.3});
+      t3box(list,portX,t+.15,pz+d*.08,2.4,1.4,d*.16,silver,{top:'#e2e8f0',edge:'#475569',line:.3});
+      t3box(list,px-w*.18,t,pz+d/2-1.0,3.2,1.35,2.1,silver,{top:'#e2e8f0',edge:'#475569',line:.3});
+      t3addHeader(list,px,y+.65,pz+d*.4,w*.8,1.2,20,'x',black);
+      t3addChip(list,px-w*.27,t,pz,w*.12,.55,d*.18,'#101820',{pins:2});
+    } else if (f==='chip'){
+      if (/ADS1115|MCP4725/i.test(n)){
+        t3addPanel(list,px,y,pz,w,d,'#1e3a8a');
+        t3addChip(list,px-w*.12,y+.55,pz,w*.24,.65,d*.25,'#101820',{pins:4});
+        t3box(list,px+w*.27,y+.55,pz,2.8,1.5,3.6,'#15803d',{top:'#22c55e',edge:'#14532d',line:.3});
+        for (var ti=0;ti<3;ti++) t3addScrew(list,px+w*.18+ti*1.0,y+2.05,pz,.38,.25);
+        t3addHeader(list,px,y+.7,pz-d*.44,w*.65,1.2,4,'x',black);
+      } else {
+        t3addPanel(list,px,y,pz,w,d,'#14532d');
+        var chipW=w*.42, chipD=d*.4;
+        t3addChip(list,px,t+.05,pz,chipW,/CPU|GPU|SOC/i.test(n)?1.2:.75,chipD,'#101820',{pins:6});
+        if (/CPU|GPU|SOC/i.test(n)){
+          t3box(list,px,t+.05,pz,chipW*.7,.18,chipD*.7,'#9ca3af',{top:'#e5e7eb',edge:'#475569',line:.3});
+          for (var bi=0;bi<5;bi++) for (var bj=0;bj<5;bj++) t3box(list,px-chipW*.38+bi*chipW*.19,t-.1,pz-chipD*.38+bj*chipD*.19,.45,.2,.45,gold,{edge:'#71500d',line:.15});
+        } else {
+          for (var pi=0;pi<8;pi++){ t3box(list,px-chipW*.44+pi*chipW*.11,y+.15,pz-chipD/2-.22,.4,.5,.45,gold,{line:.15}); t3box(list,px-chipW*.44+pi*chipW*.11,y+.15,pz+chipD/2+.22,.4,.5,.45,gold,{line:.15}); }
+          t3box(list,px-chipW/2+.9,t+.15,pz-chipD/2+.8,.55,.15,.55,gold,{edge:'#71500d',line:.2});
+        }
+      }
+    } else if (f==='mem'){
+      t3addPanel(list,px,y,pz,w*.94,d*.94,pcb);
+      if (/DDR|LPDDR/i.test(n)){
+        t3box(list,px,y+.65,pz,w*.78,.35,d*.55,'#166534',{top:'#22c55e',edge:'#14532d',line:.3});
+        for (var di=0;di<4;di++) t3addChip(list,px-w*.28+di*w*.19,y+1.0,pz,w*.13,.45,d*.25,'#101820',{pins:2});
+        for (var de=0;de<9;de++) t3box(list,px-w*.36+de*w*.09,y+.65,pz+d*.38,.34,.18,.5,gold,{line:.1});
+        t3box(list,px+w*.38,y+.65,pz,1.2,1.8,d*.55,silver,{edge:'#475569',line:.25});
+      } else if (/SDMOD|SD/i.test(n)){
+        t3addPanel(list,px,y,pz,w*.9,d*.9,'#1d4ed8');
+        t3box(list,px-w*.12,y+.55,pz,w*.4,1.1,d*.55,silver,{top:'#e2e8f0',edge:'#475569',line:.3});
+        t3box(list,px+w*.28,y+.55,pz,w*.25,1.3,d*.3,'#0f172a',{top:'#1f2937',edge:'#020617',line:.3});
+        t3box(list,px-w*.2,y+.55,pz+d*.38,w*.34,.25,.7,gold,{edge:'#71500d',line:.2});
+        t3addHeader(list,px,y+.7,pz-d*.42,w*.55,1.1,4,'x',black);
+      } else if (/NVME/i.test(n)){
+        t3addPanel(list,px,y,pz,w*.95,d*.9,'#14532d');
+        for (var ni=0;ni<3;ni++) t3addChip(list,px-w*.2+ni*w*.2,y+.6,pz,w*.13,.45,d*.35,'#101820',{pins:2});
+        t3box(list,px-w*.42,y+.55,pz,w*.15,1.2,d*.55,gold,{top:'#f3d27a',edge:'#71500d',line:.2});
+        t3addScrew(list,px+w*.38,y+.6,pz,.42,.25);
+      } else if (/HDD/i.test(n)){
+        t3box(list,px,y+.55,pz,w*.8,3.0,d*.72,silver,{top:'#e5e7eb',edge:'#64748b',line:.35});
+        t3box(list,px-w*.2,y+3.6,pz,w*.45,.12,d*.5,'#f8fafc',{edge:'#94a3b8',line:.2});
+        t3box(list,px+w*.3,y+.65,pz,w*.2,1.0,d*.3,'#111827',{edge:'#020617',line:.25});
+      } else {
+        t3addChip(list,px,y+.65,pz,w*.36,.65,d*.28,'#101820',{pins:4});
+        t3addHeader(list,px,y+.65,pz-d*.42,w*.55,1.1,4,'x',black);
+        t3addCyl(list,px+w*.25,y+.65,pz,.55,.45,'#cbd5e1',{seg:8,top:'#f1f5f9'});
+      }
+
+    } else if (f==='display'){
+      var glass=w*.82, gd=d*.7;
+      t3addPanel(list,px,y,pz,w*.96,d*.96,dark);
+      var big=/LCD|HDMI|TFT/i.test(n), bezelH=big?2.4:1.35;
+      t3box(list,px,y+.65,pz,w*.9,bezelH,d*.82,'#020617',{top:'#111827',edge:'#020617',line:.35});
+      t3box(list,px,y+.75+bezelH,pz,glass,.45,gd,'#020617',{top:'#0b1220',edge:'#020617',line:.3});
+      var active=/OLED/i.test(n)?'#082f49':/LCD/i.test(n)?'#052e16':/EINK/i.test(n)?'#e7e5e4':/SEG/i.test(n)?'#1c1917':/MATRIX/i.test(n)?'#042f2e':'#0b1e4a';
+      var ay=y+1.22+bezelH;
+      t3box(list,px,ay,pz,glass*.86,.12,gd*.74,active,{top:active,edge:t3shade(active,-.3),line:.35,glow:/OLED/i.test(n)});
+      if (/OLED/i.test(n)){
+        for (var orow=0;orow<4;orow++) for (var ocol=0;ocol<9;ocol++) t3box(list,px-glass*.34+ocol*glass*.082,ay+.13,pz-gd*.24+orow*gd*.15,glass*.045,.06,gd*.055,orow===1&&ocol>2?'#e0f2fe':'#0ea5e9',{line:.08,glow:true});
+      } else if (/LCD/i.test(n)){
+        for (var lr=0;lr<2;lr++) for (var lc=0;lc<12;lc++) t3box(list,px-glass*.38+lc*glass*.069,ay+.13,pz-gd*.18+lr*gd*.2,glass*.042,.06,gd*.09,'#14532d',{line:.08});
+      } else if (/MATRIX/i.test(n)){
+        for (var mr=0;mr<8;mr++) for (var mc=0;mc<8;mc++) t3box(list,px-glass*.36+mc*glass*.1,ay+.13,pz-gd*.32+mr*gd*.09,glass*.045,.08,gd*.045,(mr+mc)%3===0?'#5eead4':'#0f766e',{line:.08,glow:(mr+mc)%3===0});
+      } else if (/SEG/i.test(n)){
+        for (var si=0;si<4;si++) t3box(list,px-glass*.34+si*glass*.22,ay+.13,pz,glass*.12,.08,gd*.42,'#f59e0b',{edge:'#92400e',line:.2,glow:true});
+      } else if (big){
+        t3box(list,px,ay+.1,pz,glass*.9,.3,gd*.84,'#1e3a8a',{top:'#60a5fa',edge:'#1e40af',line:.35});
+        t3quad(list,[[px-glass*.4,ay+.42,pz-gd*.37],[px+glass*.4,ay+.42,pz-gd*.37],[px+glass*.4,ay+.42,pz+gd*.37],[px-glass*.4,ay+.42,pz+gd*.37]],'rgba(191,219,254,.12)',{edge:'rgba(191,219,254,.35)',line:.4});
+      }
+      t3quad(list,[[px-glass*.42,ay+.2,pz-gd*.36],[px-glass*.03,ay+.2,pz-gd*.36],[px+glass*.18,ay+.2,pz+gd*.36],[px-glass*.22,ay+.2,pz+gd*.36]],'rgba(255,255,255,.07)',{edge:'rgba(255,255,255,.16)',line:.4});
+      t3box(list,px,y+.65,pz+gd/2+1.6,w*.34,.28,1.4,gold,{top:'#f3d27a',edge:'#71500d',line:.25});
+      t3addHeader(list,px,y+.7,pz-d*.47,w*.55,1.15,4,'x',black);
+      t3addScrew(list,px-w*.38,y+.85,pz-d*.38,.4,.25); t3addScrew(list,px+w*.38,y+.85,pz-d*.38,.4,.25);
+      t3addScrew(list,px-w*.38,y+.85,pz+d*.38,.4,.25); t3addScrew(list,px+w*.38,y+.85,pz+d*.38,.4,.25);
+    } else if (f==='sensor'){
+      t3addPanel(list,px,y,pz,w*.92,d*.92,pcb);
+      t3addHeader(list,px-w*.44,y+.55,pz,w*.56,1.1,3,'z',black);
+      if (/DHT/i.test(n)){
+        t3box(list,px,y+.6,pz,w*.5,4.1,d*.54,'#e5e7eb',{top:'#f8fafc',edge:'#94a3b8',line:.3});
+        for (var dhi=0;dhi<4;dhi++) t3box(list,px-w*.13+dhi*w*.085,y+1.0,pz+d*.03,w*.035,2.8,.12,'#334155',{line:.15});
+        for (var dht=0;dht<5;dht++) t3box(list,px,y+4.72,pz-d*.18+dht*d*.09,w*.32,.06,.035,'#334155',{line:.1});
+      } else if (/BMP|BME/i.test(n)){
+        t3box(list,px,y+.7,pz,w*.45,1.1,d*.4,'#cbd5e1',{top:'#f1f5f9',edge:'#64748b',line:.3});
+        t3addCyl(list,px,y+1.8,pz,.42,.15,'#111827',{seg:8});
+      } else if (/MPU|MAX30102/i.test(n)){
+        t3addChip(list,px,y+.65,pz,w*.32,.55,d*.26,'#101820',{pins:4});
+      } else if (/HC-SR04/i.test(n)){
+        t3addCyl(list,px-w*.23,y+.6,pz,2.0,3.6,silver,{seg:12,top:'#f1f5f9',edge:'#64748b',line:.35});
+        t3addCyl(list,px+w*.23,y+.6,pz,2.0,3.6,silver,{seg:12,top:'#f1f5f9',edge:'#64748b',line:.35});
+        t3addCyl(list,px-w*.23,y+4.2,pz,1.4,.2,'#334155',{seg:12,top:'#64748b'});
+        t3addCyl(list,px+w*.23,y+4.2,pz,1.4,.2,'#334155',{seg:12,top:'#64748b'});
+        t3box(list,px,y+.6,pz,w*.28,.9,d*.18,'#1e3a8a',{edge:'#1e40af',line:.25});
+      } else if (/CAM/i.test(n)){
+        t3addCyl(list,px,y+.6,pz,2.2,2.6,black,{seg:14,top:'#1f2937',edge:'#020617',line:.3});
+        t3addCyl(list,px,y+3.2,pz,1.55,.7,'#0f172a',{seg:14,top:'#38bdf8',edge:'#020617',line:.25,glow:true});
+        t3box(list,px,y+.6,pz+d*.3,w*.55,.35,1.2,gold,{edge:'#71500d',line:.2});
+      } else if (/MQ-/i.test(n)){
+        t3addCyl(list,px,y+.6,pz,w*.24,3.4,silver,{seg:14,top:'#e5e7eb',edge:'#64748b',line:.3});
+        for (var mi=0;mi<7;mi++) t3box(list,px-w*.17+mi*w*.056,y+2.0,pz+w*.22,w*.018,1.0,.12,'#475569',{line:.1});
+        t3addCyl(list,px,y+4.0,pz,w*.18,.16,'#334155',{seg:12,top:'#0f172a'});
+      } else if (/PIR/i.test(n)){
+        t3addDome(list,px,y+.6,pz,w*.3,3.3,'#f8fafc',{seg:14,top:'#ffffff',glow:true});
+        t3box(list,px,y+.6,pz+d*.28,w*.6,.45,.9,'#14532d',{edge:'#052e16',line:.25});
+      } else if (/RC522/i.test(n)){
+        t3box(list,px,y+.6,pz,w*.66,.18,d*.6,'#b45309',{top:'#f59e0b',edge:'#78350f',line:.3});
+        t3addChip(list,px+w*.2,y+.65,pz,w*.18,.5,d*.16,'#101820',{pins:4});
+        for (var ri=0;ri<3;ri++) t3box(list,px-w*.28+ri*w*.08,y+.8,pz-d*.35,w*.035,.3,d*.6,gold,{line:.12});
+      } else if (/AS608/i.test(n)){
+        t3addCyl(list,px,y+.6,pz,1.8,1.9,black,{seg:12,top:'#1f2937',edge:'#020617',line:.3});
+        t3addCyl(list,px,y+2.5,pz,1.15,.5,'#0f172a',{seg:12,top:'#38bdf8',edge:'#020617',line:.25,glow:true});
+        t3box(list,px,y+.55,pz+d*.3,w*.68,.35,1.1,gold,{edge:'#71500d',line:.2});
+      } else if (/LDR|TOUCH|VIB|A3144/i.test(n)){
+        t3addCyl(list,px,y+.55,pz,w*.22,1.2,'#e5e7eb',{seg:12,top:/LDR/i.test(n)?'#fbbf24':'#cbd5e1',edge:'#64748b',line:.3,glow:/LDR/i.test(n)});
+        t3addCyl(list,px-w*.14,y+.55,pz,1.0,.18,'#cbd5e1',{seg:8});
+      } else if (/SOIL|RAIN/i.test(n)){
+        t3box(list,px,y+.55,pz,w*.32,.5,d*.65,'#1e40af',{top:'#3b82f6',edge:'#1e3a8a',line:.3});
+        t3box(list,px-w*.3,y+.55,pz,w*.18,.15,d*.55,gold,{top:'#f3d27a',edge:'#71500d',line:.2});
+        t3box(list,px+w*.3,y+.55,pz,w*.18,.15,d*.55,gold,{top:'#f3d27a',edge:'#71500d',line:.2});
+      } else {
+        t3addChip(list,px,y+.65,pz,w*.3,.55,d*.22,'#101820',{pins:4});
+        t3addCyl(list,px+w*.2,y+.65,pz,.9,.8,'#cbd5e1',{seg:9,top:'#f1f5f9',edge:'#64748b',line:.25});
+      }
+    } else if (f==='power'){
+      if (/18650|HOLDER/i.test(n)){
+        t3addCylX(list,px,y+2.1,pz,w*.38,Math.min(w*.8,15),'#1d4ed8',{seg:14,top:'#3b82f6',edge:'#1e3a8a',line:.3});
+        t3addCylX(list,px-w*.35,y+2.1,pz,w*.38,.45,silver,{seg:12,top:'#f1f5f9',edge:'#64748b',line:.3});
+        t3addCylX(list,px+w*.35,y+2.1,pz,w*.38,.45,silver,{seg:12,top:'#f1f5f9',edge:'#64748b',line:.3});
+        if (/HOLDER/i.test(n)) t3box(list,px,y+.6,pz,w*.72,.6,d*.55,black,{edge:'#020617',line:.3});
+      } else if (/LiPo/i.test(n)){
+        t3box(list,px,y+.7,pz,w*.72,4.2,d*.7,'#cbd5e1',{top:'#e5e7eb',edge:'#64748b',line:.35});
+        t3box(list,px-w*.34,y+.8,pz,w*.04,4.0,d*.72,'#e2e8f0',{edge:'#94a3b8',line:.2});
+        t3box(list,px+w*.34,y+.8,pz,w*.04,4.0,d*.72,'#e2e8f0',{edge:'#94a3b8',line:.2});
+        t3box(list,px-w*.1,y+1.1,pz-w*.35,w*.4,2.2,.08,'#2563eb',{edge:'#1e3a8a',line:.2});
+        t3box(list,px,y+4.92,pz,w*.5,.08,d*.37,'#2563eb',{edge:'#1e3a8a',line:.2});
+        t3box(list,px,y+4.72,pz,w*.32,.1,d*.18,'#f8fafc',{edge:'#94a3b8',line:.2});
+        t3box(list,px-w*.25,y+4.2,pz+d*.34,.45,.55,.55,'#ef4444',{edge:'#7f1d1d',line:.2});
+        t3box(list,px+w*.02,y+4.2,pz+d*.34,.45,.55,.55,'#111827',{edge:'#020617',line:.2});
+        t3box(list,px+w*.28,y+.7,pz+d*.3,.9,.55,1.3,silver,{edge:'#475569',line:.2});
+      } else if (/9V/i.test(n)){
+        t3box(list,px,y+.6,pz,w*.5,4.2,d*.5,'#111827',{top:'#1f2937',edge:'#020617',line:.3});
+        t3box(list,px,y+4.8,pz,1.2,.35,1.2,silver,{top:'#e5e7eb',edge:'#475569',line:.2});
+      } else if (/SOLAR/i.test(n)){
+        t3box(list,px,y+.55,pz,w*.8,.55,d*.72,'#0f172a',{top:'#1e3a8a',edge:'#020617',line:.3});
+        for (var si2=0;si2<5;si2++) t3box(list,px-w*.3+si2*w*.15,y+1.05,pz,w*.02,.08,d*.64,'#60a5fa',{line:.1});
+        for (var sj=0;sj<4;sj++) t3box(list,px,y+1.05,pz-d*.27+sj*d*.18,w*.7,.08,.02,'#60a5fa',{line:.1});
+      } else if (/RELAY/i.test(n)){
+        t3addPanel(list,px,y,pz,w,d,'#14532d');
+        t3box(list,px-w*.12,y+.6,pz,w*.45,3.2,d*.46,'#1d4ed8',{top:'#3b82f6',edge:'#1e3a8a',line:.35});
+        t3box(list,px+w*.3,y+.6,pz,2.2,1.7,d*.46,'#15803d',{top:'#22c55e',edge:'#14532d',line:.3});
+        for (var rt=0;rt<3;rt++) t3addScrew(list,px+w*.22+rt*.9,y+2.3,pz,.35,.2);
+      } else if (/DCJACK/i.test(n)){
+        t3addCyl(list,px,y+.5,pz,w*.22,2.3,black,{seg:12,top:'#1f2937',edge:'#020617',line:.3});
+        t3addCyl(list,px,y+2.8,pz,w*.1,.6,silver,{seg:10,top:'#e5e7eb'});
+      } else if (/FUSE/i.test(n)){
+        t3addCylX(list,px,y+1.0,pz,.7,w*.55,'#fef3c7',{seg:10,top:'#fde68a',edge:'#92400e',line:.25});
+      } else {
+        t3addPanel(list,px,y,pz,w,d,pcb);
+        t3addHeader(list,px,y+.55,pz-d*.42,w*.55,1.1,3,'x',black);
+        t3box(list,px-w*.25,y+.6,pz,w*.25,1.2,d*.3,silver,{top:'#e2e8f0',edge:'#475569',line:.3});
+        t3addChip(list,px+w*.12,y+.6,pz,w*.22,.5,d*.2,'#101820',{pins:4});
+        if (/LM2596|MT3608/i.test(n)) t3addCyl(list,px+w*.3,y+.65,pz,1.15,1.0,'#374151',{seg:10,top:'#64748b',edge:'#111827'});
+        if (/USBC|TP4056/i.test(n)) t3box(list,px+w*.36,y+.55,pz,1.8,1.2,d*.25,silver,{top:'#e2e8f0',edge:'#475569',line:.25});
+      }
+    } else if (f==='comm'){
+      t3addPanel(list,px,y,pz,w*.94,d*.94,pcb);
+      t3addHeader(list,px,y+.55,pz-d*.43,w*.55,1.1,4,'x',black);
+      var shieldColor2=/ESP8266|NRF24|HC-|HM-10/i.test(n)?silver:'#9ca3af';
+      t3box(list,px-w*.03,y+.65,pz,w*.42,1.2,d*.32,shieldColor2,{top:t3shade(shieldColor2,.22),edge:'#475569',line:.3});
+      if (/ESP8266/i.test(n)){
+        for (var wi=0;wi<4;wi++) t3box(list,px+w*.28-wi*w*.05,y+2.0,pz-d*.38,w*.035,.22,.8,gold,{line:.12});
+      } else if (/LORA/i.test(n)){
+        t3addCyl(list,px+w*.32,y+.65,pz,1.1,1.7,gold,{seg:10,top:'#f3d27a',edge:'#71500d',line:.25});
+        for (var li=0;li<4;li++) t3box(list,px+w*.43,y+2.3+li*.2,pz,1.2,.12,1.2,silver,{line:.1});
+        t3box(list,px+w*.43,y+2.3,pz,.16,3.8,.16,silver,{line:.1});
+      } else if (/GPS/i.test(n)){
+        t3box(list,px-w*.18,y+.7,pz,w*.3,.5,d*.3,'#f8fafc',{top:'#e5e7eb',edge:'#94a3b8',line:.3});
+        t3addCyl(list,px+w*.22,y+.7,pz,1.0,1.0,silver,{seg:10,top:'#e5e7eb'});
+      } else if (/SIM800/i.test(n)){
+        t3box(list,px-w*.15,y+.65,pz,w*.28,.16,d*.25,gold,{top:'#f3d27a',edge:'#71500d',line:.2});
+        t3box(list,px+w*.2,y+.65,pz,w*.2,1.0,d*.2,silver,{line:.25});
+      } else if (/ETH/i.test(n)){
+        t3box(list,px+w*.18,y+.6,pz,3.2,2.6,d*.5,silver,{top:'#e2e8f0',edge:'#475569',line:.3});
+        t3box(list,px+w*.18,y+1.0,pz+d*.28,2.2,1.0,1.2,dark,{edge:'#020617',line:.2});
+      } else if (/CAN|RS485/i.test(n)){
+        t3box(list,px+w*.26,y+.6,pz,2.2,1.5,d*.4,'#15803d',{top:'#22c55e',edge:'#14532d',line:.3});
+        for (var ci=0;ci<2;ci++) t3addScrew(list,px+w*.22+ci*1.0,y+2.15,pz,.35,.2);
+      } else {
+        t3addChip(list,px+w*.25,y+.65,pz,w*.18,.45,d*.16,'#101820',{pins:3});
+      }
+      if (/GPS|LORA|SIM800|NRF24/i.test(n)) t3addCyl(list,px-w*.15,y+1.85,pz,.12,.8,gold,{seg:8,top:'#f3d27a'});
+    } else if (f==='actuator'){
+      if (/SG90|MG996/i.test(n)){
+        var bodyC=/MG996/i.test(n)?'#475569':'#1d4ed8';
+        t3box(list,px-w*.15,y+.6,pz,w*.48,4.6,d*.52,bodyC,{top:t3shade(bodyC,.18),edge:t3shade(bodyC,-.35),line:.35});
+        t3box(list,px-w*.15,y+.6,pz-d*.32,w*.52,.7,d*.14,bodyC,{edge:t3shade(bodyC,-.3),line:.25});
+        t3box(list,px-w*.15,y+5.2,pz,1.2,.7,1.2,'#f8fafc',{top:'#ffffff',edge:'#94a3b8',line:.25});
+        t3box(list,px-w*.15,y+5.9,pz,w*.36,.35,.7,'#e5e7eb',{edge:'#94a3b8',line:.25});
+        t3box(list,px+w*.06,y+5.9,pz,.7,.35,w*.3,'#e5e7eb',{edge:'#94a3b8',line:.25});
+        for (var sw=0;sw<3;sw++) t3box(list,px+w*.23,y+.7+sw*.4,pz+d*.2,.5,.25,.5,['#b45309','#dc2626','#f59e0b'][sw],{line:.1});
+      } else if (/STEP|DCM/i.test(n)){
+        t3addCyl(list,px,y+.6,pz,w*.22,4.4,silver,{seg:14,top:'#e5e7eb',edge:'#475569',line:.35});
+        t3addCyl(list,px,y+5.0,pz,.55,1.7,'#cbd5e1',{seg:10,top:'#f1f5f9',edge:'#64748b'});
+        for (var st=0;st<4;st++) t3box(list,px+w*.23,y+.7+st*.35,pz,1.2,.18,.5,['#dc2626','#16a34a','#2563eb','#f59e0b'][st],{line:.1});
+      } else if (/A4988|L298N/i.test(n)){
+        t3addPanel(list,px,y,pz,w,d,'#14532d');
+        t3addChip(list,px-w*.12,y+.6,pz,w*.22,.65,d*.3,'#101820',{pins:5});
+        t3box(list,px+w*.3,y+.6,pz,2.2,1.8,d*.48,'#15803d',{top:'#22c55e',edge:'#14532d',line:.3});
+        t3box(list,px-w*.34,y+.6,pz,1.2,1.4,d*.3,silver,{line:.25});
+      } else if (/FAN/i.test(n)){
+        t3addCyl(list,px,y+.5,pz,w*.32,.5,'#1f2937',{seg:16,top:'#374151',edge:'#020617',line:.3});
+        t3addCyl(list,px,y+.9,pz,w*.1,.8,'#64748b',{seg:10,top:'#cbd5e1'});
+        for (var fb=0;fb<6;fb++){
+          var ang=fb/6*Math.PI*2, x1=px+Math.cos(ang)*1.2, z1=pz+Math.sin(ang)*1.2;
+          var x2=px+Math.cos(ang+.5)*w*.28, z2=pz+Math.sin(ang+.5)*w*.28;
+          t3quad(list,[[x1,y+1.0,z1],[x2,y+1.0,z2],[x2,y+1.25,z2],[x1,y+1.25,z1]],'#94a3b8',{edge:'#475569',line:.2});
+        }
+      } else if (/BUZZ/i.test(n)){
+        t3addCyl(list,px,y+.5,pz,w*.23,2.4,black,{seg:14,top:'#1f2937',edge:'#020617',line:.3});
+        t3addCyl(list,px,y+2.9,pz,w*.1,.12,'#0f172a',{seg:10,top:'#020617'});
+      } else if (/RGB/i.test(n)){
+        t3addDome(list,px,y+.5,pz,1.1,1.8,'#e5e7eb',{seg:14,top:'#f8fafc',glow:true});
+        for (var rg=0;rg<3;rg++) t3box(list,px-.8+rg*.8,y+.1,pz,.18,1.2,.18,silver,{line:.1});
+      } else if (/PUMP/i.test(n)){
+        t3addCyl(list,px,y+.5,pz,w*.22,2.8,'#1d4ed8',{seg:12,top:'#3b82f6',edge:'#1e3a8a',line:.3});
+        t3addCyl(list,px-w*.24,y+1.2,pz,.55,1.4,silver,{seg:10,top:'#e5e7eb'});
+      } else {
+        t3addChip(list,px,y+.55,pz,w*.3,.6,d*.24,'#101820',{pins:4});
+      }
+    } else if (f==='input'){
+      if (/KEY16|KEY6/i.test(n)){
+        t3addPanel(list,px,y,pz,w,d,'#1f2937');
+        var cols=/KEY16/i.test(n)?4:3, rows=/KEY16/i.test(n)?4:2;
+        for (var kr=0;kr<rows;kr++) for (var kc=0;kc<cols;kc++){
+          t3box(list,px-w/2+(kc+.5)*w/cols,y+.55,pz-d/2+(kr+.5)*d/rows,w/cols*.55,.7,d/rows*.55,'#374151',{top:'#4b5563',edge:'#111827',line:.25});
+        }
+      } else if (/BTN|TOUCH/i.test(n)){
+        t3addPanel(list,px,y,pz,w,d,'#1f2937');
+        t3addCyl(list,px,y+.55,pz,Math.min(w,d)*.22,.85,'#111827',{seg:12,top:'#ef4444',edge:'#7f1d1d',line:.25,glow:/TOUCH/i.test(n)});
+        for (var bl=0;bl<4;bl++) t3box(list,px-w*.32+bl*w*.21,y+.1,pz+d*.32,.22,1.1,.22,silver,{line:.1});
+      } else if (/JOY/i.test(n)){
+        t3addPanel(list,px,y,pz,w,d,'#1f2937');
+        t3addCyl(list,px,y+.55,pz,1.4,.9,'#111827',{seg:12,top:'#374151'});
+        t3addCyl(list,px,y+1.45,pz,.55,1.2,'#64748b',{seg:10,top:'#cbd5e1'});
+        t3addCyl(list,px,y+2.65,pz,1.2,.75,'#111827',{seg:12,top:'#ef4444',edge:'#7f1d1d'});
+      } else if (/ENC/i.test(n)){
+        t3addCyl(list,px,y+.5,pz,1.8,1.7,silver,{seg:12,top:'#e5e7eb',edge:'#475569',line:.3});
+        t3addCyl(list,px,y+2.2,pz,.5,1.2,'#64748b',{seg:8,top:'#cbd5e1'});
+        for (var ei=0;ei<3;ei++) t3box(list,px-1.2+ei*1.2,y+.2,pz+d*.4,.4,1.2,.4,gold,{line:.1});
+      } else if (/SW/i.test(n)){
+        t3addPanel(list,px,y,pz,w,d,'#1f2937');
+        t3box(list,px,y+.55,pz,w*.4,.8,d*.4,'#111827',{edge:'#020617',line:.25});
+        t3box(list,px,y+1.3,pz,.45,2.2,.45,silver,{top:'#e5e7eb',edge:'#475569',line:.2});
+      } else if (/POT/i.test(n)){
+        t3box(list,px,y+.55,pz,w*.45,1.4,d*.45,'#1e3a8a',{top:'#2563eb',edge:'#1e3a8a',line:.3});
+        t3addCyl(list,px,y+1.95,pz,.7,1.6,silver,{seg:10,top:'#e5e7eb'});
+        t3addCyl(list,px,y+3.55,pz,1.1,.5,'#111827',{seg:12,top:'#374151'});
+      } else {
+        t3addPanel(list,px,y,pz,w,d,'#1f2937');
+        t3box(list,px,y+.55,pz,w*.35,.8,d*.35,'#111827',{edge:'#020617',line:.25});
+      }
+    } else if (f==='passive'){
+      if (/ECAP|电解/i.test(n)){
+        t3addCyl(list,px,y+.4,pz,w*.2,3.2,'#1d4ed8',{seg:14,top:'#cbd5e1',edge:'#1e3a8a',line:.3});
+        t3box(list,px+w*.05,y+.6,pz,w*.4,2.4,.12,'#e5e7eb',{line:.1});
+      } else if (/陶瓷|电容|C/i.test(n)){
+        t3addCyl(list,px,y+.4,pz,w*.23,1.0,'#c2410c',{seg:12,top:'#f97316',edge:'#7c2d12',line:.25});
+        for (var cl=0;cl<2;cl++) t3box(list,px-w*.1+cl*w*.2,y+.1,pz+d*.35,.2,1.1,.2,silver,{line:.1});
+      } else if (/电阻|R/i.test(n)){
+        t3addCylX(list,px,y+.9,pz,.7,w*.6,'#d6c7a1',{seg:10,top:'#f5e6c8',edge:'#92400e',line:.25});
+        ['#7c2d12','#111827','#b91c1c','#a16207'].forEach(function(c,i){ t3addCylX(list,px-w*.2+i*w*.13,y+.9,pz,.73,w*.055,c,{seg:10,top:c,edge:c,line:.1}); });
+        t3box(list,px-w*.4,y+.8,pz,.5,.12,.12,silver,{line:.1}); t3box(list,px+w*.35,y+.8,pz,.5,.12,.12,silver,{line:.1});
+      } else if (/LED/i.test(n)){
+        t3addDome(list,px,y+.4,pz,.9,1.7,'#e5e7eb',{seg:14,top:'#f8fafc',glow:true});
+        t3addCyl(list,px,y+.2,pz,1.0,.35,'#cbd5e1',{seg:10,top:'#e5e7eb'});
+        for (var ll=0;ll<2;ll++) t3box(list,px-.45+ll*.9,y+.1,pz,.18,1.1,.18,silver,{line:.1});
+      } else if (/三极管|NPN|MOS/i.test(n)){
+        t3addDome(list,px,y+.4,pz,.9,1.2,'#111827',{seg:10,top:'#1f2937'});
+        for (var tl=0;tl<3;tl++) t3box(list,px-.7+tl*.7,y+.1,pz+d*.25,.16,1.0,.16,silver,{line:.1});
+      } else if (/晶振|XTAL/i.test(n)){
+        t3addCylX(list,px,y+.8,pz,1.0,w*.5,silver,{seg:12,top:'#f1f5f9',edge:'#64748b',line:.3});
+      } else if (/电感|L/i.test(n)){
+        t3addCyl(list,px,y+.4,pz,w*.24,1.7,'#b45309',{seg:12,top:'#f59e0b',edge:'#78350f',line:.3});
+        for (var li2=0;li2<3;li2++) t3addCyl(list,px,y+.6+li2*.45,pz,w*.26,.12,gold,{seg:12,top:'#f3d27a',line:.1});
+      } else if (/二极管|D/i.test(n)){
+        t3addCylX(list,px,y+.8,pz,.65,w*.55,'#111827',{seg:10,top:'#1f2937',edge:'#020617',line:.25});
+        t3addCylX(list,px+w*.22,y+.8,pz,.68,.18,silver,{seg:10,top:'#e5e7eb'});
+      } else {
+        t3addChip(list,px,y+.4,pz,w*.3,.5,d*.25,'#101820',{pins:3});
+      }
+    } else if (f==='connector'){
+      if (/HDR|排针/i.test(n)){
+        t3addHeader(list,px,y+.3,pz,w*.82,2.4,Math.min(20,Math.round(w/.75)),'x',black);
+      } else if (/USBC|MICRO/i.test(n)){
+        t3box(list,px,y+.4,pz,w*.5,1.6,d*.32,silver,{top:'#e2e8f0',edge:'#475569',line:.3});
+        t3box(list,px,y+.65,pz+d*.12,w*.35,.7,d*.12,dark,{edge:'#020617',line:.2});
+      } else if (/RJ45/i.test(n)){
+        t3box(list,px,y+.4,pz,w*.48,2.3,d*.5,silver,{top:'#e2e8f0',edge:'#475569',line:.3});
+        t3box(list,px,y+.8,pz+d*.28,w*.3,.9,d*.16,dark,{edge:'#020617',line:.2});
+      } else if (/DCJACK/i.test(n)){
+        t3addCyl(list,px,y+.4,pz,w*.22,2.2,black,{seg:12,top:'#1f2937',edge:'#020617',line:.3});
+      } else if (/SCREW|端子/i.test(n)){
+        t3box(list,px,y+.4,pz,w*.6,1.4,d*.45,'#15803d',{top:'#22c55e',edge:'#14532d',line:.3});
+        for (var ti2=0;ti2<3;ti2++) t3addScrew(list,px-w*.2+ti2*w*.2,y+1.8,pz,.38,.3);
+      } else if (/JST/i.test(n)){
+        t3box(list,px,y+.4,pz,w*.45,1.3,d*.4,'#f8fafc',{top:'#ffffff',edge:'#94a3b8',line:.3});
+        for (var ji=0;ji<3;ji++) t3box(list,px-w*.12+ji*w*.12,y+1.7,pz,.32,.8,.32,gold,{line:.1});
+      } else if (/POGO/i.test(n)){
+        for (var pi2=0;pi2<4;pi2++) t3addCyl(list,px-w*.3+pi2*w*.2,y+.4,pz,.28,1.1,gold,{seg:8,top:'#f3d27a'});
+      } else {
+        t3box(list,px,y+.4,pz,w*.45,1.2,d*.35,silver,{edge:'#475569',line:.3});
+      }
+    } else if (f==='case'){
+      if (/STAND|铜柱/i.test(n)){
+        t3addCyl(list,px,y+.4,pz,Math.min(w,d)*.35,Math.min(6,h),'#b87333',{seg:6,top:'#d9a066',edge:'#6f3f1a',line:.35});
+      } else if (/SCREW|螺丝/i.test(n)){
+        t3addScrew(list,px,y+.4,pz,Math.min(w,d)*.28,Math.min(5,h));
+      } else if (/HEATSINK|散热/i.test(n)){
+        t3box(list,px,y+.4,pz,w*.8,.5,d*.7,silver,{top:'#e5e7eb',edge:'#64748b',line:.3});
+        for (var hf=0;hf<6;hf++) t3box(list,px-w*.36+hf*w*.13,y+.9,pz,w*.05,3.0,d*.62,silver,{edge:'#64748b',line:.2});
+      } else if (/VENT|网罩/i.test(n)){
+        t3addCyl(list,px,y+.4,pz,w*.3,.4,'#111827',{seg:16,top:'#374151',edge:'#020617',line:.3});
+        for (var vf=0;vf<3;vf++) t3box(list,px-w*.22+vf*w*.22,y+.85,pz,w*.06,.2,w*.55,silver,{line:.1});
+      } else {
+        t3addPanel(list,px,y,pz,w*.9,d*.9,p.color||'#94a3b8');
+      }
+    }
+
+    if (f==='module'){
+      t3addPanel(list,px,y,pz,w*.9,d*.9,pcb);
+      t3addChip(list,px,y+.65,pz,w*.28,.55,d*.22,'#101820',{pins:3});
+      t3addHeader(list,px,y+.65,pz-d*.42,w*.55,1.1,4,'x',black);
+    }
+
+    if (T3.solder){
+      var sr=Math.min(.55,Math.max(.32,w*.035));
+      t3box(list,px-w/2+.1,y+.03,pz,.14,.11,d*.45,'#aab7c4',{alpha:.72,edge:'#64748b',line:.2});
+      t3box(list,px+w/2-.1,y+.03,pz,.14,.11,d*.45,'#aab7c4',{alpha:.72,edge:'#64748b',line:.2});
+      t3box(list,px,y+.03,pz-d/2+.1,w*.4,.11,.14,'#aab7c4',{alpha:.62,edge:'#64748b',line:.2});
+      t3addSolder(list,px-w/2+.45,y+.12,pz-d/2+.45,sr);
+      t3addSolder(list,px+w/2-.45,y+.12,pz-d/2+.45,sr);
+      t3addSolder(list,px-w/2+.45,y+.12,pz+d/2-.45,sr);
+      t3addSolder(list,px+w/2-.45,y+.12,pz+d/2-.45,sr);
+      t3addSolder(list,px-w/2+.35,y+.12,pz,sr*.9);
+      t3addSolder(list,px+w/2-.35,y+.12,pz,sr*.9);
+      if (f==='passive'){ t3addSolder(list,px,y+.12,pz-d/2+.3,sr); t3addSolder(list,px,y+.12,pz+d/2-.3,sr); }
+    }
+  }
+
   function t3layout(){
     var b={w:Math.max(20,+D.board.w||78), h:Math.max(20,+D.board.h||62)};
     return b;
   }
+  function t3tracePath(x1,z1,x2,z2){
+    var dx=x2-x1, dz=z2-z1, adx=Math.abs(dx), adz=Math.abs(dz);
+    var pts=[{x:x1,z:z1}];
+    if (adx>adz){ pts.push({x:x2,z:z1}); }
+    else { pts.push({x:x1,z:z2}); }
+    pts.push({x:x2,z:z2});
+    return pts;
+  }
+  function t3drawPCB(bw,bd){
+    var ctx=T3.ctx; if (!ctx) return;
+    var corners=[{x:-bw/2,z:-bd/2},{x:bw/2,z:-bd/2},{x:bw/2,z:bd/2},{x:-bw/2,z:bd/2}].map(function(p){ return t3point({x:p.x,y:.04,z:p.z}); });
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(corners[0].x,corners[0].y);
+    for (var ci=1;ci<corners.length;ci++) ctx.lineTo(corners[ci].x,corners[ci].y);
+    ctx.closePath(); ctx.clip();
+    var g=ctx.createLinearGradient(corners[0].x,corners[0].y,corners[2].x,corners[2].y);
+    g.addColorStop(0,'rgba(18,83,56,.13)'); g.addColorStop(.55,'rgba(50,160,110,.04)'); g.addColorStop(1,'rgba(3,30,20,.18)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,T3.w,T3.h);
+    // 板边铜环 / 地平线
+    ctx.strokeStyle='rgba(212,167,44,.22)'; ctx.lineWidth=1.1;
+    ctx.beginPath(); ctx.moveTo(corners[0].x,corners[0].y); for (var ce=1;ce<4;ce++) ctx.lineTo(corners[ce].x,corners[ce].y); ctx.closePath(); ctx.stroke();
+    // 分区丝印
+    (D.zones||[]).forEach(function(z){
+      var x1=-bw/2+z.x/7, x2=-bw/2+(z.x+z.w)/7, z1=-bd/2+z.y/7, z2=-bd/2+(z.y+z.h)/7;
+      var q=[{x:x1,z:z1},{x:x2,z:z1},{x:x2,z:z2},{x:x1,z:z2}].map(function(p){ return t3point({x:p.x,y:.06,z:p.z}); });
+      ctx.beginPath(); ctx.moveTo(q[0].x,q[0].y); for (var qi=1;qi<4;qi++) ctx.lineTo(q[qi].x,q[qi].y); ctx.closePath();
+      ctx.strokeStyle='rgba(226,255,245,.16)'; ctx.lineWidth=.7; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+      if (z.label){ var ql=t3point({x:x1+.8,y:.08,z:z1+.8}); ctx.fillStyle='rgba(226,255,245,.38)'; ctx.font='600 7px "Cascadia Code",Consolas,monospace'; ctx.textAlign='left'; ctx.textBaseline='top'; ctx.fillText(z.label,ql.x,ql.y); }
+    });
+    var pmap={}; D.parts.forEach(function(p){ pmap[p.id]=p; });
+    // 铜走线：按实际连线生成，45° 折线
+    (D.wires||[]).slice(0,80).forEach(function(w,wi){
+      var a=pmap[w.from], b=pmap[w.to]; if (!a||!b) return;
+      var ax=-bw/2+(w.fs==='r'?a.x+a.w:a.x)/7, az=-bd/2+(a.y+a.h/2)/7;
+      var bx=-bw/2+(w.ts==='r'?b.x+b.w:b.x)/7, bz=-bd/2+(b.y+b.h/2)/7;
+      var pts=t3tracePath(ax,az,bx,bz).map(function(p){ return t3point({x:p.x,y:.07,z:p.z}); });
+      var lw=Math.max(.85,Math.min(2.2,pts[0].s*.2));
+      ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.strokeStyle='rgba(184,115,51,.09)'; ctx.lineWidth=lw*5;
+      ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y); for (var ph=1;ph<pts.length;ph++) ctx.lineTo(pts[ph].x,pts[ph].y); ctx.stroke();
+      ctx.strokeStyle='rgba(25,55,40,.95)'; ctx.lineWidth=lw+1.4;
+      ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y); for (var pi=1;pi<pts.length;pi++) ctx.lineTo(pts[pi].x,pts[pi].y); ctx.stroke();
+      ctx.strokeStyle='#9a6b38'; ctx.lineWidth=lw+.65; ctx.stroke();
+      ctx.strokeStyle='rgba(240,200,130,.32)'; ctx.lineWidth=Math.max(.4,lw*.24); ctx.stroke();
+      // 过孔
+      for (var vi=1;vi<pts.length-1;vi++){ var q=pts[vi], r=Math.max(1.3,q.s*.24); ctx.fillStyle='#2a1a0d'; ctx.beginPath(); ctx.arc(q.x,q.y,r+1,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#d4a72c'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(q.x,q.y,r,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#07120f'; ctx.beginPath(); ctx.arc(q.x,q.y,r*.42,0,Math.PI*2); ctx.fill(); }
+    });
+    // 元件扇出短线：让每颗料都有真实的 PCB 走线出口
+    D.parts.forEach(function(p,idx){
+      var cx=-bw/2+(p.x+p.w/2)/7, cz=-bd/2+(p.y+p.h/2)/7;
+      var lx=-bw/2+p.x/7, rx=-bw/2+(p.x+p.w)/7;
+      [['l',lx,-1],['r',rx,1]].forEach(function(sd){
+        var endX=sd[0]==='l'?Math.max(-bw/2+3,sd[1]-4):Math.min(bw/2-3,sd[1]+4);
+        var endZ=cz+sd[2]*(3+(idx%3)*1.2);
+        var pts=[{x:sd[1],z:cz},{x:endX,z:cz},{x:endX,z:endZ}].map(function(pt){ return t3point({x:pt.x,y:.08,z:pt.z}); });
+        var lw=Math.max(.7,Math.min(1.5,pts[0].s*.16));
+        ctx.lineCap='round'; ctx.lineJoin='round';
+        ctx.strokeStyle='rgba(25,55,40,.85)'; ctx.lineWidth=lw+1.2;
+        ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y); ctx.lineTo(pts[1].x,pts[1].y); ctx.lineTo(pts[2].x,pts[2].y); ctx.stroke();
+        ctx.strokeStyle='#a97642'; ctx.lineWidth=lw; ctx.stroke();
+        var q=pts[2], r=Math.max(1.1,q.s*.2);
+        ctx.fillStyle='#2a1a0d'; ctx.beginPath(); ctx.arc(q.x,q.y,r+1,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle='#d4a72c'; ctx.lineWidth=.9; ctx.beginPath(); ctx.arc(q.x,q.y,r,0,Math.PI*2); ctx.stroke();
+        ctx.fillStyle='#07120f'; ctx.beginPath(); ctx.arc(q.x,q.y,r*.38,0,Math.PI*2); ctx.fill();
+      });
+    });
+    // 板边总线
+    ctx.strokeStyle='rgba(184,115,51,.55)'; ctx.lineWidth=1.2;
+    var inset=4.2;
+    [ [-bw/2+inset,-bd/2+inset,bw/2-inset,-bd/2+inset], [bw/2-inset,-bd/2+inset,bw/2-inset,bd/2-inset], [bw/2-inset,bd/2-inset,-bw/2+inset,bd/2-inset], [-bw/2+inset,bd/2-inset,-bw/2+inset,-bd/2+inset] ].forEach(function(e){
+      var a=t3point({x:e[0],y:.065,z:e[1]}), b=t3point({x:e[2],y:.065,z:e[3]});
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    });
+    // 元件焊盘与丝印位号
+    D.parts.forEach(function(p,idx){
+      var pww=p.w/7, pdd=p.h/7;
+      var cx=-bw/2+(p.x+p.w/2)/7, cz=-bd/2+(p.y+p.h/2)/7;
+      [['l',p.x],['r',p.x+p.w]].forEach(function(side){
+        var sx=-bw/2+side[1]/7;
+        for (var k=-1;k<=1;k+=2){
+          var q=t3point({x:sx,y:.12,z:cz+k*(p.h/14)});
+          var pw=Math.max(2.2,q.s*.42), ph=Math.max(1.2,q.s*.18);
+          ctx.fillStyle='#c9a227'; ctx.strokeStyle='rgba(55,32,5,.8)'; ctx.lineWidth=.6;
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(q.x-pw/2,q.y-ph/2,pw,ph,1.4); else ctx.rect(q.x-pw/2,q.y-ph/2,pw,ph);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle='rgba(255,236,169,.55)'; ctx.fillRect(q.x-pw*.28,q.y-ph*.18,pw*.56,ph*.16);
+          ctx.fillStyle='rgba(226,232,240,.72)'; ctx.beginPath(); ctx.arc(q.x,q.y,Math.max(1,pw*.19),0,Math.PI*2); ctx.fill();
+        }
+      });
+      var prefix={mcu:'U',chip:'U',sbc:'U',sensor:'U',power:'U',comm:'U',actuator:'M',input:'SW',passive:'R',connector:'J',case:'H',mem:'U',display:'DS'}[p.cat]||'U';
+      var q=t3point({x:cx-pww/2+.8,y:.1,z:cz-pdd/2-.7});
+      ctx.fillStyle='rgba(226,255,245,.62)'; ctx.font='600 7px "Cascadia Code",Consolas,monospace'; ctx.textAlign='left'; ctx.textBaseline='bottom'; ctx.fillText(prefix+(idx+1),q.x,q.y);
+    });
+    // 元件丝印外框
+    D.parts.forEach(function(p){
+      var x1=-bw/2+p.x/7, x2=-bw/2+(p.x+p.w)/7, z1=-bd/2+p.y/7, z2=-bd/2+(p.y+p.h)/7;
+      var q=[{x:x1,z:z1},{x:x2,z:z1},{x:x2,z:z2},{x:x1,z:z2}].map(function(pt){ return t3point({x:pt.x,y:.09,z:pt.z}); });
+      ctx.beginPath(); ctx.moveTo(q[0].x,q[0].y); for (var qi2=1;qi2<4;qi2++) ctx.lineTo(q[qi2].x,q[qi2].y); ctx.closePath();
+      ctx.strokeStyle='rgba(226,255,245,.16)'; ctx.lineWidth=.65; ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
+    });
+    // 过孔缝合
+    for (var vk=0;vk<9;vk++){
+      var vx=-bw/2+6+vk*(bw-12)/8, vz=-bd/2+3.2;
+      var qv=t3point({x:vx,y:.1,z:vz}), rv=Math.max(1.2,qv.s*.2);
+      ctx.fillStyle='#2a1a0d'; ctx.beginPath(); ctx.arc(qv.x,qv.y,rv+1,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#d4a72c'; ctx.lineWidth=.9; ctx.beginPath(); ctx.arc(qv.x,qv.y,rv,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle='#07120f'; ctx.beginPath(); ctx.arc(qv.x,qv.y,rv*.4,0,Math.PI*2); ctx.fill();
+    }
+    // 安装孔 + 铜环
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
+      var q=t3point({x:s[0]*(bw/2-4.6),y:.1,z:s[1]*(bd/2-4.6)});
+      var r=Math.max(2.4,q.s*1.05);
+      ctx.fillStyle='#07120f'; ctx.beginPath(); ctx.arc(q.x,q.y,r,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#d4a72c'; ctx.lineWidth=Math.max(1,r*.18); ctx.beginPath(); ctx.arc(q.x,q.y,r*.78,0,Math.PI*2); ctx.stroke();
+      ctx.strokeStyle='rgba(226,255,245,.35)'; ctx.lineWidth=.6; ctx.beginPath(); ctx.arc(q.x,q.y,r*1.35,0,Math.PI*2); ctx.stroke();
+    });
+    // 板名丝印
+    var tq=t3point({x:0,y:.1,z:bd/2-2.6});
+    if (tq.z>0 && tq.z<700){ ctx.fillStyle='rgba(226,255,245,.42)'; ctx.font='700 7px "Cascadia Code",Consolas,monospace'; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText('CPPSTAR · HW-01   REV 1.0',tq.x,tq.y); }
+    ctx.restore();
+  }
+
   function t3drawGround(){
     var ctx=T3.ctx, i, a, b;
     ctx.save();
@@ -13592,10 +14230,11 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   }
   function t3drawCase(){
     if (!T3.caseOn || !D['case']) return;
+    T3.group='CASE';
     var c=D['case'], cw=Math.max(20,+c.w||118), cd=Math.max(20,+c.h||78), ch=Math.max(8,+c.d||28);
     var wall=Math.max(.8,+c.wall||2), by=-4, top=by+ch;
     var color=c.color||'#d9f7ee';
-    var glass=c.mat==='透明亚克力' ? .035 : .07;
+    var glass=c.mat==='透明亚克力' ? .016 : .04;
     var faces=[];
     t3box(faces, 0,by,0,cw,wall,cd,color,{alpha:.32,edge:t3rgba(t3accent(),.45),line:.7});
     var panelEdge=t3rgba(t3accent(),.52);
@@ -13607,8 +14246,14 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (c.stand){
       [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
         t3box(faces, s[0]*(cw/2-8), by, s[1]*(cd/2-8), 4, 5, 4, '#b87333', {edge:'#6f3f1a',line:.5});
+        t3addCyl(faces, s[0]*(cw/2-8), by+5, s[1]*(cd/2-8), 1.35, .55, '#9ca3af',{seg:9,top:'#e5e7eb',edge:'#4b5563',line:.3});
+        t3box(faces, s[0]*(cw/2-8)-.45, by+5.55, s[1]*(cd/2-8)-.12, .9, .12, .24, '#374151',{line:.15});
       });
     }
+    var bww=Math.max(20,+D.board.w||78)/7, bdd=Math.max(20,+D.board.h||62)/7;
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
+      t3addCyl(faces, s[0]*(bww/2-3), by+wall, s[1]*(bdd/2-3), 2.25, .42, '#b87333',{seg:8,top:'#d9a066',edge:'#6f3f1a',line:.3});
+    });
     if (c.vent){
       for (var i=0;i<6;i++){
         t3box(faces, -cw*.24+i*8, by+ch*.18, cd/2+.4, 5, 1.1, 1.2, '#173c33', {alpha:.55,edge:'rgba(0,0,0,.15)',line:.3});
@@ -13630,6 +14275,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       for (var k=0;k<20;k++){ var ang=k/20*Math.PI*2; pts.push([fx+Math.cos(ang)*9,fy+Math.sin(ang)*9,fz]); }
       t3face(faces, pts, '#173c33', {alpha:.45,edge:'#3b7d68',line:.6});
       t3face(faces, [[fx-2,fy-2,fz+.1],[fx+2,fy-2,fz+.1],[fx+2,fy+2,fz+.1],[fx-2,fy+2,fz+.1]], '#8aa99d', {alpha:.6,edge:'#173c33',line:.4});
+      for (var fbi=0;fbi<5;fbi++){ var fa=fbi/5*Math.PI*2; t3quad(faces,[[fx+Math.cos(fa)*2.2,fy+Math.sin(fa)*2.2,fz+.3],[fx+Math.cos(fa+.32)*7.6,fy+Math.sin(fa+.32)*7.6,fz+.3],[fx+Math.cos(fa+.5)*7.6,fy+Math.sin(fa+.5)*7.6,fz+.3],[fx+Math.cos(fa+.22)*2.2,fy+Math.sin(fa+.22)*2.2,fz+.3]],'#94a3b8',{edge:'#475569',line:.3,alpha:.75}); }
     }
     t3drawFaces(faces);
     if (c.cut && D.matrix){
@@ -13656,22 +14302,25 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     ctx.clearRect(0,0,T3.w,T3.h);
     t3drawGround();
     var b=t3layout(), bw=b.w, bd=b.h, bt=Math.max(.8,+D.board.thick||1.6);
+    T3.group='PCB';
     var boardFaces=[];
     t3box(boardFaces, 0,-bt,0,bw,bt,bd, D.board.color||'#0c432f', {top:t3shade(D.board.color||'#0c432f',.28),edge:'#3d8d70',line:.8});
     t3drawFaces(boardFaces);
-    t3drawBoardGrid(bw,bd);
+    if (T3.traces) t3drawPCB(bw,bd);
     var parts=D.parts.slice(), cf=[];
     parts.forEach(function(p,i){
-      var h=t3partHeight(p), ex=T3.explode/100*(6+(i%4)*3);
+      var ex=T3.explode/100*(6+(i%4)*3);
       var px=-bw/2+(p.x+p.w/2)/7, pz=-bd/2+(p.y+p.h/2)/7;
-      t3box(cf, px, ex, pz, p.w/7, h, p.h/7, p.color||CATC[p.cat]||'#0f766e', {top:t3shade(p.color||CATC[p.cat]||'#0f766e',.25),edge:t3shade(p.color||CATC[p.cat]||'#0f766e',-.35),line:.55});
-      t3box(cf, px-p.w/14+3.5, ex, pz, 2.2, 1.4, 2.2, '#d4a72c', {edge:'#78540e',line:.35});
-      t3box(cf, px+p.w/14-3.5, ex, pz, 2.2, 1.4, 2.2, '#d4a72c', {edge:'#78540e',line:.35});
-      if (p.cat==='display'){
-        t3box(cf, px, ex+h, pz, p.w*.78/7, .55, p.h*.7/7, '#7cf7df', {top:'#b9fff1',edge:'#2dd4bf',line:.5});
-      }
+      T3.group='PART_'+(p.badge||p.id)+'_'+p.id;
+      t3partModel(cf,p,px,ex,pz,i);
+    });
+    T3.group='PCB_SCREWS';
+    // 板角螺丝：让 PCB 看起来真的被固定在结构里
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
+      t3addScrew(cf,s[0]*(bw/2-4.6),.05,s[1]*(bd/2-4.6),1.15,.55);
     });
     t3drawFaces(cf);
+    T3.group='WIRES';
     t3drawWires(parts,bw,bd);
     t3labels(parts,bw,bd);
     t3drawCase();
@@ -13683,6 +14332,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (r.width < 40 || r.height < 40) return;
     T3.dpr=Math.min(2, window.devicePixelRatio || 1);
     T3.w=r.width; T3.h=r.height; T3.cx=r.width/2; T3.cy=r.height*.57;
+    if (!T3.viewed){ T3.zoom = r.width>620 ? 1.32 : (r.width>=330 ? 1.12 : 1.0); T3.viewed=true; }
     T3.canvas.width=Math.round(r.width*T3.dpr); T3.canvas.height=Math.round(r.height*T3.dpr);
     T3.ctx.setTransform(T3.dpr,0,0,T3.dpr,0,0);
     T3.focal=Math.min(1450,Math.max(760,r.width*1.45));
@@ -13709,54 +14359,38 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (!T3.auto && T3.raf){ cancelAnimationFrame(T3.raf); T3.raf=0; }
   }
   function t3view(v){
-    if (v==='front'){ T3.yaw=0; T3.pitch=.18; }
-    else if (v==='side'){ T3.yaw=-Math.PI/2; T3.pitch=.22; }
+    if (v==='front'){ T3.yaw=0; T3.pitch=.2; }
+    else if (v==='side'){ T3.yaw=-Math.PI/2; T3.pitch=.25; }
     else if (v==='top'){ T3.yaw=0; T3.pitch=1.46; }
-    else { T3.yaw=-.62; T3.pitch=.38; }
-    T3.zoom=1;
+    else { T3.yaw=-.58; T3.pitch=.46; }
+    T3.zoom=T3.caseOn?.9:(T3.w>620?1.32:(T3.w>=330?1.12:1.0));
     document.querySelectorAll('[data-hw3v]').forEach(function(b){ b.classList.toggle('on', b.dataset.hw3v===v); });
     t3resize();
   }
   function t3updateStats(){
     var st=document.getElementById('hw3dStats'), list=document.getElementById('hw3dList');
-    if (st) st.innerHTML='<div><b>'+D.parts.length+'</b><span>元件</span></div><div><b>'+D.wires.length+'</b><span>连线</span></div><div><b>'+D.board.w+'×'+D.board.h+'</b><span>板子 mm</span></div><div><b>'+(T3.caseOn?'ON':'OFF')+'</b><span>外壳剖视</span></div>';
+    var sc=0; D.parts.forEach(function(p){ sc += p.cat==='passive'?2:6; });
+    if (st) st.innerHTML='<div><b>'+D.parts.length+'</b><span>元件</span></div><div><b>'+D.parts.length+'</b><span>独立模型</span></div><div><b>'+D.wires.length+'</b><span>连线</span></div><div><b>'+(T3.solder?sc:0)+'</b><span>焊点'+(T3.solder?'':' · OFF')+'</span></div><div><b>'+D.board.w+'×'+D.board.h+'</b><span>板子 mm</span></div><div><b>'+(T3.caseOn?'ON':'OFF')+'</b><span>外壳剖视</span></div>';
     if (list){
       list.innerHTML=D.parts.slice(0,12).map(function(p){
-        return '<div class="hw-3d-item" style="--pc:'+esc(p.color||CATC[p.cat]||'#0f766e')+'"><i></i><span>'+esc(p.name)+'</span><b>'+t3partHeight(p)+'mm</b></div>';
+        return '<div class="hw-3d-item" style="--pc:'+esc(p.color||CATC[p.cat]||'#0f766e')+'"><i></i><span>'+esc(p.name)+'<small>'+t3modelLabel(p)+'</small></span><b>'+t3partHeight(p)+'mm</b></div>';
       }).join('') || '<p class="hw-3d-tip">板子上还没有元件，去「电路设计」拖一个进来。</p>';
     }
   }
-  var t3ObjN=1;
-  function t3objBox(out,name,cx,cy,cz,w,h,d){
-    var x0=cx-w/2,x1=cx+w/2,y0=cy,y1=cy+h,z0=cz-d/2,z1=cz+d/2;
-    var v=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
-    out.push('o '+String(name).replace(/\s+/g,'_'));
-    v.forEach(function(p){ out.push('v '+p[0].toFixed(2)+' '+p[1].toFixed(2)+' '+p[2].toFixed(2)); });
-    var s=t3ObjN; t3ObjN+=8;
-    [[1,2,3,4],[5,8,7,6],[1,5,6,2],[2,6,7,3],[3,7,8,4],[4,8,5,1]].forEach(function(f){
-      out.push('f '+(s+f[0]-1)+' '+(s+f[1]-1)+' '+(s+f[2]-1)+' '+(s+f[3]-1));
-    });
-  }
   function t3exportOBJ(){
     var out=['# C++ 知识星图 · 硬件 3D 模型','# units: mm','# board '+D.board.w+' x '+D.board.h+' mm'];
-    t3ObjN=1;
-    var b=t3layout();
-    t3objBox(out,'PCB',0,-Math.max(.8,+D.board.thick||1.6),0,b.w,Math.max(.8,+D.board.thick||1.6),b.h);
-    D.parts.forEach(function(p,i){
-      var h=t3partHeight(p), ex=T3.explode/100*(6+(i%4)*3);
-      t3objBox(out,'PART_'+(p.badge||p.id)+'_'+p.id,-b.w/2+(p.x+p.w/2)/7,ex,-b.h/2+(p.y+p.h/2)/7,p.w/7,h,p.h/7);
+    T3.recordFaces=[]; T3.record=true; t3build();
+    T3.record=false;
+    var faces=T3.recordFaces, vi=1, last='';
+    faces.forEach(function(f){
+      if (f.group!==last){ out.push('o '+String(f.group).replace(/\s+/g,'_')); last=f.group; }
+      f.pts.forEach(function(p){ out.push('v '+p[0].toFixed(3)+' '+p[1].toFixed(3)+' '+p[2].toFixed(3)); });
+      out.push('f '+f.pts.map(function(_,i){ return vi+i; }).join(' '));
+      vi+=f.pts.length;
     });
-    if (T3.caseOn && D['case']){
-      var c=D['case'], cw=+c.w||118, cd=+c.h||78, ch=+c.d||28, wall=+c.wall||2, by=-4;
-      t3objBox(out,'CASE_BOTTOM',0,by,0,cw,wall,cd);
-      t3objBox(out,'CASE_LEFT',-cw/2+wall/2,by,0,wall,ch,cd);
-      t3objBox(out,'CASE_RIGHT',cw/2-wall/2,by,0,wall,ch,cd);
-      t3objBox(out,'CASE_FRONT',0,by,cd/2-wall/2,cw,ch,wall);
-      t3objBox(out,'CASE_BACK',0,by,-cd/2+wall/2,cw,ch,wall);
-      t3objBox(out,'CASE_TOP',0,by+ch-wall,0,cw,wall,cd);
-    }
+    out.push('# faces: '+faces.length);
     download((D.name||'hardware')+'-3d.obj',out.join('\n'),'text/plain;charset=utf-8');
-    toast('OBJ 已导出，可导入 Blender / 切片软件');
+    toast('OBJ 已导出：包含 PCB、元件模型、焊点与外壳');
   }
   function t3shot(){
     if (!T3.canvas) return;
@@ -13789,7 +14423,11 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     cv.addEventListener('dblclick',function(){ t3view('iso'); });
     document.querySelectorAll('[data-hw3v]').forEach(function(b){ b.addEventListener('click',function(){ t3view(b.dataset.hw3v); }); });
     var cb=document.getElementById('hw3dCase');
-    if (cb) cb.addEventListener('change',function(){ T3.caseOn=cb.checked; t3updateStats(); t3build(); });
+    if (cb) cb.addEventListener('change',function(){ T3.caseOn=cb.checked; T3.zoom=cb.checked?.9:(T3.w>620?1.32:(T3.w>=330?1.12:1.0)); t3updateStats(); t3build(); });
+    var tr=document.getElementById('hw3dTraces');
+    if (tr) tr.addEventListener('change',function(){ T3.traces=tr.checked; t3build(); });
+    var so=document.getElementById('hw3dSolder');
+    if (so) so.addEventListener('change',function(){ T3.solder=so.checked; t3updateStats(); t3build(); });
     var sp=document.getElementById('hw3dSpin');
     if (sp) sp.addEventListener('change',function(){ t3setSpin(sp.checked); });
     var ex=document.getElementById('hw3dExplode'), exv=document.getElementById('hw3dExplodeV');
