@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 下载页面
         run: |
-          curl -fL --max-time 120 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o index.html "https://aka.doubaocdn.com/s/WfHMvkgTSw" && echo FETCH_OK || echo FETCH_FAIL
+          curl -fL --max-time 120 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o index.html "https://aka.doubaocdn.com/s/0jwUTH4QeD" && echo FETCH_OK || echo FETCH_FAIL
           test -s index.html || exit 1
           test $(wc -c < index.html) -gt 700000 || exit 1
           grep -q '硬件工坊' index.html || exit 1
@@ -22,7 +22,7 @@ jobs:
           wc -c index.html
       - name: 下载桌面版压缩包
         run: |
-          curl -fL --max-time 180 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/cppstar_exe.zip "https://aka.doubaocdn.com/s/KTp7LVoXUN" && echo ZIP_OK || echo ZIP_FAIL
+          curl -fL --max-time 180 --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/cppstar_exe.zip "https://aka.doubaocdn.com/s/xQvBW5WfRw" && echo ZIP_OK || echo ZIP_FAIL
           test -s /tmp/cppstar_exe.zip || exit 1
           unzip -o /tmp/cppstar_exe.zip -d /tmp/cppstar_unzip
           ls -l /tmp/cppstar_unzip
@@ -39,7 +39,7 @@ jobs:
           git config user.name "thy2014"
           git config user.email "thy2014@users.noreply.github.com"
           git add index.html CNAME desktop/cppstar.exe
-          if git diff --cached --quiet; then echo NO_CHANGE; else git commit -m "完善硬件工坊与桌面版"; git push; fi
+          if git diff --cached --quiet; then echo NO_CHANGE; else git commit -m "硬件工坊最终版"; git push; fi
       - name: 推到 gh-pages
         run: |
           git push origin HEAD:gh-pages --force && echo GHPAGES_PUSHED || echo GHPAGES_FAIL
