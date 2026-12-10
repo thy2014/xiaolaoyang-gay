@@ -1,6 +1,7 @@
-size: 628500
+size: 742933
 cards: 133
 shell: 4
 ai: 3
-exe: 6901760
-Thu Dec  3 12:32:31 UTC 2026
+hw: 4
+exe: 7015424
+Thu Dec 10 11:56:04 UTC 2026
