@@ -1855,6 +1855,458 @@ body.v2.v2.dash:not(.dark) .set-ft{
   background:#f4faf8!important;border-top:1px solid #dcebe7!important;
 }
 </style>
+<style id="hardware-studio">
+/* ============================================================
+   硬件工坊 · Hardware Studio
+   电路板 / 元件库 / 连线 / 外壳 / LED 屏幕 / C++ 固件
+   ============================================================ */
+body.v2.v2.dash[data-view="phw"] .stage{display:none!important}
+body.v2.v2.dash[data-view="phw"] .tabbar{display:none!important}
+body.v2.v2.dash[data-view="phw"]{padding-bottom:0!important}
+body.v2.v2.dash #phw{display:none}
+body.v2.v2.dash[data-view="phw"] #phw{display:block!important}
+
+#phw{
+  --hw-panel:var(--surface);
+  --hw-soft:var(--surface-2);
+  --hw-line:var(--line);
+  --hw-ink:var(--ink);
+  --hw-muted:var(--muted);
+  --hw-accent:var(--blue);
+  --hw-accent-soft:rgba(45,212,191,.12);
+  --hw-part-bg:#f8fbf6;
+  --hw-part-ink:#10241f;
+  --hw-part-line:#cddbd3;
+  min-height:calc(100vh - 54px);
+  background:
+    radial-gradient(900px 480px at 82% -10%,rgba(45,212,191,.09),transparent 62%),
+    var(--bg);
+}
+body.dark #phw{--hw-accent-soft:rgba(45,212,191,.16);--hw-part-bg:#f4faf5}
+#phw .hw-app{
+  height:calc(100vh - 82px);min-height:640px;display:flex;flex-direction:column;
+  max-width:1560px;margin:0 auto;padding:14px 18px 16px;gap:10px;
+}
+#phw .hw-head{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);
+  padding:12px 16px;box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+#phw .hw-head-t{min-width:260px;flex:1}
+#phw .hw-eyebrow{display:block;font:700 9.5px/1 var(--font-mono);letter-spacing:.18em;color:var(--hw-accent);margin-bottom:5px}
+#phw .hw-head h2{font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:8px}
+#phw .hw-head h2 em{font:700 9px/1 var(--font-mono);font-style:normal;letter-spacing:.12em;color:var(--hw-accent);
+  border:1px solid currentColor;border-radius:999px;padding:4px 6px;transform:translateY(-1px)}
+#phw .hw-head p{margin:4px 0 0;color:var(--hw-muted);font-size:12.5px;line-height:1.55}
+#phw .hw-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#phw .hw-actions button{
+  border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);
+  font:600 11.5px/1 var(--font-sans);padding:9px 11px;border-radius:var(--r-ctl);cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:.16s;
+}
+#phw .hw-actions button:hover{border-color:var(--hw-accent);color:var(--hw-accent);transform:translateY(-1px)}
+#phw .hw-actions button.pri{background:var(--hw-accent);border-color:var(--hw-accent);color:#fff}
+body.dark #phw .hw-actions button.pri{color:#04120f}
+#phw .hw-actions button.pri:hover{filter:brightness(1.05);color:#fff}
+body.dark #phw .hw-actions button.pri:hover{color:#04120f}
+
+#phw .hw-tabs{
+  display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--hw-line);
+  background:var(--hw-panel);border-radius:14px;overflow-x:auto;flex:0 0 auto;
+}
+#phw .hw-tabs button{
+  flex:1;min-width:110px;border:0;background:transparent;color:var(--hw-muted);
+  font:600 12px/1 var(--font-sans);padding:9px 10px;border-radius:10px;cursor:pointer;white-space:nowrap;
+}
+#phw .hw-tabs button:hover{color:var(--hw-ink);background:var(--hw-soft)}
+#phw .hw-tabs button.on{background:var(--hw-accent);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.18)}
+body.dark #phw .hw-tabs button.on{color:#04120f}
+
+#phw .hw-view{flex:1;min-height:0}
+#phw .hw-view[hidden]{display:none!important}
+#phw .hw-design{display:grid;grid-template-columns:255px minmax(0,1fr) 292px;gap:10px;height:100%;min-height:0}
+
+/* ---------- 元件库 ---------- */
+#phw .hw-palette{
+  background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+}
+#phw .hw-search{display:flex;align-items:center;gap:7px;padding:10px;border-bottom:1px solid var(--hw-line)}
+#phw .hw-search>span{font:700 14px/1 var(--font-mono);color:var(--hw-muted)}
+#phw .hw-search input{
+  flex:1;min-width:0;border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);
+  border-radius:10px;padding:8px 9px;font:500 11.5px/1.3 var(--font-sans);outline:none;
+}
+#phw .hw-search input:focus{border-color:var(--hw-accent);box-shadow:0 0 0 3px var(--hw-accent-soft)}
+#phw .hw-search kbd{font:600 9px/1 var(--font-mono);color:var(--hw-accent);background:var(--hw-accent-soft);
+  border:1px solid color-mix(in srgb,var(--hw-accent) 22%,transparent);border-radius:999px;padding:4px 6px}
+#phw .hw-cats{display:flex;gap:4px;overflow-x:auto;padding:8px 8px 4px;scrollbar-width:thin;border-bottom:1px solid var(--hw-line)}
+#phw .hw-cats button{
+  flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--hw-muted);
+  font:600 10px/1 var(--font-sans);padding:6px 7px;border-radius:999px;cursor:pointer;
+}
+#phw .hw-cats button:hover{background:var(--hw-soft);color:var(--hw-ink)}
+#phw .hw-cats button.on{background:var(--hw-accent);color:#fff;border-color:var(--hw-accent)}
+body.dark #phw .hw-cats button.on{color:#04120f}
+#phw .hw-parts{flex:1;overflow:auto;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start;min-height:0}
+#phw .hw-pcat{grid-column:1/-1;font:700 9px/1 var(--font-mono);letter-spacing:.16em;color:var(--hw-muted);
+  padding:8px 2px 2px;position:sticky;top:-8px;background:linear-gradient(var(--hw-panel) 70%,transparent);z-index:1}
+#phw .hw-pcard{
+  border:1px solid var(--hw-line);background:var(--hw-soft);border-radius:10px;padding:7px;
+  cursor:grab;min-height:71px;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden;
+  transition:.15s;user-select:none;
+}
+#phw .hw-pcard::after{content:"";position:absolute;right:-14px;top:-14px;width:42px;height:42px;border-radius:50%;
+  background:var(--pc);opacity:.09}
+#phw .hw-pcard:hover{border-color:var(--pc);background:var(--hw-panel);transform:translateY(-1px);box-shadow:0 5px 12px rgba(10,40,35,.07)}
+#phw .hw-pcard b{font:800 10px/1 var(--font-mono);color:#fff;background:var(--pc);border-radius:5px;
+  padding:4px 5px;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#phw .hw-pcard span{font:600 10.5px/1.25 var(--font-sans);color:var(--hw-ink);display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#phw .hw-pcard i{font:500 8.5px/1.2 var(--font-mono);font-style:normal;color:var(--hw-muted);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#phw .hw-pfoot{padding:8px 10px;border-top:1px solid var(--hw-line);display:flex;align-items:center;gap:6px;
+  font:500 9.5px/1.4 var(--font-sans);color:var(--hw-muted)}
+#phw .hw-pfoot button{margin-left:auto;border:1px dashed var(--hw-line);background:transparent;color:var(--hw-accent);
+  border-radius:8px;padding:5px 7px;font:600 9.5px/1 var(--font-sans);cursor:pointer}
+
+/* ---------- 画布 ---------- */
+#phw .hw-boardwrap{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);
+  display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#phw .hw-boardbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--hw-line);flex-wrap:wrap}
+#phw .hw-modes{display:flex;gap:3px;padding:3px;background:var(--hw-soft);border:1px solid var(--hw-line);border-radius:10px}
+#phw .hw-modes button{border:0;background:transparent;color:var(--hw-muted);font:600 10.5px/1 var(--font-sans);
+  padding:6px 8px;border-radius:7px;cursor:pointer}
+#phw .hw-modes button.on{background:var(--hw-panel);color:var(--hw-accent);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#phw .hw-hint{font:500 10px/1.4 var(--font-mono);color:var(--hw-muted);flex:1;min-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phw .hw-zoomers{display:flex;align-items:center;gap:3px;margin-left:auto}
+#phw .hw-zoomers button{width:24px;height:24px;border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);
+  border-radius:7px;cursor:pointer;font:700 13px/1 var(--font-mono)}
+#phw .hw-zoomers b{font:600 9.5px/1 var(--font-mono);color:var(--hw-muted);min-width:37px;text-align:center}
+#phw .hw-canvas{flex:1;min-height:0;overflow:auto;background:
+  radial-gradient(circle at 50% 35%,rgba(14,80,65,.16),transparent 62%),
+  #07110f;
+  padding:0;position:relative}
+#phw .hw-canvas::-webkit-scrollbar{width:8px;height:8px}
+#phw .hw-canvas::-webkit-scrollbar-thumb{background:#1d3a32;border-radius:8px}
+#phw .hw-space{position:relative;min-width:100%;min-height:100%}
+#phw .hw-board{
+  position:absolute;left:28px;top:28px;background-color:#0c432f;
+  background-image:
+    radial-gradient(circle at 16% 12%,rgba(94,234,212,.16),transparent 34%),
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:auto,18px 18px,18px 18px;
+  border:1px solid #2d765c;border-radius:12px;
+  box-shadow:0 0 0 3px #08291f,0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.04);
+  transform-origin:top left;overflow:hidden;
+}
+#phw .hw-board::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(209,250,229,.22);
+  border-radius:7px;pointer-events:none}
+#phw .hw-board::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 82% 86%,rgba(250,204,21,.08),transparent 28%)}
+#phw .hw-silk{position:absolute;left:12px;top:10px;color:rgba(209,250,229,.58);
+  font:600 8px/1.5 var(--font-mono);letter-spacing:.08em;pointer-events:none;z-index:1}
+#phw .hw-silk b{display:block;color:rgba(240,253,244,.86);font-size:9.5px;letter-spacing:.04em}
+#phw .hw-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2}
+#phw .hw-wires path.trace{fill:none;stroke:#d9f99d;stroke-width:1.2;opacity:.22}
+#phw .hw-wires path.wire{fill:none;stroke-width:2.2;stroke-linecap:round;opacity:.95;cursor:pointer;
+  filter:drop-shadow(0 0 2px rgba(0,0,0,.35))}
+#phw .hw-wires path.wire:hover{stroke-width:4;opacity:1}
+#phw .hw-wires path.wire.sel{stroke:#fff;stroke-width:3.4;filter:drop-shadow(0 0 5px #2dd4bf)}
+#phw .hw-zone{position:absolute;border:1px dashed rgba(209,250,229,.28);border-radius:8px;
+  color:rgba(209,250,229,.55);font:600 8px/1 var(--font-mono);padding:5px 6px;pointer-events:none}
+#phw .hw-part{
+  position:absolute;z-index:3;background:var(--hw-part-bg);color:var(--hw-part-ink);
+  border:1px solid var(--hw-part-line);border-radius:10px;padding:7px 8px;cursor:grab;
+  box-shadow:0 2px 0 rgba(0,0,0,.16),0 5px 12px rgba(0,0,0,.18);user-select:none;
+  display:flex;flex-direction:column;gap:3px;touch-action:none;
+}
+#phw .hw-part:active{cursor:grabbing}
+#phw .hw-part.sel{outline:2px solid var(--hw-accent);outline-offset:2px;box-shadow:0 0 0 5px var(--hw-accent-soft),0 8px 18px rgba(0,0,0,.24)}
+#phw .hw-part-h{display:flex;align-items:center;gap:5px;min-width:0}
+#phw .hw-part-h b{font:800 9px/1 var(--font-mono);color:#fff;background:var(--pc);border-radius:4px;padding:3px 4px;
+  flex:0 0 auto}
+#phw .hw-part-h span{font:700 9.5px/1.2 var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phw .hw-part-spec{font:500 8px/1.3 var(--font-mono);color:#56736b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phw .hw-part-meter{display:flex;gap:2px;margin-top:auto}
+#phw .hw-part-meter i{height:3px;flex:1;background:var(--pc);opacity:.28;border-radius:2px}
+#phw .hw-part-meter i:nth-child(-n+2){opacity:.72}
+#phw .hw-pin{
+  position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;border:2px solid #fff;background:var(--pc);
+  border-radius:50%;padding:0;cursor:crosshair;z-index:5;box-shadow:0 0 0 1px rgba(0,0,0,.28);
+}
+#phw .hw-pin::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+#phw .hw-pin.l{left:-5px}#phw .hw-pin.r{right:-5px}
+#phw .hw-pin:hover{transform:scale(1.35);background:#fff;border-color:var(--pc)}
+#phw .hw-pin.pending{background:#fff;border-color:#f59e0b;box-shadow:0 0 0 5px rgba(245,158,11,.35)}
+#phw .hw-mini-screen{position:absolute;right:8px;bottom:7px;width:42px;height:22px;background:#06120f;
+  border:1px solid #2e5d50;border-radius:3px;display:grid;grid-template-columns:repeat(8,1fr);
+  gap:1px;padding:2px;pointer-events:none}
+#phw .hw-mini-screen i{background:#14372d;border-radius:1px}
+#phw .hw-mini-screen i.on{background:#5eead4;box-shadow:0 0 3px #5eead4}
+#phw .hw-status{display:flex;align-items:center;gap:10px;padding:7px 10px;border-top:1px solid var(--hw-line);
+  font:500 9.5px/1.4 var(--font-mono);color:var(--hw-muted);flex-wrap:wrap;background:var(--hw-soft)}
+#phw .hw-status b{color:var(--hw-accent);font-weight:700}
+#phw .hw-status .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+
+/* ---------- 右侧属性 ---------- */
+#phw .hw-inspect{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);
+  display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#phw .hw-itabs{display:flex;gap:3px;padding:7px;border-bottom:1px solid var(--hw-line);background:var(--hw-soft)}
+#phw .hw-itabs button{flex:1;border:0;background:transparent;color:var(--hw-muted);font:600 10.5px/1 var(--font-sans);
+  padding:7px;border-radius:7px;cursor:pointer}
+#phw .hw-itabs button.on{background:var(--hw-panel);color:var(--hw-accent);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+#phw .hw-inspect-body{flex:1;overflow:auto;padding:11px;min-height:0}
+#phw .hw-inspect-body[hidden]{display:none!important}
+#phw .hw-codepeek{flex:1;overflow:auto;margin:0;padding:12px;background:#08120f;color:#c7f9e9;
+  font:10.5px/1.65 var(--font-mono);white-space:pre;min-height:0;display:none}
+#phw .hw-codepeek.on{display:block}
+#phw .hw-insp-hd{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+#phw .hw-insp-hd b{font:700 12px/1.2 var(--font-sans);color:var(--hw-ink);flex:1;min-width:0;word-break:break-word}
+#phw .hw-insp-badge{font:800 8.5px/1 var(--font-mono);color:#fff;background:var(--pc,var(--hw-accent));
+  border-radius:4px;padding:4px 5px}
+#phw .hw-spec{font:500 9.5px/1.55 var(--font-mono);color:var(--hw-muted);background:var(--hw-soft);
+  border:1px solid var(--hw-line);border-radius:8px;padding:6px 7px;margin-bottom:9px}
+#phw .hw-field{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:6px;margin:6px 0}
+#phw .hw-field>span{font:600 9.5px/1.2 var(--font-sans);color:var(--hw-muted)}
+#phw .hw-field input,#phw .hw-field select,#phw .hw-field textarea{
+  width:100%;min-width:0;border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);
+  border-radius:7px;padding:6px 7px;font:500 10.5px/1.3 var(--font-sans);outline:none;
+}
+#phw .hw-field input:focus,#phw .hw-field select:focus,#phw .hw-field textarea:focus{border-color:var(--hw-accent)}
+#phw .hw-field input[type=color]{padding:2px;height:28px}
+#phw .hw-field-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#phw .hw-btnrow{display:flex;gap:6px;margin-top:10px}
+#phw .hw-btnrow button{flex:1;border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);
+  border-radius:8px;padding:7px;font:600 10px/1 var(--font-sans);cursor:pointer}
+#phw .hw-btnrow button:hover{border-color:var(--hw-accent);color:var(--hw-accent)}
+#phw .hw-btnrow button.danger{color:#dc2626;border-color:#fecaca;background:#fff5f5}
+#phw .hw-emptybox{margin:18px 4px;text-align:center;color:var(--hw-muted);font:500 11px/1.9 var(--font-sans)}
+#phw .hw-emptybox b{display:block;font-size:24px;color:var(--hw-accent);margin-bottom:4px}
+#phw .hw-statgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#phw .hw-statgrid div{background:var(--hw-soft);border:1px solid var(--hw-line);border-radius:8px;padding:7px}
+#phw .hw-statgrid b{display:block;font:800 16px/1.1 var(--font-mono);color:var(--hw-accent)}
+#phw .hw-statgrid span{font:500 8.5px/1.3 var(--font-sans);color:var(--hw-muted)}
+
+/* ---------- 外壳 ---------- */
+#phw .hw-case{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:10px;height:100%;min-height:0}
+#phw .hw-case-stage{position:relative;overflow:hidden;border:1px solid var(--hw-line);border-radius:var(--r-card);
+  background:
+    radial-gradient(circle at 50% 36%,rgba(45,212,191,.13),transparent 55%),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
+    #07120f;
+  background-size:auto,24px 24px,24px 24px,auto;
+  display:flex;align-items:center;justify-content:center;min-height:440px;
+}
+#phw .hw-case-stage::after{content:"CASE PREVIEW · 2.5D";position:absolute;left:16px;top:14px;
+  font:700 8.5px/1 var(--font-mono);letter-spacing:.16em;color:rgba(209,250,229,.5)}
+#phw .hw-case-rig{position:relative;transform:translateY(10px);filter:drop-shadow(0 28px 30px rgba(0,0,0,.42))}
+#phw .hw-case-front{position:relative;width:var(--cw);height:var(--ch);background:var(--case-bg);
+  border:1px solid var(--case-line);border-radius:10px;overflow:hidden;transition:.25s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 24px rgba(0,0,0,.08);
+}
+#phw .hw-case-front::before{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.36),transparent 34%,rgba(255,255,255,.08) 70%,transparent)}
+#phw .hw-case-top{position:absolute;left:calc(var(--cd) * .55);top:calc(var(--cd) * -1);width:var(--cw);height:var(--cd);
+  background:var(--case-top);border:1px solid var(--case-line);transform:skewX(-42deg);transform-origin:bottom left;
+  border-radius:7px 7px 0 0;transition:.25s}
+#phw .hw-case-side{position:absolute;left:var(--cw);top:calc(var(--cd) * -.45);width:var(--cd);height:var(--ch);
+  background:var(--case-side);border:1px solid var(--case-line);transform:skewY(-42deg);transform-origin:top left;
+  border-radius:0 7px 7px 0;transition:.25s}
+#phw .hw-case-screen{position:absolute;left:50%;top:17%;width:48%;height:31%;transform:translateX(-50%);
+  background:#06120f;border:3px solid #24352f;border-radius:7px;box-shadow:0 4px 12px rgba(0,0,0,.3);overflow:hidden;
+  display:grid;grid-template-columns:repeat(16,1fr);gap:2px;padding:4px;
+}
+#phw .hw-case-screen i{background:#11352b;border-radius:1px}
+#phw .hw-case-screen i.on{background:var(--hw-accent);box-shadow:0 0 4px var(--hw-accent)}
+#phw .hw-case-vents{position:absolute;left:12%;bottom:15%;width:34%;height:14%;
+  background:repeating-linear-gradient(90deg,var(--case-line) 0 2px,transparent 2px 7px);opacity:.5;border-radius:4px}
+#phw .hw-case-stand{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--case-line);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+#phw .hw-case-stand.a{left:8px;top:8px}#phw .hw-case-stand.b{right:8px;top:8px}
+#phw .hw-case-stand.c{left:8px;bottom:8px}#phw .hw-case-stand.d{right:8px;bottom:8px}
+#phw .hw-case-label{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
+  font:700 7px/1 var(--font-mono);letter-spacing:.15em;color:var(--case-label);white-space:nowrap}
+#phw .hw-case-form{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);
+  padding:12px;overflow:auto;min-height:0}
+#phw .hw-case-form h3{margin:0 0 8px;font-size:13px}
+#phw .hw-case-form .hw-field{grid-template-columns:78px minmax(0,1fr)}
+#phw .hw-case-tip{font:500 9.5px/1.7 var(--font-sans);color:var(--hw-muted);margin:8px 0 0}
+#phw .hw-check{display:flex;align-items:center;gap:7px;margin:7px 0;font:500 10.5px/1.2 var(--font-sans);color:var(--hw-ink)}
+#phw .hw-check input{width:15px;height:15px;accent-color:var(--hw-accent)}
+
+/* ---------- LED 屏幕 ---------- */
+#phw .hw-screen{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;height:100%;min-height:0}
+#phw .hw-matrix-wrap{background:#06120f;border:1px solid #1d3a32;border-radius:var(--r-card);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;min-height:0;overflow:auto}
+#phw .hw-matrix{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;width:min(440px,72vw);aspect-ratio:1;
+  padding:12px;background:#081b16;border:8px solid #152f26;border-radius:14px;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 14px 28px rgba(0,0,0,.35)}
+#phw .hw-matrix button{border:0;border-radius:3px;background:#123329;cursor:pointer;padding:0;transition:.08s}
+#phw .hw-matrix button:hover{background:#1d5140}
+#phw .hw-matrix button.on{background:var(--hw-accent);box-shadow:0 0 7px var(--hw-accent),0 0 2px #fff inset}
+#phw .hw-matrix-tools{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+#phw .hw-matrix-tools button{border:1px solid #2a4a3f;background:#0c211a;color:#9fd9c9;border-radius:7px;
+  padding:6px 9px;font:600 9.5px/1 var(--font-sans);cursor:pointer}
+#phw .hw-matrix-tools button:hover{border-color:var(--hw-accent);color:#fff}
+#phw .hw-screen-side{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);padding:12px;overflow:auto}
+#phw .hw-screen-side h3{margin:0 0 8px;font-size:13px}
+#phw .hw-screen-meta{font:500 9.5px/1.7 var(--font-mono);color:var(--hw-muted);margin-top:8px}
+#phw .hw-screen-preview{display:grid;grid-template-columns:repeat(16,1fr);gap:1px;width:110px;padding:4px;
+  background:#06120f;border:4px solid #1b382e;border-radius:7px;margin-top:8px}
+#phw .hw-screen-preview i{aspect-ratio:1;background:#123329;border-radius:1px}
+#phw .hw-screen-preview i.on{background:var(--hw-accent)}
+
+/* ---------- 固件 ---------- */
+#phw .hw-firmware{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0;
+  background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);overflow:hidden}
+#phw .hw-fwbar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--hw-line);flex-wrap:wrap}
+#phw .hw-fwbar b{font:700 11px/1 var(--font-sans);margin-right:auto}
+#phw .hw-fwbar b span{font:500 9px/1 var(--font-mono);color:var(--hw-muted);margin-left:6px}
+#phw .hw-fwbar button{border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);
+  border-radius:7px;padding:7px 9px;font:600 9.5px/1 var(--font-sans);cursor:pointer}
+#phw .hw-fwbar button:hover{border-color:var(--hw-accent);color:var(--hw-accent)}
+#phw .hw-fwbar button.pri{background:var(--hw-accent);color:#fff;border-color:var(--hw-accent)}
+body.dark #phw .hw-fwbar button.pri{color:#04120f}
+#phw .hw-code{width:100%;height:100%;resize:none;border:0;outline:none;background:#07120f;color:#c8f7e7;
+  font:11.5px/1.7 var(--font-mono);padding:14px 16px;tab-size:2;white-space:pre}
+
+/* ---------- 积木接入 ---------- */
+#phw .hw-blocks{height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px}
+#phw .hw-block-main{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);padding:16px;overflow:auto}
+#phw .hw-block-main h3{margin:0 0 4px;font-size:16px}
+#phw .hw-block-main>p{margin:0 0 14px;color:var(--hw-muted);font-size:11.5px;line-height:1.7}
+#phw .hw-block-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#phw .hw-block-card{border:1px solid var(--hw-line);background:var(--hw-soft);border-radius:11px;padding:9px;
+  display:flex;align-items:center;gap:7px}
+#phw .hw-block-card i{width:4px;height:28px;background:var(--hw-accent);border-radius:2px;flex:0 0 auto}
+#phw .hw-block-card b{display:block;font:600 10.5px/1.2 var(--font-sans)}
+#phw .hw-block-card span{display:block;font:500 8.5px/1.35 var(--font-mono);color:var(--hw-muted);margin-top:2px}
+#phw .hw-block-note{margin-top:12px;border:1px solid var(--hw-line);background:var(--hw-soft);border-radius:12px;padding:11px 12px}
+#phw .hw-block-note b{display:block;font:700 11px/1.2 var(--font-sans);color:var(--hw-ink)}
+#phw .hw-block-steps{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 6px}
+#phw .hw-block-steps span{font:600 8.5px/1 var(--font-mono);color:var(--hw-accent);background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:999px;padding:5px 7px}
+#phw .hw-block-note p{margin:0;color:var(--hw-muted);font:500 9.5px/1.65 var(--font-sans)}
+#phw .hw-block-side{background:#07120f;border:1px solid #1d3a32;border-radius:var(--r-card);padding:12px;overflow:auto}
+#phw .hw-block-side h4{margin:0 0 7px;color:#d1fae5;font:700 10px/1 var(--font-mono);letter-spacing:.12em}
+#phw .hw-block-side pre{margin:0 0 12px;color:#9fd9c9;font:10px/1.65 var(--font-mono);white-space:pre-wrap}
+#phw .hw-block-side button{width:100%;border:1px solid #2a4a3f;background:#0c211a;color:#d1fae5;
+  border-radius:8px;padding:10px;font:700 11px/1 var(--font-sans);cursor:pointer}
+#phw .hw-block-side button:hover{border-color:var(--hw-accent);color:#fff}
+
+/* ---------- 提示条 ---------- */
+#phw .hw-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);opacity:0;pointer-events:none;
+  background:var(--hw-ink);color:var(--hw-panel);padding:9px 16px;border-radius:999px;z-index:999;
+  font:600 11px/1 var(--font-sans);transition:.22s;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#phw .hw-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 配色设置 ---------- */
+.accent-grid{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 7px}
+.accent-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--ink);border-radius:999px;padding:5px 9px 5px 5px;cursor:pointer;font:600 10.5px/1 var(--font-sans)}
+.accent-chip i{width:18px;height:18px;border-radius:50%;display:block;background:var(--ac);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.accent-chip.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(45,212,191,.16);color:var(--blue)}
+.accent-custom{display:flex;align-items:center;gap:8px;margin:7px 0 2px}
+.accent-custom input[type=color]{width:34px;height:28px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:2px}
+.accent-custom span{flex:1;font:500 10px/1.4 var(--font-sans);color:var(--muted)}
+.accent-custom code{font:600 10px/1 var(--font-mono);color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:6px 7px}
+.set-row select#setRadius{max-width:150px}
+
+/* ---------- 积木工坊 UI 精修 ---------- */
+body.v2.v2.dash .blk-pal{background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+body.v2.v2.dash .blk-pal-hd{padding:12px 13px;background:var(--surface)}
+body.v2.v2.dash .blk-pal-hd b{font-size:12.5px;letter-spacing:.04em}
+body.v2.v2.dash .blk-pal-hd span{font-size:9.5px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:999px;padding:4px 6px;display:inline-block;margin-top:2px}
+body.v2.v2.dash .pal-g{margin-bottom:13px}
+body.v2.v2.dash .pal-h{font-size:8.5px;color:var(--muted);margin:0 0 6px;padding:0 3px}
+body.v2.v2.dash .pal-b{--pc:#64748b;border:1px solid var(--line);border-left:3px solid var(--pc);
+  background:var(--surface);border-radius:10px!important;padding:8px 9px;margin:4px 0;
+  font-weight:600;color:var(--ink-2);box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s}
+body.v2.v2.dash .pal-b:hover{border-color:var(--pc);color:var(--ink);background:var(--surface-2);transform:translateX(2px)}
+body.v2.v2.dash .pal-b i{width:4px;height:15px;background:var(--pc);border-radius:2px;opacity:.9}
+body.v2.v2.dash .pal-var{--pc:#16a34a}body.v2.v2.dash .pal-io{--pc:#0284c7}
+body.v2.v2.dash .pal-ctl{--pc:#d97706}body.v2.v2.dash .pal-arr{--pc:#7c3aed}
+body.v2.v2.dash .pal-fn{--pc:#db2777}body.v2.v2.dash .pal-misc{--pc:#64748b}
+body.v2.v2.dash .pal-hw{--pc:#0f766e;background:linear-gradient(90deg,rgba(45,212,191,.08),var(--surface))}
+body.v2.v2.dash .blk-tip{font-size:9.5px;line-height:1.65;padding:9px 12px}
+body.v2.v2.dash .blk-bar{background:linear-gradient(180deg,var(--surface),var(--surface-2));padding:8px 11px}
+body.v2.v2.dash .blk-title{font-size:9px;letter-spacing:.14em}
+body.v2.v2.dash .blk-bar button{border-radius:7px!important;padding:5px 8px;background:var(--surface);font-size:9.5px}
+body.v2.v2.dash .blk-tree{background:radial-gradient(circle at 1px 1px,rgba(100,140,130,.14) 1px,transparent 0);
+  background-size:16px 16px;padding:13px}
+body.v2.v2.dash .blk-root{border:1.5px dashed var(--line-strong);border-radius:12px;background:rgba(255,255,255,.28);padding:9px}
+body.dark .blk-root{background:rgba(10,18,16,.35)}
+body.v2.v2.dash .gblk{border:1px solid var(--line);border-left:4px solid var(--pc,#64748b);
+  border-radius:10px!important;background:var(--surface);margin:6px 0;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden}
+body.v2.v2.dash .gblk.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,212,191,.12)}
+body.v2.v2.dash .gblk.blk-var{--pc:#16a34a}body.v2.v2.dash .gblk.blk-io{--pc:#0284c7}
+body.v2.v2.dash .gblk.blk-ctl{--pc:#d97706}body.v2.v2.dash .gblk.blk-arr{--pc:#7c3aed}
+body.v2.v2.dash .gblk.blk-fn{--pc:#db2777}body.v2.v2.dash .gblk.blk-misc{--pc:#64748b}
+body.v2.v2.dash .gblk.blk-hw{--pc:#0f766e}
+body.v2.v2.dash .blk-hd{padding:7px 9px;gap:5px 7px}
+body.v2.v2.dash .blk-name{font-size:10.5px}
+body.v2.v2.dash .bf input,body.v2.v2.dash .bf select{border-radius:6px!important;background:var(--surface-2);
+  color:var(--ink);border-color:var(--line)}
+body.v2.v2.dash .blk-sub{margin:0 8px 7px 16px;border-left:1.5px dashed var(--line-strong)}
+body.v2.v2.dash .blk-hwbadge{font:700 8px/1 var(--font-mono);color:var(--blue);border:1px solid currentColor;
+  border-radius:999px;padding:3px 5px;margin-left:4px}
+body.v2.v2.dash .blk-empty{border:1px dashed var(--line);border-radius:10px;padding:18px 12px;background:var(--surface-2)}
+
+@media (max-width:1180px){
+  #phw .hw-design{grid-template-columns:220px minmax(0,1fr) 260px}
+  #phw .hw-case{grid-template-columns:minmax(0,1fr) 290px}
+}
+@media (max-width:900px){
+  #phw .hw-app{height:auto;min-height:0;padding:10px 10px 20px}
+  #phw .hw-design{display:flex;flex-direction:column;height:auto}
+  #phw .hw-palette{max-height:270px}
+  #phw .hw-parts{grid-template-columns:repeat(3,1fr)}
+  #phw .hw-boardwrap{min-height:460px}
+  #phw .hw-inspect{max-height:340px}
+  #phw .hw-case,#phw .hw-screen,#phw .hw-blocks{display:flex;flex-direction:column;height:auto}
+  #phw .hw-case-stage{min-height:380px}
+  #phw .hw-case-form,#phw .hw-screen-side{max-height:none}
+  #phw .hw-firmware{min-height:620px}
+  #phw .hw-tabs button{min-width:96px;font-size:10.5px}
+  #phw .hw-head h2{font-size:19px}
+}
+@media (max-width:560px){
+  #phw .hw-parts{grid-template-columns:1fr 1fr}
+  #phw .hw-actions button{padding:8px;font-size:10.5px}
+  #phw .hw-actions button[data-hw="export"],#phw .hw-actions button[data-hw="import"]{display:none}
+  #phw .hw-block-grid{grid-template-columns:1fr}
+  #phw .hw-matrix{width:88vw}
+}
+
+/* ---------- 总览硬件入口 ---------- */
+body.v2.v2.dash .hw-banner{
+  max-width:1180px;margin:6px auto 0;padding:12px 15px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--blue) 11%,var(--surface)),var(--surface) 62%);
+  border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));border-radius:var(--r-card);
+  box-shadow:0 4px 16px rgba(10,50,45,.05);
+}
+body.v2.v2.dash .hw-banner-ic{width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;
+  display:grid;place-items:center;font:800 20px/1 var(--font-mono);flex:0 0 auto;box-shadow:0 5px 14px color-mix(in srgb,var(--blue) 28%,transparent)}
+body.v2.v2.dash .hw-banner-t{min-width:200px;flex:1}
+body.v2.v2.dash .hw-banner-t b{display:block;font:800 14px/1.2 var(--font-sans);color:var(--ink)}
+body.v2.v2.dash .hw-banner-t span{display:block;font:500 10.5px/1.4 var(--font-mono);color:var(--muted);margin-top:2px}
+body.v2.v2.dash .hw-banner-tags{display:flex;gap:4px;flex-wrap:wrap}
+body.v2.v2.dash .hw-banner-tags em{font:600 9px/1 var(--font-mono);font-style:normal;color:var(--blue);
+  background:color-mix(in srgb,var(--blue) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--blue) 20%,var(--line));
+  border-radius:999px;padding:5px 7px}
+body.v2.v2.dash .hw-banner>button{border:0;background:var(--blue);color:#fff;border-radius:var(--r-ctl);
+  padding:10px 13px;font:700 11.5px/1 var(--font-sans);cursor:pointer;white-space:nowrap}
+body.v2.v2.dash .hw-banner>button span{margin-left:5px}
+body.v2.v2.dash .hw-banner>button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media (max-width:760px){
+  body.v2.v2.dash .hw-banner{margin:8px 12px 0;flex-wrap:wrap}
+  body.v2.v2.dash .hw-banner-tags{display:none}
+  body.v2.v2.dash .hw-banner>button{margin-left:auto}
+}
+
+</style>
 
 </head>
 <body class="dash v2">
@@ -1879,6 +2331,7 @@ body.v2.v2.dash:not(.dark) .set-ft{
     <p class="shell-cap">工具</p>
     <button type="button" class="shell-item" data-work="edit"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>代码工坊</span></button>
     <button type="button" class="shell-item" data-work="hdr"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><span>自定义头文件</span></button>
+    <button type="button" class="shell-item" data-view="phw"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 9h6v6H9zM5 9H2M5 15H2M22 9h-3M22 15h-3M9 5V2M15 5V2M9 22v-3M15 22v-3"/></svg><span>硬件工坊</span><span class="shell-tag">NEW</span></button>
     <button type="button" class="shell-item" data-view="pai"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg><span>AI 助教</span><span class="shell-tag">桌面</span></button>
     <p class="shell-cap">系统</p>
     <button type="button" class="shell-item" data-settings><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-2.8-2.8.1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.6-1H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2.8-2.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 2.8V2.6h4v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 2.8 2.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z"/></svg><span>个人设置</span></button>
@@ -1902,11 +2355,12 @@ body.v2.v2.dash:not(.dark) .set-ft{
   <div class="hero-inner">
     <p class="eyebrow">期末成果展示 · 电子作品</p>
     <h1>C++ <em>1–5 级</em> 知识星图</h1>
-    <p class="lead">五个等级的知识讲解、一个练习题库，再加一个能直接跑的<b>代码工坊</b>。133 道题可以按等级、题型筛着做，每题下面都能直接写答案检查；左下角点开工坊，就能自己写、自己跑 C++，覆盖万能头（bits/stdc++.h）的常用功能。</p>
+    <p class="lead">五个等级的知识讲解、一个练习题库，再加一个能直接跑的<b>代码工坊</b>和一个能画板子、配外壳、生成固件的<b>硬件工坊</b>。133 道题可以按等级、题型筛着做；硬件工坊里能拖 100+ 种常见元件，连引脚、设计 PCB、调 LED 点阵，最后导出 C++。</p>
     <div class="meta">
       <span class="chip">作者：<b>唐怀宇</b></span>
       <span class="chip">六年级 6 班</span>
       <span class="chip">5 个等级 · 133 道练习 · 可运行代码</span>
+      <span class="chip">硬件工坊 · 100+ 元件 · C++ 固件</span>
       <span class="chip">2026 年 12 月 15 日提交</span>
     </div>
     <div class="ladder" aria-hidden="true">
@@ -1924,10 +2378,16 @@ body.v2.v2.dash:not(.dark) .set-ft{
       <div class="hc-foot">运行结果 · 15</div>
     </aside>
   </div>
+<div class="hw-banner">
+  <div class="hw-banner-ic">⌘</div>
+  <div class="hw-banner-t"><b>硬件工坊 · 新</b><span>电路板绘制 / 100+ 元件 / 外壳结构 / LED 点阵 / C++ 固件</span></div>
+  <div class="hw-banner-tags"><em>ESP32</em><em>PCB</em><em>3D 外壳</em><em>积木</em></div>
+  <button type="button" data-view="phw">打开硬件工坊 <span>→</span></button>
+</div>
 <section class="ov-grid" id="ovGrid">
   <article class="ov-card"><span class="n">5</span><b>个等级</b><p>从程序骨架、数组、函数，一直走到指针、结构体和 STL。</p><button type="button" class="ov-go" data-view="p1">从一级开始</button></article>
   <article class="ov-card"><span class="n">133</span><b>道练习题</b><p>填空、判断、单选、多选、问答和编程题，按等级和题型筛。</p><button type="button" class="ov-go" data-view="px">去题库</button></article>
-  <article class="ov-card"><span class="n">21</span><b>种积木</b><p>不会写也能先拼逻辑，再转成 C++ 直接跑。</p><button type="button" class="ov-go" data-work="edit">打开工坊</button></article>
+  <article class="ov-card"><span class="n">31</span><b>种积木</b><p>代码积木 + 10 种硬件积木，不会写也能先拼逻辑，再转成 C++。</p><button type="button" class="ov-go" data-work="edit">打开工坊</button></article>
   <article class="ov-card"><span class="n">AI</span><b>助教</b><p>桌面版可用的 C++ 问答助手，密钥只存在本机。</p><button type="button" class="ov-go" data-view="pai">看看</button></article>
 </section>
 <div class="ov-lower">
@@ -1947,6 +2407,7 @@ body.v2.v2.dash:not(.dark) .set-ft{
       <button type="button" data-view="px"><b>题库</b><span>133 道分级练习</span></button>
       <button type="button" data-work="edit"><b>代码工坊</b><span>写 C++、跑 C++</span></button>
       <button type="button" data-work="hdr"><b>自定义头文件</b><span>最多 20 个，可存个人仓库</span></button>
+      <button type="button" data-view="phw"><b>硬件工坊</b><span>电路板 · 外壳 · LED 屏幕 · 固件</span></button>
       <button type="button" data-view="pai"><b>AI 助教</b><span>桌面版可用</span></button>
       <a href="desktop/cppstar.exe" download="C++知识星图.exe"><b>下载桌面版</b><span>Windows · 约 6.2 MB</span></a>
     </div>
@@ -5888,6 +6349,181 @@ cout &lt;&lt; v[0];</pre>
   </div>
 </section>
 
+<!-- ==================== 硬件工坊 ==================== -->
+<section class="panel hw-page" id="phw" role="tabpanel">
+  <div class="hw-app">
+    <header class="hw-head">
+      <div class="hw-head-t">
+        <span class="hw-eyebrow">HARDWARE STUDIO · C++</span>
+        <h2>硬件工坊 <em>LAB</em></h2>
+        <p>拖元件、连引脚、画电路板，再配外壳和 LED 屏幕；最后直接生成能烧录的 C++。</p>
+      </div>
+      <div class="hw-actions">
+        <button type="button" data-hw="demo">示例板</button>
+        <button type="button" data-hw="save">保存</button>
+        <button type="button" data-hw="export">导出</button>
+        <button type="button" data-hw="import">导入</button>
+        <button type="button" data-hw="theme">配色</button>
+        <button type="button" class="pri" data-hw="firmware">C++ 固件</button>
+      </div>
+    </header>
+
+    <nav class="hw-tabs" aria-label="硬件工坊标签">
+      <button type="button" class="on" data-hwt="design">电路设计</button>
+      <button type="button" data-hwt="case">外壳结构</button>
+      <button type="button" data-hwt="screen">LED 屏幕</button>
+      <button type="button" data-hwt="firmware">C++ 固件</button>
+      <button type="button" data-hwt="blocks">图形化硬件</button>
+    </nav>
+
+    <!-- 电路设计 -->
+    <div class="hw-view hw-design" data-hwview="design">
+      <aside class="hw-palette">
+        <div class="hw-search"><span>⌕</span><input id="hwSearch" type="search" placeholder="搜 ESP32、OLED、DHT22…" autocomplete="off"><kbd>100+</kbd></div>
+        <div class="hw-cats" id="hwCats"></div>
+        <div class="hw-parts" id="hwParts"></div>
+        <div class="hw-pfoot"><span>拖到板子上，或单击添加</span><button type="button" data-hw="custom">＋ 自定义</button></div>
+      </aside>
+
+      <section class="hw-boardwrap">
+        <div class="hw-boardbar">
+          <div class="hw-modes">
+            <button type="button" class="on" data-hwmode="select">选择</button>
+            <button type="button" data-hwmode="wire">连线</button>
+          </div>
+          <span class="hw-hint" id="hwHint">拖动元件摆位置；点元件两侧的圆点开始连线。</span>
+          <div class="hw-zoomers">
+            <button type="button" data-hwzoom="out" title="缩小">−</button><b id="hwZoom">100%</b><button type="button" data-hwzoom="in" title="放大">＋</button>
+          </div>
+        </div>
+        <div class="hw-canvas" id="hwCanvas">
+          <div class="hw-space" id="hwSpace">
+            <div class="hw-board" id="hwBoard">
+              <div class="hw-silk" id="hwSilk"><b>CPPSTAR · HW-01</b>REV A · 2 LAYER · 1.6 mm</div>
+              <svg class="hw-wires" id="hwWires" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div id="hwPartsLayer"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hw-status">
+          <span class="dot"></span><span id="hwSaveState">本地自动保存</span>
+          <span>元件 <b id="hwPartCount">0</b></span>
+          <span>连线 <b id="hwWireCount">0</b></span>
+          <span>板子 <b id="hwBoardSize">110 × 70 mm</b></span>
+          <span id="hwStatusMsg">就绪</span>
+        </div>
+      </section>
+
+      <aside class="hw-inspect">
+        <div class="hw-itabs">
+          <button type="button" class="on" data-hwt2="props">属性</button>
+          <button type="button" data-hwt2="code">C++</button>
+        </div>
+        <div class="hw-inspect-body" id="hwProps"></div>
+        <pre class="hw-codepeek" id="hwCodePeek"></pre>
+      </aside>
+    </div>
+
+    <!-- 外壳 -->
+    <div class="hw-view hw-case" data-hwview="case" hidden>
+      <div class="hw-case-stage">
+        <div class="hw-case-rig" id="hwCaseRig">
+          <div class="hw-case-top"></div>
+          <div class="hw-case-side"></div>
+          <div class="hw-case-front">
+            <div class="hw-case-screen" id="hwCaseScreen"></div>
+            <div class="hw-case-vents" id="hwCaseVents"></div>
+            <span class="hw-case-stand a"></span><span class="hw-case-stand b"></span>
+            <span class="hw-case-stand c"></span><span class="hw-case-stand d"></span>
+            <span class="hw-case-label" id="hwCaseLabel">CPPSTAR · HW-01</span>
+          </div>
+        </div>
+      </div>
+      <div class="hw-case-form">
+        <h3>外壳配置</h3>
+        <div class="hw-field"><span>宽度 mm</span><input type="number" id="hwCaseW" min="30" max="260" value="118"></div>
+        <div class="hw-field"><span>高度 mm</span><input type="number" id="hwCaseH" min="30" max="220" value="78"></div>
+        <div class="hw-field"><span>厚度 mm</span><input type="number" id="hwCaseD" min="10" max="120" value="28"></div>
+        <div class="hw-field"><span>壁厚 mm</span><input type="number" id="hwCaseWall" min="1" max="8" step="0.5" value="2"></div>
+        <div class="hw-field"><span>材质</span><select id="hwCaseMat"><option>透明亚克力</option><option>PLA 3D 打印</option><option>PETG 3D 打印</option><option>铝合金</option><option>ABS 注塑</option></select></div>
+        <div class="hw-field"><span>外壳颜色</span><input type="color" id="hwCaseColor" value="#d9f7ee"></div>
+        <label class="hw-check"><input type="checkbox" id="hwCaseVent" checked>开散热栅格</label>
+        <label class="hw-check"><input type="checkbox" id="hwCaseStand" checked>四角 M3 铜柱</label>
+        <label class="hw-check"><input type="checkbox" id="hwCaseCut" checked>屏幕开孔</label>
+        <label class="hw-check"><input type="checkbox" id="hwCaseFan">加 5V 风扇位</label>
+        <p class="hw-case-tip">这里做的是外观和结构配置，生成固件时会带上板子尺寸、孔位和屏幕开口参数，方便后面画 3D 模型。</p>
+      </div>
+    </div>
+
+    <!-- LED 屏幕 -->
+    <div class="hw-view hw-screen" data-hwview="screen" hidden>
+      <div class="hw-matrix-wrap">
+        <div class="hw-matrix" id="hwMatrix" aria-label="16×16 LED 点阵"></div>
+        <div class="hw-matrix-tools">
+          <button type="button" data-hwm="clear">清空</button>
+          <button type="button" data-hwm="fill">全亮</button>
+          <button type="button" data-hwm="invert">反色</button>
+          <button type="button" data-hwm="smile">笑脸</button>
+          <button type="button" data-hwm="heart">爱心</button>
+          <button type="button" data-hwm="cpp">C++</button>
+        </div>
+      </div>
+      <aside class="hw-screen-side">
+        <h3>屏幕参数</h3>
+        <div class="hw-field"><span>类型</span><select id="hwScreenType"><option>16×16 LED 点阵</option><option>0.96" OLED</option><option>1.3" TFT</option><option>2.8" IPS</option></select></div>
+        <div class="hw-field"><span>接口</span><select id="hwScreenBus"><option>I2C</option><option>SPI</option><option>并行 8080</option></select></div>
+        <div class="hw-field"><span>亮度</span><input type="range" id="hwScreenBright" min="10" max="100" value="80"></div>
+        <div class="hw-field"><span>刷新率</span><input type="number" id="hwScreenFps" min="1" max="120" value="30"> </div>
+        <p class="hw-screen-meta" id="hwScreenMeta">16×16 · 256 颗 LED · 30 FPS</p>
+        <div class="hw-screen-preview" id="hwScreenPreview"></div>
+        <p class="hw-case-tip">点格子画图案。生成固件时会把当前帧转成 <code>uint16_t frame[16]</code> 数组。</p>
+      </aside>
+    </div>
+
+    <!-- C++ 固件 -->
+    <div class="hw-view hw-firmware" data-hwview="firmware" hidden>
+      <div class="hw-fwbar">
+        <b>固件 C++ <span id="hwFwMeta">ESP32 · Arduino</span></b>
+        <button type="button" data-hwf="regen">重新生成</button>
+        <button type="button" data-hwf="copy">复制代码</button>
+        <button type="button" data-hwf="download">下载 .ino</button>
+        <button type="button" class="pri" data-hwf="editor">送进代码工坊</button>
+      </div>
+      <textarea class="hw-code" id="hwFw" spellcheck="false" aria-label="硬件固件代码"></textarea>
+    </div>
+
+    <!-- 图形化硬件 -->
+    <div class="hw-view hw-blocks" data-hwview="blocks" hidden>
+      <div class="hw-block-main">
+        <h3>硬件积木已经接进代码工坊</h3>
+        <p>不会写 C++ 也能先拼：初始化板子、设置引脚、点亮 LED、读传感器、刷屏幕、延时、串口输出。生成的是能直接跑的硬件仿真 C++，再接真实固件。</p>
+        <div class="hw-block-grid" id="hwBlockCards"></div>
+        <div class="hw-btnrow"><button type="button" class="pri" id="hwOpenBlocks">打开积木工坊 · 硬件分类</button></div>
+        <div class="hw-block-note">
+          <b>从积木到真实固件</b>
+          <div class="hw-block-steps"><span>① 拖积木</span><span>② 生成 C++</span><span>③ 仿真运行</span><span>④ 导出 .ino</span></div>
+          <p>积木里的引脚号和电路设计保持同一套约定：LED 2、按键 4、DHT 15、蜂鸣器 14、I2C 21/22。先生成仿真代码确认逻辑，再把「硬件工坊 → C++ 固件」里的代码放进 Arduino IDE。</p>
+        </div>
+      </div>
+      <aside class="hw-block-side">
+        <h4>HARDWARE BLOCKS · 10</h4>
+        <pre id="hwBlockPreview">// 硬件积木示例
+硬件开始 "ESP32 DevKit"
+设置引脚 2 为 输出
+点亮 LED 2 为 亮
+延时 500 ms
+LED 屏幕显示 "Hello, hardware!"
+串口输出 "temp = " &lt;&lt; temp</pre>
+        <button type="button" id="hwBlockDemo">在工坊里载入这个示例</button>
+      </aside>
+    </div>
+
+    <input type="file" id="hwImportFile" accept="application/json,.json" hidden>
+    <div class="hw-toast" id="hwToast"></div>
+  </div>
+</section>
+
+
 <div class="work-mask" id="workMask" hidden>
   <div class="work" role="dialog" aria-label="代码工坊">
     <div class="work-top">
@@ -5952,6 +6588,7 @@ cout &lt;&lt; v[0];</pre>
           <button type="button" id="blkUndo">撤销</button>
           <button type="button" id="blkClear">清空</button>
           <button type="button" id="blkDemo">载入示例</button>
+          <button type="button" id="blkHwDemo">硬件示例</button>
         </div>
         <div class="blk-tree" id="blkTree"></div>
         <p class="blk-tip2">变量、输入输出、条件、循环、数组、函数都能拼；生成的是标准 C++，可以直接跑。</p>
@@ -6044,6 +6681,20 @@ cout &lt;&lt; v[0];</pre>
       <section>
         <h4>界面</h4>
         <label class="set-row" for="setTheme"><span>界面风格</span><select id="setTheme"><option value="light">浅色 · 薄荷工作台</option><option value="dark">深色 · 星图终端</option></select></label>
+        <label class="set-row" for="setRadius"><span>圆角风格</span><select id="setRadius"><option value="std">标准 · 18 / 12</option><option value="soft">更圆 · 24 / 16</option><option value="tight">收紧 · 12 / 8</option></select></label>
+      </section>
+      <section>
+        <h4>界面配色</h4>
+        <div class="accent-grid" id="accentGrid">
+          <button type="button" class="accent-chip" data-accent="mint" style="--ac:#0f766e"><i></i>薄荷</button>
+          <button type="button" class="accent-chip" data-accent="ocean" style="--ac:#2563eb"><i></i>海蓝</button>
+          <button type="button" class="accent-chip" data-accent="violet" style="--ac:#7c3aed"><i></i>星紫</button>
+          <button type="button" class="accent-chip" data-accent="rose" style="--ac:#db2777"><i></i>玫红</button>
+          <button type="button" class="accent-chip" data-accent="amber" style="--ac:#b45309"><i></i>琥珀</button>
+          <button type="button" class="accent-chip" data-accent="cyan" style="--ac:#0891b2"><i></i>青蓝</button>
+        </div>
+        <div class="accent-custom"><input type="color" id="setAccentHex" value="#0f766e" aria-label="自定义强调色"><span>自定义强调色：按钮、链接、选中态和硬件工坊一起变</span><code id="setAccentVal">#0F766E</code></div>
+        <p class="set-note">配色按账号保存在浏览器里，和深浅色主题互不影响。</p>
       </section>
       <section>
         <h4>桌面版</h4>
@@ -10127,7 +10778,16 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     }
   })();
 
-  var DEF = { ed: 15, read: 16, ac: true, pair: true, indent: 4, lay: 'row' };
+  var DEF = { ed: 15, read: 16, ac: true, pair: true, indent: 4, lay: 'row', accent: 'mint', radius: 'std' };
+  var ACCENTS = {
+    mint:  { name:'薄荷', light:['#0f766e','#0b5f59','#14b8a6'], dark:['#2dd4bf','#14b8a6','#5eead4'] },
+    ocean: { name:'海蓝', light:['#2563eb','#1d4ed8','#60a5fa'], dark:['#60a5fa','#3b82f6','#93c5fd'] },
+    violet:{ name:'星紫', light:['#7c3aed','#6d28d9','#a78bfa'], dark:['#a78bfa','#8b5cf6','#c4b5fd'] },
+    rose:  { name:'玫红', light:['#db2777','#be185d','#f472b6'], dark:['#f472b6','#ec4899','#f9a8d4'] },
+    amber: { name:'琥珀', light:['#b45309','#92400e','#f59e0b'], dark:['#fbbf24','#f59e0b','#fcd34d'] },
+    cyan:  { name:'青蓝', light:['#0891b2','#0e7490','#22d3ee'], dark:['#22d3ee','#06b6d4','#67e8f9'] }
+  };
+  var ROUND = { std:[18,12], soft:[24,16], tight:[12,8] };
   var S = null, saveTimer = null;
 
   function nick(){
@@ -10147,6 +10807,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         if (typeof o.pair === 'boolean') base.pair = o.pair;
         if (o.indent === 2 || o.indent === 4) base.indent = o.indent;
         if (o.lay === 'row' || o.lay === 'col') base.lay = o.lay;
+        if (typeof o.accent === 'string' && (ACCENTS[o.accent] || /^#[0-9a-fA-F]{6}$/.test(o.accent))) base.accent = o.accent;
+        if (o.radius === 'std' || o.radius === 'soft' || o.radius === 'tight') base.radius = o.radius;
       }
     } catch(e){}
     return base;
@@ -10182,13 +10844,48 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (ta) { ta.style.fontSize = S.ed + 'px'; ta.style.lineHeight = '1.66'; }
     if (hl) { hl.style.fontSize = S.ed + 'px'; hl.style.lineHeight = '1.66'; }
     if (gut) { gut.style.fontSize = Math.max(10, S.ed - 2) + 'px'; gut.style.lineHeight = '1.66'; }
+    var rr = ROUND[S.radius] || ROUND.std;
+    document.body.style.setProperty('--r-card', rr[0] + 'px');
+    document.body.style.setProperty('--r-ctl', rr[1] + 'px');
+    if (window.CPP_ACCENT && window.CPP_ACCENT.apply) window.CPP_ACCENT.apply();
     setLayout(S.lay, true);
     var who = document.getElementById('setWho');
     if (who) who.textContent = nick() || '本地游客';
   }
 
+  /* ---------- 界面配色 ---------- */
+  function hexRgb(h){
+    h = String(h || '#0f766e').replace('#','');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    return { r:(n>>16)&255, g:(n>>8)&255, b:n&255 };
+  }
+  function shade(hex, p){
+    var c = hexRgb(hex), t = p < 0 ? 0 : 255, a = Math.abs(p);
+    var r = Math.round(c.r + (t-c.r)*a), g = Math.round(c.g + (t-c.g)*a), b = Math.round(c.b + (t-c.b)*a);
+    return '#' + [r,g,b].map(function(x){ return x.toString(16).padStart(2,'0'); }).join('');
+  }
+  function accentTriple(){
+    var custom = /^#[0-9a-fA-F]{6}$/.test(S.accent || '');
+    var key = custom ? '' : (ACCENTS[S.accent] ? S.accent : 'mint');
+    var dark = document.body.classList.contains('dark');
+    if (custom) {
+      return dark
+        ? [shade(S.accent,.45), shade(S.accent,.18), shade(S.accent,.66)]
+        : [S.accent, shade(S.accent,-.18), shade(S.accent,.38)];
+    }
+    return ACCENTS[key][dark ? 'dark' : 'light'];
+  }
+  function applyAccent(){
+    if (!S) return;
+    var tri = accentTriple();
+    document.body.style.setProperty('--blue', tri[0]);
+    document.body.style.setProperty('--blue-600', tri[1]);
+    document.body.style.setProperty('--blue-400', tri[2]);
+  }
+  window.CPP_ACCENT = { apply: applyAccent };
+
   /* ---------- 表单 ---------- */
-  /* ---------- 同步码：把本机所有学习数据打包成一段文字 ---------- */
   function b64enc(str){
     try {
       var bytes = new TextEncoder().encode(str), bin = '';
@@ -10206,7 +10903,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
       if (k === 'cpp_users_v1' || k === 'cpp_session_v1' || k === 'cpp_gh_map_v1' ||
-          /^cpp_(prog|hdr|set|blocks)_v1_/.test(k)) out.push(k);
+          /^cpp_(prog|hdr|set|blocks|hw)_v1_/.test(k)) out.push(k);
     }
     return out;
   }
@@ -10223,7 +10920,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (!o || !o.data || typeof o.data !== 'object') throw new Error('同步码内容不完整');
     var n = 0;
     Object.keys(o.data).forEach(function(k){
-      if (typeof o.data[k] === 'string' && /^cpp_(users|session|gh_map|prog|hdr|set|blocks)_v1(_|$)/.test(k)) {
+      if (typeof o.data[k] === 'string' && /^cpp_(users|session|gh_map|prog|hdr|set|blocks|hw)_v1(_|$)/.test(k)) {
         localStorage.setItem(k, o.data[k]); n++;
       }
     });
@@ -10243,6 +10940,15 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (pr) pr.checked = !!S.pair;
     if (ind) ind.value = String(S.indent);
     if (lay) lay.value = S.lay;
+    var rad = document.getElementById('setRadius');
+    if (rad) rad.value = S.radius;
+    var hex = document.getElementById('setAccentHex');
+    var hv = document.getElementById('setAccentVal');
+    if (hex) hex.value = ACCENTS[S.accent] ? ACCENTS[S.accent].light[0] : (/^#[0-9a-fA-F]{6}$/.test(S.accent) ? S.accent : '#0f766e');
+    if (hv && hex) hv.textContent = hex.value.toUpperCase();
+    Array.prototype.forEach.call(document.querySelectorAll('#accentGrid [data-accent]'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-accent') === S.accent);
+    });
   }
 
   function bindForm(){
@@ -10256,6 +10962,13 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (pr) pr.addEventListener('change', function(){ S.pair = pr.checked; save(); });
     if (ind) ind.addEventListener('change', function(){ S.indent = +ind.value === 2 ? 2 : 4; save(); });
     if (lay) lay.addEventListener('change', function(){ S.lay = lay.value === 'row' ? 'row' : 'col'; setLayout(S.lay, true); save(); });
+    var rad = document.getElementById('setRadius');
+    if (rad) rad.addEventListener('change', function(){ S.radius = ROUND[rad.value] ? rad.value : 'std'; apply(); save(); });
+    var hex = document.getElementById('setAccentHex');
+    if (hex) hex.addEventListener('input', function(){ S.accent = hex.value; apply(); save(); syncForm(); });
+    Array.prototype.forEach.call(document.querySelectorAll('#accentGrid [data-accent]'), function(b){
+      b.addEventListener('click', function(){ S.accent = b.getAttribute('data-accent'); apply(); save(); syncForm(); });
+    });
     var dft = document.getElementById('setDefault');
     if (dft) dft.addEventListener('click', function(){
       S = clone(DEF); syncForm(); apply(); save();
@@ -10589,10 +11302,48 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     ]},
     comment: { cat: 'misc', t: '注释', fields: [
       { k:'text', kind:'text', v:'说明一下', w:220 }
+    ]},
+    hwBegin: { cat: 'hw', t: '硬件开始', fields: [
+      { k:'board', kind:'select', opts:['ESP32 DevKit','Arduino Uno','Raspberry Pi Pico','STM32 Blue Pill'], v:'ESP32 DevKit' }
+    ]},
+    hwPin: { cat: 'hw', t: '设置引脚', fields: [
+      { k:'pin', kind:'text', v:'13', w:40 },
+      { k:'mode', kind:'select', opts:['输出','输入','输入上拉'], v:'输出' }
+    ]},
+    hwLed: { cat: 'hw', t: '点亮 LED', fields: [
+      { k:'pin', kind:'text', v:'13', w:40 },
+      { k:'value', kind:'select', opts:['亮','灭','闪烁'], v:'亮' }
+    ]},
+    hwPwm: { cat: 'hw', t: 'PWM 调光', fields: [
+      { k:'pin', kind:'text', v:'2', w:40 },
+      { k:'value', kind:'text', v:'128', w:56 }
+    ]},
+    hwRead: { cat: 'hw', t: '读取引脚', fields: [
+      { k:'name', kind:'text', v:'button', w:64 },
+      { k:'pin', kind:'text', v:'4', w:40 }
+    ]},
+    hwSensor: { cat: 'hw', t: '读取传感器', fields: [
+      { k:'name', kind:'text', v:'temp', w:56 },
+      { k:'sensor', kind:'select', opts:['DHT11','DHT22','光线','土壤','超声波'], v:'DHT22' },
+      { k:'pin', kind:'text', v:'15', w:40 }
+    ]},
+    hwScreen: { cat: 'hw', t: 'LED 屏幕显示', fields: [
+      { k:'text', kind:'text', v:'Hello hardware', w:230 }
+    ]},
+    hwDelay: { cat: 'hw', t: '延时', fields: [
+      { k:'ms', kind:'text', v:'500', w:64 }
+    ]},
+    hwSerial: { cat: 'hw', t: '串口输出', fields: [
+      { k:'expr', kind:'text', v:'"hello"', w:220 }
+    ]},
+    hwTone: { cat: 'hw', t: '蜂鸣器响', fields: [
+      { k:'pin', kind:'text', v:'14', w:40 },
+      { k:'freq', kind:'text', v:'1200', w:56 }
     ]}
   };
 
   var PAL = [
+    { k:'硬件 · NEW', cat:'hw', items:['hwBegin','hwPin','hwLed','hwPwm','hwRead','hwSensor','hwScreen','hwDelay','hwSerial','hwTone'] },
     { k:'变量', cat:'var', items:['var','assign','inc'] },
     { k:'输入输出', cat:'io', items:['out','outn','in','getline'] },
     { k:'控制', cat:'ctl', items:['if','forN','while','foreach','brk','cont'] },
@@ -10711,6 +11462,28 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         return ind + 'return' + (e ? ' ' + e : '') + ';';
       }
       case 'comment': return ind + '// ' + s(f.text, '');
+      case 'hwBegin': return ind + '// 硬件平台：' + s(f.board, 'ESP32 DevKit') + '（C++ / Arduino）';
+      case 'hwPin': {
+        var mode = s(f.mode, '输出');
+        var mv = mode === '输入上拉' ? 2 : mode === '输入' ? 0 : 1;
+        return ind + 'pinMode(' + s(f.pin, '13') + ', ' + mv + ');  // ' + mode;
+      }
+      case 'hwLed': {
+        var pin = s(f.pin, '13'), v = s(f.value, '亮');
+        if (v === '闪烁') return ind + 'digitalWrite(' + pin + ', 1); delay(200); digitalWrite(' + pin + ', 0); delay(200);';
+        return ind + 'digitalWrite(' + pin + ', ' + (v === '灭' ? 0 : 1) + ');  // LED ' + v;
+      }
+      case 'hwPwm': return ind + 'analogWrite(' + s(f.pin, '2') + ', ' + s(f.value, '128') + ');';
+      case 'hwRead': return ind + 'int ' + s(f.name, 'button') + ' = digitalRead(' + s(f.pin, '4') + ');';
+      case 'hwSensor': return ind + 'int ' + s(f.name, 'temp') + ' = analogRead(' + s(f.pin, '15') + ');  // ' + s(f.sensor, 'DHT22');
+      case 'hwScreen': {
+        var txt = s(f.text, 'Hello hardware');
+        if (!/^".*"$/.test(txt)) txt = '"' + txt.replace(/"/g, '\\"') + '"';
+        return ind + 'cout << "[LED] " << ' + txt + ' << endl;';
+      }
+      case 'hwDelay': return ind + 'delay(' + s(f.ms, '500') + ');';
+      case 'hwSerial': return ind + 'cout << ' + s(f.expr, '"hello"') + ' << endl;';
+      case 'hwTone': return ind + 'tone(' + s(f.pin, '14') + ', ' + s(f.freq, '1200') + ');';
       default: return ind + '// ' + n.type;
     }
   }
@@ -10721,7 +11494,21 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   function genAll(){
     var funcs = model.root.filter(function(n){ return n.type === 'func'; });
     var rest = model.root.filter(function(n){ return n.type !== 'func'; });
+    var hasHw = false;
+    walk(model.root, function(n){ if (String(n.type).indexOf('hw') === 0) hasHw = true; });
     var out = ['#include <bits/stdc++.h>', 'using namespace std;', ''];
+    if (hasHw) {
+      out.push('// ===== 硬件仿真层：让硬件积木也能在这里直接跑 =====');
+      out.push('void pinMode(int pin, int mode) {}');
+      out.push('void digitalWrite(int pin, int value) { cout << "[GPIO " << pin << "] " << (value ? "HIGH" : "LOW") << endl; }');
+      out.push('int digitalRead(int pin) { return 1; }');
+      out.push('void analogWrite(int pin, int value) { cout << "[PWM " << pin << "] " << value << endl; }');
+      out.push('int analogRead(int pin) { return 512; }');
+      out.push('void delay(int ms) { cout << "[延时] " << ms << " ms" << endl; }');
+      out.push('void tone(int pin, int freq) { cout << "[蜂鸣器 " << pin << "] " << freq << " Hz" << endl; }');
+      out.push('// 真实固件请在「硬件工坊 → C++ 固件」里导出。');
+      out.push('');
+    }
     funcs.forEach(function(f){
       var hasRet = false;
       walk([f], function(n){ if (n.type === 'ret') hasRet = true; });
@@ -10744,7 +11531,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var wrap = document.createElement('label');
     wrap.className = 'bf';
     var name = document.createElement('span');
-    name.textContent = ({type:'类型',name:'名字',val:'初值',expr:'值',names:'变量',cond:'条件',i:'变量',from:'从',to:'到',step:'每次加',item:'元素',arr:'数组',size:'长度',dir:'顺序',ret:'返回',params:'参数',args:'参数',text:'内容',op:'运算'})[fd.k] || fd.k;
+    name.textContent = ({type:'类型',name:'名字',val:'初值',expr:'值',names:'变量',cond:'条件',i:'变量',from:'从',to:'到',step:'每次加',item:'元素',arr:'数组',size:'长度',dir:'顺序',ret:'返回',params:'参数',args:'参数',text:'内容',op:'运算',board:'板卡',pin:'引脚',mode:'模式',value:'状态',ms:'毫秒',sensor:'传感器',freq:'频率'})[fd.k] || fd.k;
     var inp;
     if (fd.kind === 'select') {
       inp = document.createElement('select');
@@ -10945,7 +11732,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   /* 积木盒 */
   PAL.forEach(function(g){
     var box = document.createElement('div');
-    box.className = 'pal-g';
+    box.className = 'pal-g' + (g.cat === 'hw' ? ' pal-hw' : '');
     var h = document.createElement('div');
     h.className = 'pal-h'; h.textContent = g.k;
     box.appendChild(h);
@@ -11061,6 +11848,32 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   load();
   render(); genPreview();
 
+  var hwDemoBtn = document.getElementById('blkHwDemo');
+  if (hwDemoBtn) hwDemoBtn.addEventListener('click', function(){ loadHwDemo(); });
+  function loadHwDemo(){
+    pushHist();
+    model.root = [
+      mk('hwBegin', { board:'ESP32 DevKit' }),
+      mk('hwPin', { pin:'2', mode:'输出' }),
+      mk('hwLed', { pin:'2', value:'闪烁' }),
+      mk('hwDelay', { ms:'500' }),
+      mk('hwScreen', { text:'Hello, hardware!' }),
+      mk('hwSerial', { expr:'"system ready"' })
+    ];
+    sel = null; target = { id:null, which:'root' };
+    changed();
+    try { var pal = document.querySelector('.pal-hw'); if (pal) pal.scrollIntoView({ block:'nearest', behavior:'smooth' }); } catch(e){}
+  }
+  window.CPP_BLOCKS = {
+    focusHw: function(){
+      var pal = document.querySelector('.pal-hw');
+      if (pal) pal.scrollIntoView({ block:'center', behavior:'smooth' });
+      var title = document.getElementById('blkTarget');
+      if (title) title.textContent = '加到：主程序 · 硬件分类';
+    },
+    hwDemo: loadHwDemo
+  };
+
   window.addEventListener('cpp-acct', function(){ load(); sel = null; target = { id:null, which:'root' }; changed(); });
 })();
 
@@ -11086,6 +11899,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var sel = $('#setTheme');
     if (sel) sel.value = dark ? 'dark' : 'light';
     try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+    try { if (window.CPP_ACCENT && window.CPP_ACCENT.apply) window.CPP_ACCENT.apply(); } catch (e) {}
   }
   applyTheme((function () { try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } })());
 
@@ -11099,7 +11913,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     p5: ['五级 · 类与 STL', '类 / 继承 / vector / map / 算法'],
     px: ['题库', '133 道分级练习 · 横排 / 竖排'],
     err: ['易错点总表', '语法 / 运算 / 逻辑 / 边界 · 18 条'],
-    pai: ['AI 助教', '桌面版 · 本机中转 · 密钥不进网页']
+    pai: ['AI 助教', '桌面版 · 本机中转 · 密钥不进网页'],
+    phw: ['硬件工坊', '电路板 / 100+ 元件 / 外壳 / LED 屏幕 / C++ 固件']
   };
   function mark(view) {
     $$('.shell-item').forEach(function (b) { b.classList.toggle('on', b.dataset.view === view); });
@@ -11117,6 +11932,10 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       $$('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'pai'); });
       body.dataset.view = 'pai';
       aiOpen();
+    } else if (view === 'phw') {
+      $$('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'phw'); });
+      body.dataset.view = 'phw';
+      setTimeout(function(){ if (window.CPP_HW && window.CPP_HW.fit) window.CPP_HW.fit(); }, 80);
     } else if (view === 'err') {
       $$('.panel').forEach(function (p) { p.classList.remove('on'); });
       body.dataset.view = 'err';
@@ -11347,6 +12166,1185 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   /* 深链接：#pai 或 ?view=pai 直接打开 AI */
   var v = qs.get('view');
   if (v && TITLES[v]) setTimeout(function () { setView(v, true); }, 0);
+})();
+
+</script>
+<script>
+/* ================= 硬件工坊 ================= */
+(function(){
+  'use strict';
+  var root = document.getElementById('phw');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEY = 'cpp_hw_v1_';
+  var MM = 7; // 1 mm = 7 px
+
+  function nick(){
+    try { return (window.CPP_ACCOUNT && window.CPP_ACCOUNT.me()) || ''; } catch(e){ return ''; }
+  }
+  function keyFor(n){ return KEY + (n || 'guest'); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  var CATS = [
+    {id:'all', name:'全部'},
+    {id:'mcu', name:'主控'},
+    {id:'chip', name:'芯片'},
+    {id:'sbc', name:'单板机'},
+    {id:'mem', name:'内存/存储'},
+    {id:'display', name:'屏幕'},
+    {id:'sensor', name:'传感器'},
+    {id:'power', name:'电源'},
+    {id:'comm', name:'通信'},
+    {id:'actuator', name:'执行器'},
+    {id:'input', name:'输入'},
+    {id:'passive', name:'分立元件'},
+    {id:'connector', name:'接口'},
+    {id:'case', name:'外壳/结构'}
+  ];
+  var CATC = {
+    mcu:'#0f766e', sbc:'#2563eb', mem:'#7c3aed', display:'#0891b2', sensor:'#b45309',
+    power:'#dc2626', comm:'#4f46e5', actuator:'#ea580c', input:'#16a34a',
+    passive:'#64748b', connector:'#475569', case:'#92400e', chip:'#a21caf'
+  };
+
+  /* cat, badge, name, spec, w, h, pins, voltage, interface, screen */
+  var PARTS_RAW = [
+    ['mcu','ESP32','ESP32 DevKit V1','双核 240MHz · Wi-Fi/BT',150,90,30,'3.3V','Wi-Fi / BT'],
+    ['mcu','S3','ESP32-S3 DevKit','双核 LX7 · AI 加速',156,92,44,'3.3V','Wi-Fi / BLE'],
+    ['mcu','C3','ESP32-C3 Mini','RISC-V 160MHz · 低成本',128,76,22,'3.3V','Wi-Fi / BLE'],
+    ['mcu','UNO','Arduino Uno R3','ATmega328P · 16MHz',160,104,28,'5V','UART / I2C / SPI'],
+    ['mcu','NANO','Arduino Nano','ATmega328P · 小型板',126,74,30,'5V','UART / I2C / SPI'],
+    ['mcu','MEGA','Arduino Mega 2560','ATmega2560 · 54 IO',186,112,54,'5V','UART / I2C / SPI'],
+    ['mcu','PICO','Raspberry Pi Pico','RP2040 双核 · 264KB RAM',142,82,40,'3.3V','PIO / I2C / SPI'],
+    ['mcu','RP2040','RP2040 核心板','双核 Cortex-M0+ · 133MHz',132,78,30,'3.3V','PIO / USB'],
+    ['mcu','STM32','STM32 Blue Pill','STM32F103 · 72MHz',134,76,40,'3.3V','CAN / I2C / SPI'],
+    ['mcu','STM32','STM32 Black Pill','STM32F411 · 100MHz',138,78,40,'3.3V','I2C / SPI / USB'],
+    ['mcu','TINY','ATtiny85 开发板','8 位 · 8KB Flash',96,62,8,'5V','I2C / SPI'],
+    ['mcu','STC89','51 单片机 STC89C52','经典 8051 · 11.0592MHz',126,74,40,'5V','UART'],
+    ['chip','CPU','Intel N100 核心板','4 核 · 6W · x86',150,96,40,'12V','SO-DIMM / PCIe'],
+    ['chip','CPU','AMD Ryzen 7 模块','8 核 16 线程 · 15W',166,104,60,'12V','BGA'],
+    ['chip','FPGA','Artix-7 XC7A35T','33K LUT · BGA256',124,104,256,'1.2V','BGA'],
+    ['chip','FPGA','iCE40 UltraPlus','5.3K LUT · 低功耗',100,84,36,'3.3V','QFN / SPI'],
+    ['chip','GPU','Jetson Orin 模块','1024 核 GPU · 8GB',164,112,260,'19V','SO-DIMM'],
+    ['chip','SOC','Allwinner H616','4×A53 · 4K 解码',112,92,128,'5V','BGA'],
+    ['chip','ADC','ADS1115 模块','16 位 · 4 通道 · I2C',96,64,10,'3.3V','I2C'],
+    ['chip','DAC','MCP4725 模块','12 位 · I2C',88,58,6,'3.3V','I2C'],
+    ['chip','MCU','RP2040 芯片','双核 M0+ · QFN-56',96,84,56,'3.3V','QSPI / PIO'],
+    ['chip','CPLD','EPM240 CPLD','240 逻辑单元 · TQFP100',92,80,100,'3.3V','JTAG'],
+    ['sbc','PI5','Raspberry Pi 5','4×A76 · 4/8GB · PCIe',178,112,40,'5V','HDMI / USB / GPIO'],
+    ['sbc','PI4','Raspberry Pi 4B','4×A72 · 2/4/8GB',176,110,40,'5V','HDMI / USB / GPIO'],
+    ['sbc','ZERO','Raspberry Pi Zero 2 W','4×A53 · 512MB',142,76,40,'5V','Wi-Fi / microSD'],
+    ['sbc','JETSON','Jetson Nano','128 核 GPU · 4GB',182,118,40,'5V','HDMI / CSI'],
+    ['sbc','ORANGE','Orange Pi 5','RK3588S · 8 核',180,116,40,'5V','HDMI / M.2'],
+    ['sbc','BANANA','Banana Pi M5','Amlogic S905X3',176,110,40,'5V','HDMI / USB'],
+    ['mem','DDR4','DDR4 SO-DIMM','8/16GB · 3200MT/s',152,78,260,'1.2V','SO-DIMM'],
+    ['mem','LPDDR4','LPDDR4 颗粒','2/4GB · 4266Mbps',104,76,200,'1.1V','BGA'],
+    ['mem','SRAM','SRAM 23LC1024','1Mbit · SPI',94,62,8,'3.3V','SPI'],
+    ['mem','FLASH','Flash W25Q64','64Mbit · SPI NOR',96,62,8,'3.3V','SPI'],
+    ['mem','EEPROM','EEPROM AT24C32','32Kbit · I2C',92,58,8,'3.3V','I2C'],
+    ['mem','SD','microSD 卡槽','SPI / SDIO · 推拉式',104,62,8,'3.3V','SPI / SDIO'],
+    ['mem','SDMOD','SD 卡模块','3.3/5V · SPI',110,68,6,'3.3V','SPI'],
+    ['mem','EMMC','eMMC 32GB','BGA · 8bit 总线',102,78,153,'3.3V','eMMC'],
+    ['mem','NVME','SSD M.2 NVMe','256GB-2TB · PCIe',158,58,75,'3.3V','PCIe'],
+    ['mem','HDD','HDD 2.5 英寸','500GB-2TB · SATA',168,96,22,'5V','SATA'],
+    ['display','OLED','OLED 0.96 英寸','128×64 · I2C',142,86,4,'3.3V','I2C',1],
+    ['display','OLED','OLED 1.3 英寸','128×64 · I2C',154,92,4,'3.3V','I2C',1],
+    ['display','LCD16','LCD1602','16×2 字符 · 并口/I2C',172,82,16,'5V','I2C / 并口',1],
+    ['display','LCD20','LCD2004','20×4 字符 · I2C',192,94,16,'5V','I2C',1],
+    ['display','TFT28','TFT 2.8 英寸','320×240 · SPI · 触摸',172,112,14,'3.3V','SPI',1],
+    ['display','TFT35','TFT 3.5 英寸','480×320 · SPI',194,124,14,'3.3V','SPI',1],
+    ['display','IPS','IPS 1.14 英寸','240×135 · ST7789',142,92,8,'3.3V','SPI',1],
+    ['display','IPS','IPS 2.0 英寸','320×240 · ST7789',166,112,8,'3.3V','SPI',1],
+    ['display','EINK','墨水屏 2.9 英寸','296×128 · SPI · 低功耗',178,96,8,'3.3V','SPI',1],
+    ['display','MATRIX','LED 点阵 8×8','MAX7219 · 级联',112,112,5,'5V','SPI',1],
+    ['display','SEG','四位数码管','0.56 英寸 · 共阳',132,72,12,'5V','并口',1],
+    ['display','HDMI','HDMI 7 英寸屏','1024×600 · 电容触摸',194,126,4,'5V','HDMI / USB',1],
+    ['sensor','DHT11','DHT11 温湿度','0-50°C · ±2°C',96,62,3,'3.3V','单总线'],
+    ['sensor','DHT22','DHT22 温湿度','-40-80°C · 高精度',102,66,3,'3.3V','单总线'],
+    ['sensor','BMP280','BMP280 气压','300-1100hPa · 温度',92,62,6,'3.3V','I2C / SPI'],
+    ['sensor','BME280','BME280 环境','温湿压三合一',96,64,6,'3.3V','I2C / SPI'],
+    ['sensor','MPU6050','MPU6050 六轴','加速度 + 陀螺仪',94,64,8,'3.3V','I2C'],
+    ['sensor','HC-SR04','HC-SR04 超声波','2-400cm 测距',112,70,4,'5V','GPIO'],
+    ['sensor','SHARP','GP2Y0A21 红外测距','10-80cm 模拟输出',96,58,3,'5V','模拟'],
+    ['sensor','LDR','光敏电阻模块','可见光 · 模拟/数字',82,54,4,'3.3V','模拟'],
+    ['sensor','SOIL','土壤湿度传感器','电容式 · 防腐蚀',106,58,3,'3.3V','模拟'],
+    ['sensor','RAIN','雨滴传感器','模拟量 + 数字阈值',94,58,4,'3.3V','模拟'],
+    ['sensor','MQ2','MQ-2 烟雾燃气','可燃气体 · 模拟',96,62,4,'5V','模拟'],
+    ['sensor','MQ135','MQ-135 空气质量','CO2/氨气/烟雾',96,62,4,'5V','模拟'],
+    ['sensor','PIR','HC-SR501 人体红外','7m 探测 · 延时可调',106,66,3,'5V','GPIO'],
+    ['sensor','RC522','RFID RC522','13.56MHz · SPI',116,74,8,'3.3V','SPI'],
+    ['sensor','AS608','指纹模块 AS608','光学指纹 · UART',124,82,6,'3.3V','UART'],
+    ['sensor','CAM','OV2640 摄像头','200 万像素 · DVP',122,72,18,'3.3V','DVP / SPI'],
+    ['sensor','MAX9814','MAX9814 麦克风','自动增益 · 模拟',92,58,4,'3.3V','模拟'],
+    ['sensor','A3144','霍尔传感器 A3144','磁场开关 · 数字',78,50,3,'5V','GPIO'],
+    ['sensor','MAX30102','MAX30102 心率','心率/血氧 · I2C',88,56,6,'3.3V','I2C'],
+    ['sensor','TOUCH','TTP223 触摸','电容触摸 · 数字',74,50,3,'3.3V','GPIO'],
+    ['sensor','VIB','振动传感器','弹簧开关 · 数字',78,50,3,'3.3V','GPIO'],
+    ['power','18650','18650 锂电池','3.7V · 2600-3500mAh',104,58,2,'3.7V','电池'],
+    ['power','LIPO','LiPo 聚合物电池','3.7V · 500-2000mAh',116,64,2,'3.7V','电池'],
+    ['power','9V','9V 方块电池','碱性 · 500mAh',82,62,2,'9V','电池'],
+    ['power','USBC','USB-C PD 受电模块','5/9/12/20V · 100W',86,58,4,'5-20V','USB-C'],
+    ['power','TP4056','TP4056 充电模块','1A 锂电充电 · 保护',92,54,4,'5V','USB'],
+    ['power','AMS','AMS1117-3.3','LDO · 800mA',82,56,3,'5V→3.3V','LDO'],
+    ['power','LM2596','LM2596 降压模块','3A · 可调输出',100,62,4,'4-40V','Buck'],
+    ['power','MT3608','MT3608 升压模块','2A · 最高 28V',94,58,4,'2-24V','Boost'],
+    ['power','SOLAR','6V 太阳能板','1-6W · 滴胶/单晶',150,100,2,'6V','光伏'],
+    ['power','HOLDER','18650 电池座','单节 · 焊片/插针',92,52,2,'3.7V','电池座'],
+    ['power','DCJACK','DC 电源座 5.5×2.1','中心正极 · 面板/贴片',78,58,3,'5-24V','DC'],
+    ['power','FUSE','自恢复保险丝','0.5-3A · 聚合物',68,44,2,'30V','保护'],
+    ['power','RELAY','5V 继电器模块','1 路 · 10A 触点',104,66,4,'5V','GPIO'],
+    ['comm','ESP8266','ESP8266-01S','Wi-Fi · 80MHz',92,56,8,'3.3V','UART / Wi-Fi'],
+    ['comm','HC05','HC-05 蓝牙模块','经典蓝牙 · 主从',96,58,6,'3.3V','UART / BT'],
+    ['comm','HM10','HM-10 BLE','低功耗蓝牙 4.0',88,54,6,'3.3V','UART / BLE'],
+    ['comm','NRF24','NRF24L01+','2.4GHz · 2Mbps',92,58,8,'3.3V','SPI'],
+    ['comm','LORA','LoRa SX1278','433MHz · 远距离',104,66,8,'3.3V','SPI'],
+    ['comm','SIM800','SIM800L GSM','2G · 短信/通话',108,66,6,'4V','UART'],
+    ['comm','GPS','GPS NEO-6M','定位 · 陶瓷天线',116,76,4,'3.3V','UART'],
+    ['comm','CAN','CAN MCP2515','CAN 2.0B · SPI',106,66,8,'5V','SPI / CAN'],
+    ['comm','RS485','RS485 MAX485','半双工 · 工业总线',92,58,8,'5V','UART / RS485'],
+    ['comm','ETH','以太网 W5500','10/100M · SPI',112,70,12,'3.3V','SPI / Ethernet'],
+    ['actuator','SG90','SG90 舵机','180° · 9g · 扭矩 1.8kg',92,62,3,'5V','PWM'],
+    ['actuator','MG996','MG996R 舵机','180° · 金属齿 · 11kg',112,74,3,'6V','PWM'],
+    ['actuator','STEP','28BYJ-48 步进电机','4 相 5 线 · 减速比 64',104,76,5,'5V','GPIO'],
+    ['actuator','A4988','A4988 步进驱动','1/16 细分 · 2A',96,64,16,'8-35V','STEP/DIR'],
+    ['actuator','L298N','L298N 电机驱动','双路 H 桥 · 2A',124,76,12,'5-35V','PWM'],
+    ['actuator','DCM','直流减速电机','3-6V · 减速比可选',108,70,2,'6V','电源'],
+    ['actuator','BUZZ','有源蜂鸣器','5V · 85dB',68,50,2,'5V','GPIO'],
+    ['actuator','RGB','RGB 共阳 LED','5mm · 三色',62,46,4,'5V','PWM'],
+    ['actuator','FAN','5V 散热风扇','30/40mm · 4010',82,82,2,'5V','电源'],
+    ['actuator','PUMP','5V 微型水泵','1-2L/min · 潜水泵',96,70,2,'5V','电源'],
+    ['input','BTN','轻触按键','6×6 · 四脚',66,48,4,'3.3V','GPIO'],
+    ['input','KEY6','6 键键盘','± 独立按键',104,58,7,'3.3V','GPIO'],
+    ['input','KEY16','4×4 矩阵键盘','16 键 · 扫描',120,104,8,'3.3V','GPIO'],
+    ['input','JOY','摇杆模块','双轴 + 按下',104,76,5,'5V','模拟'],
+    ['input','ENC','旋转编码器','带按键 · EC11',82,62,5,'3.3V','GPIO'],
+    ['input','TOUCH','触摸按键模块','TTP223 · 数字',72,48,4,'3.3V','GPIO'],
+    ['input','SW','拨动开关','SPDT · 面板/插件',64,44,3,'30V','开关'],
+    ['input','POT','电位器 10K','单圈 · 旋钮',62,62,3,'—','模拟'],
+    ['passive','R','电阻 1/4W','1Ω-10MΩ · 碳膜',56,42,2,'—','无源'],
+    ['passive','C','陶瓷电容','1pF-100uF · 50V',54,40,2,'—','无源'],
+    ['passive','ECAP','电解电容','1-1000uF · 16-50V',58,48,2,'—','无源'],
+    ['passive','L','电感','10uH-10mH · 插件',56,44,2,'—','无源'],
+    ['passive','D','二极管 1N4148','100V · 200mA',58,40,2,'—','分立'],
+    ['passive','LED','LED 5mm','红/绿/蓝/白',52,44,2,'2-3V','分立'],
+    ['passive','NPN','三极管 S8050','NPN · 700mA',56,48,3,'—','分立'],
+    ['passive','MOS','MOSFET AO3400','N 沟道 · 5.7A',58,46,3,'—','分立'],
+    ['passive','XTAL','晶振 16MHz','HC-49S · 20pF',60,38,2,'—','时钟'],
+    ['passive','FUSE','保险丝','0.5-5A · 玻璃管',56,38,2,'—','保护'],
+    ['connector','HDR','排针 2.54mm','1×40 · 直针/弯针',86,42,40,'—','插件'],
+    ['connector','JST','JST-XH 连接器','2-6P · 2.5mm',76,44,6,'—','线对板'],
+    ['connector','USBC','USB-C 母座','16P · 充电/数据',64,44,16,'—','USB'],
+    ['connector','MICRO','microUSB 母座','5P · 充电/数据',60,42,5,'—','USB'],
+    ['connector','DCJACK','DC 电源母座','5.5×2.1 · 3 脚',64,46,3,'—','DC'],
+    ['connector','SCREW','螺钉端子','2P/3P · 5.08mm',78,46,3,'—','接线'],
+    ['connector','POGO','Pogo Pin 触点','4P · 弹簧顶针',72,40,4,'—','测试'],
+    ['connector','RJ45','RJ45 网口','8P8C · 带变压器',92,62,8,'—','Ethernet'],
+    ['case','PLA','PLA 3D 打印外壳','FDM · 0.2mm 层高',128,86,0,'—','3D 打印'],
+    ['case','PETG','PETG 3D 打印外壳','耐温 · 半透',128,86,0,'—','3D 打印'],
+    ['case','ACRY','透明亚克力板','2/3/5mm · 激光切割',142,90,0,'—','激光切割'],
+    ['case','ALU','铝合金外壳','阳极氧化 · 屏蔽',150,94,0,'—','CNC'],
+    ['case','ABS','ABS 注塑外壳','量产 · 阻燃',138,88,0,'—','注塑'],
+    ['case','STAND','M3 铜柱','6/10/15mm · 六角',54,54,0,'—','结构'],
+    ['case','SCREW','M3 螺丝','沉头/圆头 · 6-20mm',50,50,0,'—','结构'],
+    ['case','HEATSINK','铝散热片','20×20-40×40mm',84,64,0,'—','散热'],
+    ['case','VENT','风扇网罩','30/40mm · 金属',70,60,0,'—','结构']
+  ];
+
+  var PARTS = PARTS_RAW.map(function(a, i){
+    return {id:'lib'+i, cat:a[0], badge:a[1], name:a[2], sub:a[3], w:a[4], h:a[5],
+      pins:a[6], voltage:a[7], iface:a[8], screen:!!a[9]};
+  });
+  var PMAP = {};
+  PARTS.forEach(function(p){ PMAP[p.id] = p; });
+
+  var D = null, uid = 1;
+  var selected = null, pendingPin = null, mode = 'select';
+  var cat = 'all', query = '', zoom = 1, drag = null, paint = null, needFit = true;
+  var saveTimer = null, lastSaved = 0;
+
+  var els = {
+    cats: $('#hwCats'), parts: $('#hwParts'), search: $('#hwSearch'),
+    canvas: $('#hwCanvas'),
+    board: $('#hwBoard'), space: $('#hwSpace'), layer: $('#hwPartsLayer'), wires: $('#hwWires'),
+    silk: $('#hwSilk'), props: $('#hwProps'), codePeek: $('#hwCodePeek'),
+    partCount: $('#hwPartCount'), wireCount: $('#hwWireCount'), boardSize: $('#hwBoardSize'),
+    status: $('#hwStatusMsg'), saveState: $('#hwSaveState'), hint: $('#hwHint'),
+    zoom: $('#hwZoom'), toast: $('#hwToast'), fw: $('#hwFw'), fwMeta: $('#hwFwMeta')
+  };
+
+  function emptyMatrix(){
+    var m = [];
+    for (var r=0;r<16;r++){ var row=[]; for(var c=0;c<16;c++) row.push(0); m.push(row); }
+    return m;
+  }
+  function demoMatrix(kind){
+    var m = emptyMatrix();
+    function set(r,c,v){ if(m[r]&&m[r][c]!=null) m[r][c]=v?1:0; }
+    if (kind === 'heart') {
+      for (var r=0;r<16;r++) for (var c=0;c<16;c++) {
+        var x=(c-7.5)/7.2, y=(7.5-r)/7.2;
+        var v = Math.pow(x*x+y*y-1,3) - x*x*y*y*y <= 0;
+        set(r,c,v);
+      }
+    } else if (kind === 'smile') {
+      for (var c=2;c<14;c++){ set(3,c,1); set(12,c,1); }
+      for (var r=4;r<12;r++){ set(r,2,1); set(r,13,1); }
+      set(6,5,1); set(6,10,1); set(7,5,1); set(7,10,1);
+      for (var cc=4;cc<=11;cc++) set(9,cc,1);
+      set(10,3,1); set(10,12,1); set(11,4,1); set(11,11,1); set(12,5,1); set(12,10,1); set(12,6,1); set(12,9,1);
+    } else if (kind === 'cpp') {
+      var pat = [
+        '0000000000000000',
+        '0000000000000000',
+        '0011100011100000',
+        '0010000010000000',
+        '0010000010000000',
+        '0010000010000000',
+        '0011100011100000',
+        '0000000000000000',
+        '0001100001100000',
+        '0001100001100000',
+        '0000000000000000',
+        '0000000000000000',
+        '0000000000000000',
+        '0000000000000000',
+        '0000000000000000',
+        '0000000000000000'
+      ];
+      for (var r=0;r<16;r++) for (var c=0;c<16;c++) set(r,c,pat[r][c]==='1');
+    }
+    return m;
+  }
+
+  function demo(){
+    var parts = [
+      ['p1','mcu','ESP32','ESP32 DevKit V1','双核 240MHz · Wi-Fi/BT',25,25,150,90,30,'3.3V','Wi-Fi / BLE',0],
+      ['p2','display','OLED','OLED 1.3 英寸','128×64 · I2C',290,25,154,92,4,'3.3V','I2C',1],
+      ['p3','sensor','DHT22','DHT22 温湿度','-40-80°C · 高精度',20,165,102,66,3,'3.3V','单总线',0],
+      ['p4','actuator','LED','LED 5mm 指示灯','红/绿 · 3.3V',185,180,62,48,2,'3.3V','GPIO',0],
+      ['p5','input','BTN','轻触按键','6×6 · 四脚',275,180,72,50,4,'3.3V','GPIO',0],
+      ['p6','power','LIPO','LiPo 聚合物电池','3.7V · 1200mAh',420,25,112,62,2,'3.7V','电池',0],
+      ['p7','power','AMS','AMS1117-3.3','LDO · 800mA',425,168,88,58,3,'5V→3.3V','LDO',0],
+      ['p8','mem','SDMOD','SD 卡模块','3.3V · SPI',300,290,112,68,6,'3.3V','SPI',0],
+      ['p9','actuator','BUZZ','有源蜂鸣器','5V · 85dB',185,305,78,50,2,'5V','GPIO',0]
+    ].map(function(a){
+      return {id:a[0],cat:a[1],badge:a[2],name:a[3],sub:a[4],x:a[5],y:a[6],w:a[7],h:a[8],
+        pins:a[9],voltage:a[10],iface:a[11],screen:!!a[12],rot:0,color:CATC[a[1]]};
+    });
+    var wires = [
+      ['p1','r','p2','l','#0f766e'],
+      ['p1','r','p3','r','#b45309'],
+      ['p1','r','p4','l','#ea580c'],
+      ['p1','r','p5','l','#16a34a'],
+      ['p6','r','p7','l','#dc2626'],
+      ['p7','r','p1','l','#0f766e'],
+      ['p1','r','p8','l','#7c3aed'],
+      ['p1','r','p9','l','#ea580c']
+    ].map(function(a,i){ return {id:'w'+(i+1), from:a[0], fs:a[1], to:a[2], ts:a[3], color:a[4]}; });
+    return {
+      name:'智能环境监测板',
+      board:{w:78,h:62,thick:1.6,layers:2,color:'#0c432f',finish:'HASL 无铅',corner:10},
+      parts:parts, wires:wires,
+      zones:[
+        {x:15,y:15,w:165,h:145,label:'主控区'},
+        {x:275,y:15,w:185,h:125,label:'显示区'},
+        {x:10,y:155,w:165,h:150,label:'传感器区'},
+        {x:410,y:15,w:130,h:145,label:'电源区'}
+      ],
+      case:{w:118,h:78,d:28,wall:2,mat:'透明亚克力',color:'#d9f7ee',vent:true,stand:true,cut:true,fan:false},
+      screen:{type:'16×16 LED 点阵',bus:'I2C',bright:80,fps:30},
+      matrix:demoMatrix('smile')
+    };
+  }
+
+  function sanitize(o){
+    var base = demo();
+    if (!o || typeof o !== 'object') return base;
+    var out = {
+      name: typeof o.name === 'string' ? o.name : base.name,
+      board: Object.assign({}, base.board, o.board || {}),
+      parts: Array.isArray(o.parts) ? o.parts : base.parts,
+      wires: Array.isArray(o.wires) ? o.wires : base.wires,
+      zones: Array.isArray(o.zones) ? o.zones : base.zones,
+      case: Object.assign({}, base.case, o.case || {}),
+      screen: Object.assign({}, base.screen, o.screen || {}),
+      matrix: Array.isArray(o.matrix) && o.matrix.length === 16 ? o.matrix : base.matrix
+    };
+    out.parts = out.parts.filter(function(p){ return p && p.id && p.name; }).map(function(p){
+      return Object.assign({id:p.id || ('p'+Math.random().toString(36).slice(2,8)),cat:'mcu',badge:'CUSTOM',name:'元件',
+        sub:'',x:40,y:40,w:100,h:64,pins:2,voltage:'3.3V',iface:'GPIO',screen:false,rot:0}, p);
+    });
+    var ids = {}; out.parts.forEach(function(p){ ids[p.id]=1; });
+    out.wires = out.wires.filter(function(w){ return w && ids[w.from] && ids[w.to]; });
+    return out;
+  }
+
+  function load(){
+    var raw = null;
+    try { raw = localStorage.getItem(keyFor(nick())); } catch(e){}
+    if (raw) {
+      try { D = sanitize(JSON.parse(raw)); } catch(e){ D = demo(); }
+    } else D = demo();
+    uid = 1;
+    D.parts.forEach(function(p){
+      p.id = String(p.id || ('p'+(uid++))).replace(/^lib/, 'p');
+      var m = /^p(\d+)$/.exec(p.id); if (m) uid = Math.max(uid, +m[1] + 1);
+    });
+    D.wires.forEach(function(w,i){ if (!w.id) w.id = 'w'+(i+1); });
+  }
+
+  function save(force){
+    clearTimeout(saveTimer);
+    var write = function(){
+      try {
+        localStorage.setItem(keyFor(nick()), JSON.stringify(D));
+        lastSaved = Date.now();
+        if (els.saveState) els.saveState.textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+      } catch(e){
+        if (els.saveState) els.saveState.textContent = '保存失败：浏览器空间满了';
+      }
+    };
+    if (force) write(); else saveTimer = setTimeout(write, 420);
+  }
+
+  function toast(msg){
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.classList.add('on');
+    clearTimeout(els.toast._t);
+    els.toast._t = setTimeout(function(){ els.toast.classList.remove('on'); }, 1600);
+  }
+
+  function boardPx(){ return {w: Math.max(420, +D.board.w * MM), h: Math.max(300, +D.board.h * MM)}; }
+
+  /* ---------- 元件库 ---------- */
+  function renderCats(){
+    if (!els.cats) return;
+    els.cats.innerHTML = CATS.map(function(c){
+      var n = c.id === 'all' ? PARTS.length : PARTS.filter(function(p){ return p.cat === c.id; }).length;
+      return '<button type="button" data-cat="' + c.id + '" class="' + (cat === c.id ? 'on' : '') + '">' + c.name + ' ' + n + '</button>';
+    }).join('');
+    $$('#hwCats button').forEach(function(b){
+      b.addEventListener('click', function(){ cat = b.dataset.cat; renderCats(); renderPalette(); });
+    });
+  }
+  function renderPalette(){
+    if (!els.parts) return;
+    var q = query.trim().toLowerCase();
+    var list = PARTS.filter(function(p){
+      if (cat !== 'all' && p.cat !== cat) return false;
+      if (!q) return true;
+      return (p.name + ' ' + p.badge + ' ' + p.sub + ' ' + p.iface).toLowerCase().indexOf(q) >= 0;
+    });
+    if (!list.length) {
+      els.parts.innerHTML = '<div class="hw-pcat">没有匹配的元件</div>';
+      return;
+    }
+    var html = '', last = '';
+    list.forEach(function(p){
+      if (p.cat !== last) {
+        last = p.cat;
+        var c = CATS.filter(function(x){ return x.id === p.cat; })[0];
+        html += '<div class="hw-pcat">' + esc(c ? c.name : p.cat) + '</div>';
+      }
+      html += '<div class="hw-pcard" draggable="true" data-pid="' + p.id + '" style="--pc:' + CATC[p.cat] + '">' +
+        '<b>' + esc(p.badge) + '</b><span>' + esc(p.name) + '</span><i>' + esc(p.sub) + '</i></div>';
+    });
+    els.parts.innerHTML = html;
+    $$('.hw-pcard', els.parts).forEach(function(el){
+      var p = PMAP[el.dataset.pid];
+      el.addEventListener('click', function(){ addPart(p); });
+      el.addEventListener('dragstart', function(e){
+        e.dataTransfer.setData('text/hwpart', p.id);
+        e.dataTransfer.effectAllowed = 'copy';
+      });
+    });
+  }
+
+  function addPart(p, x, y){
+    if (!p) return;
+    var b = boardPx();
+    var auto = D.parts.length;
+    var px = (x == null) ? 40 + (auto % 5) * 34 : x;
+    var py = (y == null) ? 40 + (auto % 4) * 34 : y;
+    px = Math.max(8, Math.min(b.w - p.w - 8, px));
+    py = Math.max(8, Math.min(b.h - p.h - 8, py));
+    var part = {
+      id:'p' + (uid++), cat:p.cat, badge:p.badge, name:p.name, sub:p.sub,
+      x:Math.round(px), y:Math.round(py), w:p.w, h:p.h, pins:p.pins,
+      voltage:p.voltage, iface:p.iface, screen:p.screen, rot:0, color:(p.color || CATC[p.cat] || '#0f766e')
+    };
+    D.parts.push(part);
+    selected = {type:'part', id:part.id};
+    changed();
+    toast('已添加 ' + part.name);
+    setTimeout(function(){ scrollPartIntoView(part); }, 60);
+  }
+  function scrollPartIntoView(part){
+    if (!els.board) return;
+    var el = $('.hw-part[data-id="' + part.id + '"]');
+    if (el) el.scrollIntoView({block:'center', inline:'center', behavior:'smooth'});
+  }
+
+  /* ---------- 画布 ---------- */
+  function renderBoard(){
+    var b = boardPx();
+    if (!els.board) return;
+    els.board.style.width = b.w + 'px';
+    els.board.style.height = b.h + 'px';
+    els.board.style.transform = 'scale(' + zoom + ')';
+    els.board.style.backgroundColor = D.board.color || '#0c432f';
+    els.board.style.borderRadius = Math.max(0, +D.board.corner || 0) + 'px';
+    if (els.space) {
+      els.space.style.width = (b.w + 56) * zoom + 'px';
+      els.space.style.height = (b.h + 56) * zoom + 'px';
+    }
+    if (els.wires) {
+      els.wires.setAttribute('viewBox', '0 0 ' + b.w + ' ' + b.h);
+      els.wires.style.width = b.w + 'px';
+      els.wires.style.height = b.h + 'px';
+    }
+    if (els.silk) {
+      els.silk.innerHTML = '<b>' + esc(D.name || 'CPPSTAR · HW-01') + '</b>' +
+        esc((D.board.layers || 2) + ' LAYER · ' + (D.board.thick || 1.6) + ' mm · ' + (D.board.finish || 'HASB'));
+    }
+    if (els.boardSize) els.boardSize.textContent = D.board.w + ' × ' + D.board.h + ' mm';
+    if (els.zoom) els.zoom.textContent = Math.round(zoom * 100) + '%';
+    renderZones();
+  }
+
+  function renderZones(){
+    var old = $$('.hw-zone', els.board);
+    old.forEach(function(e){ e.remove(); });
+    (D.zones || []).forEach(function(z){
+      var d = document.createElement('div');
+      d.className = 'hw-zone';
+      d.style.cssText = 'left:' + z.x + 'px;top:' + z.y + 'px;width:' + z.w + 'px;height:' + z.h + 'px';
+      d.textContent = z.label || '';
+      els.board.appendChild(d);
+    });
+  }
+
+  function partById(id){ return D.parts.filter(function(p){ return p.id === id; })[0]; }
+  function pinPos(p, side){
+    return side === 'r' ? {x:p.x + p.w, y:p.y + p.h/2} : {x:p.x, y:p.y + p.h/2};
+  }
+  function wirePath(a, b){
+    var p1 = pinPos(a, 'r'), p2 = pinPos(b, 'l');
+    var dx = Math.max(26, Math.abs(p2.x - p1.x) * .42);
+    if (p2.x < p1.x) {
+      p1 = pinPos(a, 'l'); p2 = pinPos(b, 'r');
+    }
+    return 'M' + p1.x + ' ' + p1.y + ' C' + (p1.x + dx) + ' ' + p1.y + ',' + (p2.x - dx) + ' ' + p2.y + ',' + p2.x + ' ' + p2.y;
+  }
+
+  function renderParts(){
+    if (!els.layer) return;
+    els.layer.innerHTML = '';
+    D.parts.forEach(function(p){
+      var el = document.createElement('div');
+      el.className = 'hw-part' + (selected && selected.type === 'part' && selected.id === p.id ? ' sel' : '');
+      el.dataset.id = p.id;
+      el.style.cssText = 'left:' + p.x + 'px;top:' + p.y + 'px;width:' + p.w + 'px;height:' + p.h + 'px;--pc:' + (p.color || CATC[p.cat] || '#0f766e');
+      if (p.rot) el.style.transform = 'rotate(' + p.rot + 'deg)';
+      var mini = '';
+      if (p.screen) {
+        mini = '<div class="hw-mini-screen">';
+        for (var i=0;i<16;i++) {
+          var r = Math.floor(i/8), c = i%8;
+          var v = (D.matrix[r*2] && D.matrix[r*2][c*2]) ? ' class="on"' : '';
+          mini += '<i' + v + '></i>';
+        }
+        mini += '</div>';
+      }
+      el.innerHTML = '<div class="hw-part-h"><b>' + esc(p.badge || 'MOD') + '</b><span>' + esc(p.name) + '</span></div>' +
+        '<div class="hw-part-spec">' + esc(p.sub || p.iface || '') + '</div>' +
+        '<div class="hw-part-meter"><i></i><i></i><i></i></div>' + mini +
+        '<button type="button" class="hw-pin l" data-side="l" title="左引脚"></button>' +
+        '<button type="button" class="hw-pin r" data-side="r" title="右引脚"></button>';
+      els.layer.appendChild(el);
+      el.addEventListener('pointerdown', function(e){
+        if (e.target.closest('.hw-pin')) return;
+        e.preventDefault(); e.stopPropagation();
+        selected = {type:'part', id:p.id};
+        renderParts(); renderWires(); renderInspector();
+        var rect = els.board.getBoundingClientRect();
+        drag = {id:p.id, sx:e.clientX, sy:e.clientY, ox:p.x, oy:p.y, moved:false, rect:rect};
+        try { el.setPointerCapture(e.pointerId); } catch(err){}
+      });
+      $$('.hw-pin', el).forEach(function(pin){
+        pin.addEventListener('pointerdown', function(e){ e.stopPropagation(); e.preventDefault(); });
+        pin.addEventListener('click', function(e){
+          e.stopPropagation(); e.preventDefault(); clickPin(p.id, pin.dataset.side);
+        });
+      });
+    });
+    if (els.partCount) els.partCount.textContent = D.parts.length;
+  }
+
+  function renderWires(){
+    if (!els.wires) return;
+    var html = '';
+    D.wires.forEach(function(w){
+      var a = partById(w.from), b = partById(w.to);
+      if (!a || !b) return;
+      var d = wirePath(a, b);
+      html += '<path class="trace" d="' + d + '"></path>';
+      html += '<path class="wire' + (selected && selected.type === 'wire' && selected.id === w.id ? ' sel' : '') + '" data-wid="' + w.id + '" d="' + d + '" stroke="' + (w.color || CATC[a.cat] || '#2dd4bf') + '"></path>';
+    });
+    els.wires.innerHTML = html;
+    $$('path.wire', els.wires).forEach(function(path){
+      path.addEventListener('click', function(e){
+        e.stopPropagation();
+        selected = {type:'wire', id:path.dataset.wid};
+        renderWires(); renderInspector();
+      });
+    });
+    if (els.wireCount) els.wireCount.textContent = D.wires.length;
+  }
+
+  function clickPin(pid, side){
+    mode = 'wire';
+    $$('.hw-modes button').forEach(function(b){ b.classList.toggle('on', b.dataset.hwmode === 'wire'); });
+    if (!pendingPin) {
+      pendingPin = {id:pid, side:side};
+      renderParts();
+      els.hint.textContent = '已选中一个引脚，再点另一个元件的引脚完成连线。';
+      var el = $('.hw-part[data-id="' + pid + '"] .hw-pin.' + side);
+      if (el) el.classList.add('pending');
+      return;
+    }
+    if (pendingPin.id === pid && pendingPin.side === side) { pendingPin = null; renderParts(); return; }
+    var exists = D.wires.some(function(w){
+      return (w.from === pendingPin.id && w.to === pid) || (w.from === pid && w.to === pendingPin.id);
+    });
+    if (!exists) {
+      var a = partById(pendingPin.id);
+      D.wires.push({id:'w' + (uid++), from:pendingPin.id, fs:pendingPin.side, to:pid, ts:side, color:(a && (a.color || CATC[a.cat])) || '#2dd4bf'});
+    }
+    pendingPin = null;
+    mode = 'select';
+    $$('.hw-modes button').forEach(function(b){ b.classList.toggle('on', b.dataset.hwmode === 'select'); });
+    els.hint.textContent = '拖动元件摆位置；点元件两侧的圆点开始连线。';
+    changed();
+    toast(exists ? '这两个元件已经连过了' : '连线完成');
+  }
+
+  window.addEventListener('pointermove', function(e){
+    if (drag) {
+      var p = partById(drag.id);
+      if (!p) return;
+      var b = boardPx();
+      var nx = drag.ox + (e.clientX - drag.sx) / zoom;
+      var ny = drag.oy + (e.clientY - drag.sy) / zoom;
+      nx = Math.max(4, Math.min(b.w - p.w - 4, nx));
+      ny = Math.max(4, Math.min(b.h - p.h - 4, ny));
+      p.x = Math.round(nx / 2) * 2; p.y = Math.round(ny / 2) * 2;
+      var el = $('.hw-part[data-id="' + p.id + '"]');
+      if (el) { el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; }
+      if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 3) drag.moved = true;
+      renderWires();
+    }
+    if (paint) {
+      var cell = e.target.closest && e.target.closest('#hwMatrix button');
+      if (cell) setCell(cell, paint.v);
+    }
+  });
+  window.addEventListener('pointerup', function(){
+    if (drag) {
+      if (drag.moved) { save(); renderInspector(); }
+      drag = null;
+    }
+    if (paint) { save(); updateCode(); applyCase(); }
+    paint = null;
+  });
+
+  els.board.addEventListener('dragover', function(e){ e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  els.board.addEventListener('drop', function(e){
+    e.preventDefault();
+    var pid = e.dataTransfer.getData('text/hwpart');
+    var p = PMAP[pid];
+    if (!p) return;
+    var r = els.board.getBoundingClientRect();
+    addPart(p, (e.clientX - r.left) / zoom - p.w/2, (e.clientY - r.top) / zoom - p.h/2);
+  });
+  els.board.addEventListener('click', function(e){
+    if (e.target.closest('.hw-part') || e.target.closest('.wire')) return;
+    selected = null; pendingPin = null; renderParts(); renderWires(); renderInspector();
+  });
+
+  /* ---------- 属性面板 ---------- */
+  function field(label, prop, val, type, extra){
+    type = type || 'text';
+    var attrs = '';
+    if (type === 'number') attrs = ' min="0" step="1"';
+    if (type === 'color') attrs = '';
+    return '<label class="hw-field"><span>' + label + '</span><input type="' + type + '" data-prop="' + prop + '" value="' + esc(val == null ? '' : val) + '"' + attrs + ' ' + (extra || '') + '></label>';
+  }
+  function selectField(label, prop, val, opts){
+    return '<label class="hw-field"><span>' + label + '</span><select data-prop="' + prop + '">' +
+      opts.map(function(o){ return '<option' + (String(o) === String(val) ? ' selected' : '') + '>' + o + '</option>'; }).join('') +
+      '</select></label>';
+  }
+
+  function renderInspector(){
+    if (!els.props) return;
+    var html = '';
+    if (selected && selected.type === 'part') {
+      var p = partById(selected.id);
+      if (!p) { selected = null; return renderInspector(); }
+      html = '<div class="hw-insp-hd"><span class="hw-insp-badge" style="--pc:' + (p.color || CATC[p.cat] || '#0f766e') + '">' + esc(p.badge) + '</span><b>' + esc(p.name) + '</b></div>' +
+        '<div class="hw-spec">' + esc(p.sub || '') + '<br>' + esc(p.iface || '') + ' · ' + esc(p.voltage || '') + ' · ' + p.pins + ' pin</div>' +
+        field('名称', 'name', p.name) +
+        '<div class="hw-field-row">' + field('X', 'x', p.x, 'number') + field('Y', 'y', p.y, 'number') + '</div>' +
+        '<div class="hw-field-row">' + field('宽', 'w', p.w, 'number') + field('高', 'h', p.h, 'number') + '</div>' +
+        selectField('旋转', 'rot', p.rot || 0, [0, 90, 180, 270]) +
+        selectField('接口', 'iface', p.iface || 'GPIO', ['GPIO','I2C','SPI','UART','PWM','模拟','USB','Wi-Fi / BLE','电源','其他']) +
+        field('电压', 'voltage', p.voltage || '3.3V') +
+        field('颜色', 'color', p.color || CATC[p.cat] || '#0f766e', 'color') +
+        field('备注', 'note', p.note || '') +
+        '<div class="hw-btnrow"><button type="button" data-act="dup">复制</button><button type="button" class="danger" data-act="del">删除</button></div>';
+      els.props.innerHTML = html;
+      $$('#hwProps [data-prop]').forEach(function(el){
+        el.addEventListener(el.tagName === 'SELECT' || el.type === 'color' ? 'change' : 'input', function(){
+          var k = el.dataset.prop, v = el.value;
+          if (['x','y','w','h','rot'].indexOf(k) >= 0) { v = +v || 0; }
+          p[k] = v;
+          if (k === 'name' && !String(v).trim()) p[k] = p.name || '元件';
+          if (k === 'color') p.color = v;
+          if (k === 'x' || k === 'y') {
+            var b = boardPx(); p.x = Math.max(4, Math.min(b.w - p.w - 4, p.x)); p.y = Math.max(4, Math.min(b.h - p.h - 4, p.y));
+          }
+          renderBoard(); renderParts(); renderWires(); updateCode();
+          save();
+        });
+      });
+      var dup = $('[data-act="dup"]', els.props), del = $('[data-act="del"]', els.props);
+      if (dup) dup.addEventListener('click', function(){
+        var n = clone(p); n.id = 'p' + (uid++); n.x += 18; n.y += 18; D.parts.push(n);
+        selected = {type:'part', id:n.id}; changed(); toast('已复制元件');
+      });
+      if (del) del.addEventListener('click', function(){
+        if (!confirm('删除「' + p.name + '」？相关的连线也会删除。')) return;
+        D.parts = D.parts.filter(function(x){ return x.id !== p.id; });
+        D.wires = D.wires.filter(function(w){ return w.from !== p.id && w.to !== p.id; });
+        selected = null; changed(); toast('已删除');
+      });
+    } else if (selected && selected.type === 'wire') {
+      var w = D.wires.filter(function(x){ return x.id === selected.id; })[0];
+      if (!w) { selected = null; return renderInspector(); }
+      var a = partById(w.from), b = partById(w.to);
+      html = '<div class="hw-insp-hd"><span class="hw-insp-badge" style="--pc:' + (w.color || '#0f766e') + '">NET</span><b>连线</b></div>' +
+        '<div class="hw-spec">' + esc(a ? a.name : '?') + ' → ' + esc(b ? b.name : '?') + '<br>' + w.fs.toUpperCase() + ' pin → ' + w.ts.toUpperCase() + ' pin</div>' +
+        field('线色', 'color', w.color || '#2dd4bf', 'color') +
+        '<div class="hw-btnrow"><button type="button" class="danger" data-act="delw">删除这根线</button></div>';
+      els.props.innerHTML = html;
+      var c = $('#hwProps [data-prop="color"]');
+      if (c) c.addEventListener('change', function(){ w.color = c.value; renderWires(); updateCode(); save(); });
+      var dw = $('#hwProps [data-act="delw"]');
+      if (dw) dw.addEventListener('click', function(){
+        D.wires = D.wires.filter(function(x){ return x.id !== w.id; }); selected = null; changed(); toast('已删除连线');
+      });
+    } else {
+      html = '<div class="hw-insp-hd"><b>板子属性</b><span class="hw-insp-badge" style="--pc:var(--hw-accent)">PCB</span></div>' +
+        field('项目名', 'name', D.name) +
+        '<div class="hw-field-row">' + field('宽 mm', 'bw', D.board.w, 'number') + field('高 mm', 'bh', D.board.h, 'number') + '</div>' +
+        '<div class="hw-field-row">' + field('板厚', 'bt', D.board.thick, 'number', 'step="0.1"') + field('层数', 'bl', D.board.layers, 'number') + '</div>' +
+        selectField('表面', 'bf', D.board.finish || 'HASL 无铅', ['HASL 无铅','沉金 ENIG','OSP','喷锡']) +
+        field('阻焊色', 'bc', D.board.color || '#0c432f', 'color') +
+        field('圆角', 'br', D.board.corner || 10, 'number') +
+        '<div class="hw-statgrid"><div><b>' + D.parts.length + '</b><span>元件</span></div><div><b>' + D.wires.length + '</b><span>连线</span></div><div><b>' + D.board.w + '×' + D.board.h + '</b><span>板子 mm</span></div><div><b>' + (D.parts.filter(function(p){return p.cat==='mcu';})[0] ? 'MCU' : '—') + '</b><span>主控</span></div></div>' +
+        '<div class="hw-emptybox"><b>⌁</b>点一个元件改参数<br>点空白处回到板子属性</div>' +
+        '<div class="hw-btnrow"><button type="button" data-act="demo">载入示例</button><button type="button" class="danger" data-act="clear">清空板子</button></div>';
+      els.props.innerHTML = html;
+      $$('#hwProps [data-prop]').forEach(function(el){
+        el.addEventListener(el.tagName === 'SELECT' || el.type === 'color' ? 'change' : 'input', function(){
+          var k = el.dataset.prop, v = el.value;
+          if (k === 'name') D.name = v || D.name;
+          else if (k === 'bw') D.board.w = Math.max(40, +v || 110);
+          else if (k === 'bh') D.board.h = Math.max(30, +v || 70);
+          else if (k === 'bt') D.board.thick = Math.max(.4, +v || 1.6);
+          else if (k === 'bl') D.board.layers = Math.max(1, +v || 2);
+          else if (k === 'bf') D.board.finish = v;
+          else if (k === 'bc') D.board.color = v;
+          else if (k === 'br') D.board.corner = Math.max(0, +v || 0);
+          renderBoard(); renderParts(); renderWires(); updateCode(); save();
+        });
+      });
+      var dbtn = $('[data-act="demo"]', els.props); if (dbtn) dbtn.addEventListener('click', function(){ loadDemo(true); });
+      var cbtn = $('[data-act="clear"]', els.props); if (cbtn) cbtn.addEventListener('click', function(){
+        if (!confirm('清空板子上的所有元件和连线？')) return;
+        D.parts = []; D.wires = []; selected = null; changed(); toast('板子已清空');
+      });
+    }
+    if (els.codePeek) els.codePeek.textContent = genFirmware();
+  }
+
+  function updateCounts(){
+    if (els.partCount) els.partCount.textContent = D.parts.length;
+    if (els.wireCount) els.wireCount.textContent = D.wires.length;
+    if (els.boardSize) els.boardSize.textContent = D.board.w + ' × ' + D.board.h + ' mm';
+  }
+
+  function changed(){
+    renderBoard(); renderParts(); renderWires(); renderInspector(); updateCounts(); updateCode(); save();
+  }
+
+  /* ---------- 固件 C++ ---------- */
+  function matrixWords(){
+    var words = [];
+    for (var r=0;r<16;r++){
+      var v = 0;
+      for (var c=0;c<16;c++) if (D.matrix[r] && D.matrix[r][c]) v |= (1 << c);
+      words.push('0x' + v.toString(16).toUpperCase().padStart(4,'0'));
+    }
+    return words;
+  }
+  function pinFor(cat, index){
+    var bases = {display:21, sensor:15, actuator:2, input:4, mem:5, power:0, comm:16};
+    return (bases[cat] || 2) + (index || 0);
+  }
+  function genFirmware(){
+    var mcu = D.parts.filter(function(p){ return p.cat==='mcu'; })[0] || D.parts.filter(function(p){ return p.cat==='sbc'; })[0];
+    var boardName = mcu ? mcu.name : 'ESP32 DevKit V1';
+    var leds = D.parts.filter(function(p){ return p.cat==='actuator' && /LED|RGB/i.test(p.name); });
+    var buttons = D.parts.filter(function(p){ return p.cat==='input'; });
+    var sensors = D.parts.filter(function(p){ return p.cat==='sensor'; });
+    var displays = D.parts.filter(function(p){ return p.cat==='display'; });
+    var buzzers = D.parts.filter(function(p){ return p.cat==='actuator' && /蜂鸣|BUZZ/i.test(p.name+p.badge); });
+    var servos = D.parts.filter(function(p){ return /舵机|SG90|MG996/i.test(p.name); });
+    var matrixOn = D.screen && /矩阵|点阵/i.test(D.screen.type || '');
+    var dht = sensors.filter(function(p){ return /DHT/i.test(p.name); })[0];
+    var hasOled = displays.some(function(p){ return /OLED/i.test(p.name); });
+    var lines = [];
+    lines.push('// ============================================================');
+    lines.push('// ' + (D.name || '未命名硬件') + ' · 自动生成的硬件固件');
+    lines.push('// 板卡：' + boardName + '  |  PCB：' + D.board.w + ' × ' + D.board.h + ' mm / ' + D.board.layers + ' 层');
+    lines.push('// 外壳：' + D.case.w + ' × ' + D.case.h + ' × ' + D.case.d + ' mm · ' + D.case.mat);
+    lines.push('// 由 C++ 知识星图 · 硬件工坊生成，引脚可按实际接线修改。');
+    lines.push('// ============================================================');
+    lines.push('');
+    lines.push('#include <Arduino.h>');
+    lines.push('#include <Wire.h>');
+    if (hasOled) {
+      lines.push('#include <Adafruit_GFX.h>');
+      lines.push('#include <Adafruit_SSD1306.h>');
+    }
+    if (dht) lines.push('#include <DHT.h>');
+    if (servos.length) lines.push('#include <Servo.h>');
+    lines.push('');
+    lines.push('#define PIN_LED     2');
+    lines.push('#define PIN_BUTTON  4');
+    lines.push('#define PIN_DHT     15');
+    lines.push('#define PIN_BUZZER  14');
+    lines.push('#define PIN_SERVO   13');
+    lines.push('#define I2C_SDA     21');
+    lines.push('#define I2C_SCL     22');
+    lines.push('const uint8_t MATRIX_CS = 5;');
+    lines.push('');
+    if (matrixOn) {
+      lines.push('// 16×16 LED 点阵当前帧（每行 16 bit）');
+      lines.push('uint16_t frame[16] = {' + matrixWords().join(', ') + '};');
+      lines.push('');
+    }
+    if (hasOled) {
+      lines.push('Adafruit_SSD1306 display(128, 64, &Wire, -1);');
+    }
+    if (dht) {
+      lines.push('DHT dht(PIN_DHT, DHT22);');
+    }
+    if (servos.length) lines.push('Servo servo;');
+    lines.push('');
+    lines.push('void setup() {');
+    lines.push('  Serial.begin(115200);');
+    lines.push('  pinMode(PIN_LED, OUTPUT);');
+    lines.push('  pinMode(PIN_BUTTON, INPUT_PULLUP);');
+    lines.push('  pinMode(PIN_BUZZER, OUTPUT);');
+    lines.push('  Wire.begin(I2C_SDA, I2C_SCL);');
+    if (hasOled) {
+      lines.push('  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {');
+      lines.push('    Serial.println("SSD1306 init failed");');
+      lines.push('    for (;;) delay(1000);');
+      lines.push('  }');
+      lines.push('  display.clearDisplay();');
+      lines.push('  display.setTextSize(1);');
+      lines.push('  display.setTextColor(SSD1306_WHITE);');
+    }
+    if (dht) lines.push('  dht.begin();');
+    if (servos.length) { lines.push('  servo.attach(PIN_SERVO);'); lines.push('  servo.write(90);'); }
+    if (matrixOn) lines.push('  pinMode(MATRIX_CS, OUTPUT);');
+    lines.push('  Serial.println("' + (D.name || 'hardware').replace(/"/g,'\\"') + ' ready");');
+    lines.push('}');
+    lines.push('');
+    lines.push('void loop() {');
+    lines.push('  digitalWrite(PIN_LED, HIGH);');
+    if (matrixOn) {
+      lines.push('  // TODO: 用 MAX7219 / HUB75 驱动库把 frame 刷到屏幕');
+      lines.push('  // for (int r = 0; r < 16; r++) matrix.writeRow(r, frame[r]);');
+    }
+    if (dht) {
+      lines.push('  float t = dht.readTemperature();');
+      lines.push('  float h = dht.readHumidity();');
+      lines.push('  if (isnan(t) || isnan(h)) { t = 0; h = 0; }');
+      lines.push('  Serial.print("temp="); Serial.print(t);');
+      lines.push('  Serial.print(" hum="); Serial.println(h);');
+    } else if (sensors.length) {
+      lines.push('  int sensorValue = analogRead(PIN_DHT);');
+      lines.push('  Serial.print("sensor="); Serial.println(sensorValue);');
+    }
+    if (hasOled) {
+      lines.push('  display.clearDisplay();');
+      lines.push('  display.setCursor(0, 0);');
+      lines.push('  display.println("' + (D.name || 'CPPSTAR').replace(/"/g,'\\"') + '");');
+      if (dht) {
+        lines.push('  display.setCursor(0, 18); display.print("T: "); display.print(t); display.println(" C");');
+        lines.push('  display.setCursor(0, 34); display.print("H: "); display.print(h); display.println(" %");');
+      } else {
+        lines.push('  display.setCursor(0, 18); display.println("Hello, hardware!");');
+      }
+      lines.push('  display.display();');
+    }
+    if (buttons.length) {
+      lines.push('  if (digitalRead(PIN_BUTTON) == LOW) {');
+      lines.push('    Serial.println("button pressed");');
+      lines.push('    digitalWrite(PIN_BUZZER, HIGH); delay(80); digitalWrite(PIN_BUZZER, LOW);');
+      lines.push('  }');
+    }
+    if (buzzers.length) {
+      lines.push('  tone(PIN_BUZZER, 1200, 60);');
+    }
+    if (servos.length) {
+      lines.push('  for (int a = 30; a <= 150; a += 10) { servo.write(a); delay(25); }');
+    }
+    lines.push('  delay(500);');
+    lines.push('  digitalWrite(PIN_LED, LOW);');
+    lines.push('  delay(500);');
+    lines.push('}');
+    lines.push('');
+    return lines.join('\n');
+  }
+  function updateCode(){
+    var code = genFirmware();
+    if (els.fw && (!els.fw.value || els.fw.dataset.auto !== '0')) els.fw.value = code;
+    if (els.codePeek) els.codePeek.textContent = code;
+    if (els.fwMeta) els.fwMeta.textContent = (D.parts.filter(function(p){return p.cat==='mcu';})[0] || {name:'ESP32'}).name + ' · Arduino';
+  }
+
+  /* ---------- 外壳 ---------- */
+  function hexToRgb(h){
+    h = String(h || '#d9f7ee').replace('#','');
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    return {r:(n>>16)&255,g:(n>>8)&255,b:n&255};
+  }
+  function mix(hex, to, p){
+    var a = hexToRgb(hex), b = hexToRgb(to);
+    var r = Math.round(a.r+(b.r-a.r)*p), g = Math.round(a.g+(b.g-a.g)*p), bl = Math.round(a.b+(b.b-a.b)*p);
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+  function rgba(hex, a){ var c = hexToRgb(hex); return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')'; }
+
+  function applyCase(){
+    var rig = $('#hwCaseRig'); if (!rig) return;
+    var c = D.case;
+    var cw = Math.max(150, Math.min(420, +c.w * 2.5));
+    var ch = Math.max(100, Math.min(320, +c.h * 2.5));
+    var cd = Math.max(25, Math.min(120, +c.d * 2.4));
+    rig.style.setProperty('--cw', cw + 'px');
+    rig.style.setProperty('--ch', ch + 'px');
+    rig.style.setProperty('--cd', cd + 'px');
+    var mat = String(c.mat || '');
+    var base = c.color || '#d9f7ee';
+    var dark = mat.indexOf('铝') >= 0;
+    var transparent = mat.indexOf('亚克力') >= 0 || mat.indexOf('PETG') >= 0;
+    var bg = dark
+      ? 'linear-gradient(135deg,' + mix(base,'#ffffff',.5) + ',' + mix(base,'#000000',.16) + ' 42%,' + mix(base,'#ffffff',.34) + ')'
+      : 'linear-gradient(135deg,' + mix(base,'#ffffff',.55) + ',' + base + ' 45%,' + mix(base,'#000000',.08) + ')';
+    rig.style.setProperty('--case-bg', bg);
+    rig.style.setProperty('--case-top', mix(base,'#ffffff',.35));
+    rig.style.setProperty('--case-side', mix(base,'#000000',.16));
+    rig.style.setProperty('--case-line', mix(base,'#000000',.28));
+    rig.style.setProperty('--case-label', dark ? '#ffffff' : mix(base,'#000000',.62));
+    var front = $('.hw-case-front', rig);
+    if (front) front.style.opacity = transparent ? '.9' : '1';
+    var scr = $('#hwCaseScreen');
+    if (scr) {
+      scr.style.display = c.cut ? 'grid' : 'none';
+      scr.innerHTML = '';
+      for (var i=0;i<256;i++){
+        var r = Math.floor(i/16), col = i%16;
+        var on = D.matrix[r] && D.matrix[r][col];
+        scr.innerHTML += '<i' + (on ? ' class="on"' : '') + '></i>';
+      }
+    }
+    var vents = $('#hwCaseVents'); if (vents) vents.style.display = c.vent ? 'block' : 'none';
+    $$('.hw-case-stand', rig).forEach(function(s){ s.style.display = c.stand ? 'block' : 'none'; });
+    var fan = $('.hw-case-fan', rig);
+    if (c.fan && !fan) {
+      fan = document.createElement('div'); fan.className = 'hw-case-fan';
+      fan.style.cssText = 'position:absolute;right:10%;top:55%;width:28%;height:28%;border:2px dashed var(--case-line);border-radius:50%;opacity:.6';
+      front.appendChild(fan);
+    } else if (fan) fan.style.display = c.fan ? 'block' : 'none';
+    var label = $('#hwCaseLabel');
+    if (label) label.textContent = (D.name || 'CPPSTAR') + ' · ' + c.w + '×' + c.h + '×' + c.d;
+    $('#hwCaseW').value = c.w; $('#hwCaseH').value = c.h; $('#hwCaseD').value = c.d;
+    $('#hwCaseWall').value = c.wall; $('#hwCaseMat').value = c.mat; $('#hwCaseColor').value = c.color;
+    $('#hwCaseVent').checked = !!c.vent; $('#hwCaseStand').checked = !!c.stand;
+    $('#hwCaseCut').checked = !!c.cut; $('#hwCaseFan').checked = !!c.fan;
+  }
+
+  function bindCase(){
+    function grab(id, k, num){
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function(){
+        D.case[k] = num ? (+el.value || 0) : el.value;
+        applyCase(); updateCode(); save();
+      });
+    }
+    grab('hwCaseW','w',1); grab('hwCaseH','h',1); grab('hwCaseD','d',1); grab('hwCaseWall','wall',1);
+    grab('hwCaseMat','mat',0); grab('hwCaseColor','color',0);
+    ['Vent','Stand','Cut','Fan'].forEach(function(k){
+      var el = document.getElementById('hwCase'+k);
+      if (el) el.addEventListener('change', function(){
+        D.case[k.toLowerCase()] = el.checked; applyCase(); save();
+      });
+    });
+  }
+
+  /* ---------- LED 点阵 ---------- */
+  function renderMatrix(){
+    var box = $('#hwMatrix'); if (!box) return;
+    box.innerHTML = '';
+    for (var r=0;r<16;r++) for (var c=0;c<16;c++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.r = r; b.dataset.c = c;
+      if (D.matrix[r] && D.matrix[r][c]) b.className = 'on';
+      b.addEventListener('pointerdown', function(e){
+        e.preventDefault();
+        var rr = +this.dataset.r, cc = +this.dataset.c;
+        var v = D.matrix[rr][cc] ? 0 : 1;
+        paint = {v:v};
+        setCell(this, v); save(); updateCode(); applyCase();
+      });
+      box.appendChild(b);
+    }
+    renderScreenPreview();
+  }
+  function setCell(btn, v){
+    var r = +btn.dataset.r, c = +btn.dataset.c;
+    if (!D.matrix[r]) return;
+    D.matrix[r][c] = v ? 1 : 0;
+    btn.classList.toggle('on', !!v);
+    renderScreenPreview();
+  }
+  function renderScreenPreview(){
+    var box = $('#hwScreenPreview'); if (!box) return;
+    var html = '';
+    for (var r=0;r<16;r++) for (var c=0;c<16;c++) html += '<i' + (D.matrix[r] && D.matrix[r][c] ? ' class="on"' : '') + '></i>';
+    box.innerHTML = html;
+    var meta = $('#hwScreenMeta');
+    if (meta) meta.textContent = (D.screen.type || '16×16 LED 点阵') + ' · 256 颗 LED · ' + D.screen.fps + ' FPS';
+  }
+  function bindScreen(){
+    $$('#hwMatrix').forEach(function(box){
+      box.addEventListener('pointerdown', function(e){ e.preventDefault(); });
+    });
+    $$('[data-hwm]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.dataset.hwm;
+        if (k === 'clear') D.matrix = emptyMatrix();
+        else if (k === 'fill') D.matrix = emptyMatrix().map(function(row){ return row.map(function(){ return 1; }); });
+        else if (k === 'invert') D.matrix = D.matrix.map(function(row){ return row.map(function(v){ return v ? 0 : 1; }); });
+        else D.matrix = demoMatrix(k);
+        renderMatrix(); applyCase(); updateCode(); save();
+      });
+    });
+    ['hwScreenType','hwScreenBus','hwScreenBright','hwScreenFps'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function(){
+        if (id === 'hwScreenType') D.screen.type = el.value;
+        else if (id === 'hwScreenBus') D.screen.bus = el.value;
+        else if (id === 'hwScreenBright') D.screen.bright = +el.value;
+        else D.screen.fps = +el.value || 30;
+        renderScreenPreview(); updateCode(); save();
+      });
+    });
+  }
+
+  /* ---------- 积木接入 ---------- */
+  function renderBlockCards(){
+    var box = $('#hwBlockCards'); if (!box || box.dataset.done) return;
+    box.dataset.done = '1';
+    var items = [
+      ['硬件开始','选择 ESP32 / Uno / Pico'],
+      ['设置引脚','输出 / 输入 / 上拉'],
+      ['点亮 LED','亮 / 灭 / 闪烁'],
+      ['PWM 输出','0–255 调光'],
+      ['读取引脚','按钮 / 开关'],
+      ['读传感器','DHT / 光线 / 土壤'],
+      ['LED 屏幕','显示一行文字'],
+      ['延时','毫秒级等待'],
+      ['串口输出','调试信息'],
+      ['蜂鸣器','频率 / 时长']
+    ];
+    box.innerHTML = items.map(function(x){
+      return '<div class="hw-block-card"><i></i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>';
+    }).join('');
+  }
+
+  /* ---------- 标签 / 动作 ---------- */
+  function fit(){
+    if (!els.canvas) return;
+    var cw = els.canvas.clientWidth - 20;
+    var b = boardPx();
+    if (!cw || !b.w) return;
+    zoom = Math.max(.5, Math.min(1, cw / b.w));
+    renderBoard();
+  }
+  function switchTab(name){
+    $$('[data-hwt]').forEach(function(b){ b.classList.toggle('on', b.dataset.hwt === name); });
+    $$('[data-hwview]').forEach(function(v){ v.hidden = v.dataset.hwview !== name; });
+    if (name === 'case') applyCase();
+    else if (name === 'screen') { renderMatrix(); renderScreenPreview(); }
+    else if (name === 'firmware') updateCode();
+    else if (name === 'blocks') renderBlockCards();
+    if (name === 'design') { renderBoard(); renderParts(); renderWires(); if (needFit) { needFit = false; setTimeout(fit, 40); } }
+  }
+
+  function download(name, text, mime){
+    var blob = new Blob([text], {type:mime || 'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1600);
+  }
+
+  function loadDemo(ask){
+    if (ask && !confirm('载入示例会覆盖当前设计，确定吗？')) return;
+    D = demo(); selected = null; pendingPin = null; uid = 100; needFit = true;
+    changed(); applyCase(); renderMatrix(); switchTab('design'); toast('已载入示例板');
+  }
+
+  function importJSON(file){
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var d = sanitize(JSON.parse(reader.result));
+        D = d; selected = null; needFit = true; changed(); applyCase(); renderMatrix(); toast('设计已导入');
+      } catch(e){ toast('导入失败：不是有效的设计 JSON'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function bindActions(){
+    $$('[data-hw]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var a = b.dataset.hw;
+        if (a === 'demo') loadDemo(true);
+        else if (a === 'save') { save(true); toast('设计已保存到本机'); }
+        else if (a === 'export') download((D.name || '硬件设计') + '.json', JSON.stringify(D, null, 2), 'application/json');
+        else if (a === 'import') $('#hwImportFile').click();
+        else if (a === 'theme') { if (window.CPP_SETTINGS) window.CPP_SETTINGS.open(); }
+        else if (a === 'firmware') switchTab('firmware');
+        else if (a === 'custom') {
+          var p = {id:'lib-custom', cat:'mcu', badge:'CUSTOM', name:'自定义模块', sub:'自己填型号和参数', w:110, h:66, pins:4, voltage:'3.3V', iface:'GPIO', screen:false};
+          addPart(p);
+        }
+      });
+    });
+    $$('[data-hwt]').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.hwt); }); });
+    $$('[data-hwmode]').forEach(function(b){
+      b.addEventListener('click', function(){
+        mode = b.dataset.hwmode; pendingPin = null;
+        $$('[data-hwmode]').forEach(function(x){ x.classList.toggle('on', x === b); });
+        els.hint.textContent = mode === 'wire' ? '点一个引脚，再点另一个引脚，完成一根线。' : '拖动元件摆位置；点元件两侧的圆点开始连线。';
+        renderParts();
+      });
+    });
+    $$('[data-hwzoom]').forEach(function(b){
+      b.addEventListener('click', function(){
+        zoom = Math.max(.6, Math.min(1.5, zoom + (b.dataset.hwzoom === 'in' ? .1 : -.1)));
+        renderBoard();
+        if (els.zoom) els.zoom.textContent = Math.round(zoom*100) + '%';
+      });
+    });
+    $$('[data-hwt2]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var code = b.dataset.hwt2 === 'code';
+        $$('[data-hwt2]').forEach(function(x){ x.classList.toggle('on', x === b); });
+        els.props.hidden = code;
+        els.codePeek.classList.toggle('on', code);
+        if (code) els.codePeek.textContent = genFirmware();
+      });
+    });
+    $$('[data-hwf]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var a = b.dataset.hwf;
+        if (a === 'regen') { els.fw.dataset.auto = '1'; updateCode(); toast('已按当前硬件重新生成'); }
+        else if (a === 'copy') {
+          var code = els.fw.value;
+          try { navigator.clipboard.writeText(code).then(function(){ toast('固件已复制'); }); }
+          catch(e){ els.fw.select(); document.execCommand('copy'); toast('固件已复制'); }
+        }
+        else if (a === 'download') download((D.name || 'hardware') + '.ino', els.fw.value, 'text/plain;charset=utf-8');
+        else if (a === 'editor') {
+          if (window.openWorkbench) window.openWorkbench('edit');
+          setTimeout(function(){
+            var ta = document.getElementById('edTa');
+            if (ta) { ta.value = els.fw.value; ta.dispatchEvent(new Event('input', {bubbles:true})); ta.focus(); }
+            toast('固件已送进编辑器；Arduino 代码需在桌面 IDE 编译');
+          }, 80);
+        }
+      });
+    });
+    $('#hwOpenBlocks').addEventListener('click', function(){
+      if (window.openWorkbench) window.openWorkbench('block');
+      setTimeout(function(){ if (window.CPP_BLOCKS && window.CPP_BLOCKS.focusHw) window.CPP_BLOCKS.focusHw(); }, 120);
+    });
+    $('#hwBlockDemo').addEventListener('click', function(){
+      if (window.openWorkbench) window.openWorkbench('block');
+      setTimeout(function(){
+        if (window.CPP_BLOCKS && window.CPP_BLOCKS.hwDemo) window.CPP_BLOCKS.hwDemo();
+      }, 140);
+    });
+    var file = $('#hwImportFile');
+    if (file) file.addEventListener('change', function(){ importJSON(file.files[0]); file.value = ''; });
+    if (els.fw) els.fw.addEventListener('input', function(){ els.fw.dataset.auto = '0'; });
+    if (els.search) els.search.addEventListener('input', function(){ query = els.search.value; renderPalette(); });
+  }
+
+  function init(){
+    load();
+    renderCats(); renderPalette(); renderBoard(); renderParts(); renderWires(); renderInspector(); updateCounts();
+    applyCase(); renderMatrix(); renderBlockCards(); bindCase(); bindScreen(); bindActions(); updateCode();
+  }
+
+  window.addEventListener('cpp-acct', function(){
+    load(); selected = null; changed(); applyCase(); renderMatrix(); switchTab('design');
+  });
+
+  window.CPP_HW = {
+    demo: function(){ loadDemo(true); },
+    save: function(){ save(true); },
+    switchTab: switchTab,
+    fit: fit,
+    firmware: genFirmware,
+    get: function(){ return clone(D); }
+  };
+
+  init();
 })();
 
 </script>
