@@ -1,10 +1,11 @@
-size: 813620
+size: 824016
 cards: 133
 shell: 4
 ai: 3
 hw: 4
 hw3d: 2
 models: 2
-solder: 2
-exe: 7086592
-Thu Dec 10 12:40:56 UTC 2026
+solder: 3
+weld: 4
+exe: 7097344
+Thu Dec 10 13:03:48 UTC 2026
