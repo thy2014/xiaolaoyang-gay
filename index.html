@@ -1735,7 +1735,15 @@ body.v2.v2.dash:not(.dark) .deskbar span{color:#cdeee7!important}
 #phw .hw-3d-stats span{display:block;font:500 8px/1.3 var(--font-mono);color:var(--hw-muted);margin-top:3px}
 #phw .hw-3d-list{margin-top:9px;display:flex;flex-direction:column;gap:4px}
 #phw .hw-3d-item{display:flex;align-items:center;gap:6px;border:1px solid var(--hw-line);background:var(--hw-soft);border-radius:8px;padding:5px 6px;
-  font:500 9px/1.25 var(--font-sans);color:var(--hw-ink-2,var(--hw-ink));min-width:0}
+  font:500 9px/1.25 var(--font-sans);color:var(--hw-ink-2,var(--hw-ink));min-width:0;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+#phw .hw-3d-item:hover{border-color:var(--hw-accent,#0f766e);background:var(--hw-soft-2,#f1f7f4);transform:translateX(2px)}
+#phw .hw-3d-item.on{border-color:var(--hw-accent,#0f766e);box-shadow:inset 3px 0 0 var(--hw-accent,#0f766e);background:var(--hw-soft-2,#f1f7f4)}
+#phw .hw-3d-focus{position:absolute;z-index:3;left:12px;bottom:38px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);
+  padding:6px 9px;border:1px solid rgba(94,234,212,.35);border-radius:9px;background:rgba(3,15,12,.82);backdrop-filter:blur(8px);
+  font:600 9px/1.2 var(--font-mono);color:#d9fff4;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+#phw .hw-3d-focus[hidden]{display:none}
+#phw .hw-3d-focus b{color:#5eead4;font-weight:800}
+#phw .hw-3d-focus button{border:1px solid rgba(94,234,212,.4);background:rgba(13,148,136,.18);color:#d9fff4;border-radius:6px;padding:3px 6px;font:700 8px var(--font-mono);cursor:pointer}
 #phw .hw-3d-item i{width:5px;height:15px;border-radius:2px;background:var(--pc);flex:0 0 auto}
 #phw .hw-3d-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #phw .hw-3d-item span small{display:block;color:var(--hw-muted);font:500 8px/1.2 var(--font-mono);margin-top:2px}
@@ -6523,18 +6531,21 @@ cout &lt;&lt; v[0];</pre>
           <label class="hw-3d-check"><input type="checkbox" id="hw3dCase">外壳</label>
           <label class="hw-3d-check"><input type="checkbox" id="hw3dTraces" checked>走线</label>
           <label class="hw-3d-check"><input type="checkbox" id="hw3dSolder" checked>焊点</label>
+          <label class="hw-3d-check" title="用电烙铁逐个走过焊点"><input type="checkbox" id="hw3dWeld">焊接演示</label>
           <label class="hw-3d-check"><input type="checkbox" id="hw3dSpin">自动旋转</label>
           <span class="hw-3d-spacer"></span>
+          <button type="button" id="hw3dAll" hidden>整板</button>
           <button type="button" id="hw3dReset">重置</button>
           <button type="button" id="hw3dObj">导出 OBJ</button>
           <button type="button" id="hw3dShot">截图</button>
         </div>
         <canvas class="hw-3d-canvas" id="hw3dCanvas">你的浏览器不支持 Canvas。</canvas>
-        <div class="hw-3d-hint">拖动旋转 · 滚轮缩放 · 双击重置</div>
+        <div class="hw-3d-focus" id="hw3dFocus" hidden><span>模型聚焦</span><b id="hw3dFocusName"></b><button type="button" id="hw3dFocusAll">返回整板</button></div>
+        <div class="hw-3d-hint">拖动旋转 · 滚轮缩放 · 双击重置 · 点右侧模型可单独查看</div>
       </section>
       <aside class="hw-3d-side">
         <h3>3D 硬件预览 <em>REAL TIME</em></h3>
-        <p>电路、铜走线、焊点、元件模型和外壳实时拼成 3D。每个元件按类型生成独立模型，拖动能看结构，导出 OBJ 可继续在 Blender、Fusion 或切片软件里加工。</p>
+        <p>电路、铜走线、焊点、元件模型和外壳实时拼成 3D。每个元件按类型生成独立模型，点右侧列表可单独放大查看；勾选「焊接演示」还能看电烙铁逐个走过焊点。导出 OBJ 可继续在 Blender、Fusion 或切片软件里加工。</p>
         <div class="hw-3d-stats" id="hw3dStats"></div>
         <div class="hw-3d-field"><span>爆炸视图</span><input type="range" id="hw3dExplode" min="0" max="100" value="0"><b id="hw3dExplodeV">0%</b></div>
         <div class="hw-3d-legend"><span>PCB</span><span>走线</span><span>焊点</span><span>元件模型</span><span>外壳</span></div>
@@ -13310,6 +13321,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     else if (name === 'firmware') updateCode();
     else if (name === 'blocks') renderBlockCards();
     else if (name === 'space3d') { t3resize(); t3updateStats(); var sp=document.getElementById('hw3dSpin'); if (sp && sp.checked) t3setSpin(true); }
+    if (name !== 'space3d' && T3.weld){ var wd=document.getElementById('hw3dWeld'); if(wd) wd.checked=false; t3setWeld(false); }
     if (name === 'design') { renderBoard(); renderParts(); renderWires(); if (needFit) { needFit = false; setTimeout(fit, 40); } }
   }
 
@@ -13432,7 +13444,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   var T3 = {
     canvas:null, ctx:null, stage:null, w:0, h:0, cx:0, cy:0, dpr:1,
     yaw:-0.58, pitch:0.46, zoom:1.16, dist:190, focal:920,
-    auto:false, caseOn:false, traces:true, solder:true, explode:0, drag:null, raf:0, timer:0, ready:false, viewed:false, record:false, recordFaces:[], group:'HARDWARE'
+    auto:false, caseOn:false, traces:true, solder:true, weld:false, weldT:0, weldRaf:0, solderPts:[], explode:0, drag:null, raf:0, timer:0, ready:false, viewed:false, record:false, recordFaces:[], group:'HARDWARE', focusId:null, panX:0, panZ:0, gseq:0
   };
 
   function t3hex(hex){
@@ -13457,6 +13469,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   }
   function t3point(p){
     var px=Array.isArray(p)?p[0]:p.x, py=Array.isArray(p)?p[1]:p.y, pz=Array.isArray(p)?p[2]:p.z;
+    px+=T3.panX||0; pz+=T3.panZ||0;
     var cy=Math.cos(T3.yaw), sy=Math.sin(T3.yaw);
     var x1=px*cy - pz*sy;
     var z1=px*sy + pz*cy;
@@ -13472,22 +13485,25 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var q=pts.map(t3point), d=0;
     for (var i=0;i<q.length;i++) d += q[i].z;
     list.push({ pts:q, color:color, depth:d/q.length, alpha:(opts&&opts.alpha!=null)?opts.alpha:1,
+      gid:(opts&&opts.gid)||null, top:!!(opts&&opts.top),
       edge:(opts&&opts.edge)||null, line:(opts&&opts.line)||.6, glow:!!(opts&&opts.glow) });
   }
   function t3box(list, cx, cy, cz, w, h, d, color, opts){
     opts = opts || {};
+    var sub=[];
     var x0=cx-w/2, x1=cx+w/2, y0=cy, y1=cy+h, z0=cz-d/2, z1=cz+d/2;
     var top = opts.top || t3shade(color,.2);
     var side = t3shade(color,-.08);
     var side2 = t3shade(color,-.24);
     var dark = t3shade(color,-.36);
     var edge = opts.edge == null ? 'rgba(2,12,9,.35)' : opts.edge;
-    t3quad(list, [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], top, {alpha:opts.alpha, edge:edge, line:opts.line});
-    t3quad(list, [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]], dark, {alpha:opts.alpha, edge:edge, line:opts.line});
-    t3quad(list, [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], side, {alpha:opts.alpha, edge:edge, line:opts.line});
-    t3quad(list, [[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]], side2, {alpha:opts.alpha, edge:edge, line:opts.line});
-    t3quad(list, [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]], side2, {alpha:opts.alpha, edge:edge, line:opts.line});
-    t3quad(list, [[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]], side, {alpha:opts.alpha, edge:edge, line:opts.line});
+    t3quad(sub, [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], top, {alpha:opts.alpha, edge:edge, line:opts.line, top:true});
+    t3quad(sub, [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]], dark, {alpha:opts.alpha, edge:edge, line:opts.line, top:false});
+    t3quad(sub, [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], side, {alpha:opts.alpha, edge:edge, line:opts.line, top:false});
+    t3quad(sub, [[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]], side2, {alpha:opts.alpha, edge:edge, line:opts.line, top:false});
+    t3quad(sub, [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]], side2, {alpha:opts.alpha, edge:edge, line:opts.line, top:false});
+    t3quad(sub, [[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]], side, {alpha:opts.alpha, edge:edge, line:opts.line, top:false});
+    list.push({box:true, faces:sub, depth:sub[0]?sub[0].depth:0});
   }
   function t3face(list, pts, color, opts){
     opts=opts||{};
@@ -13495,9 +13511,14 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   }
   function t3drawFaces(faces){
     var ctx=T3.ctx;
-    faces.sort(function(a,b){ return b.depth-a.depth; });
-    for (var i=0;i<faces.length;i++){
-      var f=faces[i]; if (!f.pts || !f.pts.length) continue;
+    var items=[];
+    faces.forEach(function(f){
+      if (f.box) items.push({depth:f.depth, box:f});
+      else items.push({depth:f.depth, one:f});
+    });
+    items.sort(function(a,b){ return b.depth-a.depth; });
+    function drawFace(f){
+      if (!f.pts || !f.pts.length) return;
       ctx.globalAlpha=f.alpha;
       if (f.glow){ ctx.shadowColor=f.color; ctx.shadowBlur=14; }
       ctx.beginPath();
@@ -13506,9 +13527,16 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       ctx.closePath();
       ctx.fillStyle=f.color; ctx.fill();
       if (f.edge){ ctx.strokeStyle=f.edge; ctx.lineWidth=f.line; ctx.stroke(); }
-      ctx.shadowBlur=0;
-      ctx.globalAlpha=1;
+      ctx.shadowBlur=0; ctx.globalAlpha=1;
     }
+    function drawBox(box){
+      var sides=[], tops=[];
+      box.faces.forEach(function(f){ (f.top?tops:sides).push(f); });
+      sides.sort(function(a,b){ return b.depth-a.depth; });
+      sides.forEach(drawFace);
+      tops.forEach(drawFace);
+    }
+    items.forEach(function(it){ it.box?drawBox(it.box):drawFace(it.one); });
   }
   function t3fam(p){
     var c=p.cat||'', n=String(p.badge||'')+' '+String(p.name||'');
@@ -13628,7 +13656,9 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     }
   }
   function t3addSolder(list,x,y,z,r){
-    t3addCyl(list,x,y,z,Math.max(.24,r||.46),.2,'#94a3b8',{seg:8,top:'#dbe3ea',edge:'#475569',line:.22});
+    r=Math.max(.32,r||.58);
+    t3addCyl(list,x,y,z,r,.24,'#94a3b8',{seg:8,top:'#eef4f7',edge:'#475569',line:.24});
+    T3.solderPts.push({x:x,y:y,z:z});
   }
   function t3addScrew(list,cx,y0,cz,r,h){
     t3addCyl(list,cx,y0,cz,r,h,'#9ca3af',{seg:9,top:'#e5e7eb',edge:'#4b5563',line:.3});
@@ -13646,23 +13676,41 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
 
     if (f==='mcu'){
       t3addPanel(list,px,y,pz,w,d,pcb);
-      var shieldColor=/ESP32|ESP8266|Pico|RP2040/i.test(n)?'#b8c6c4':/UNO|MEGA|NANO/i.test(n)?'#2563eb':'#1f2937';
-      var shieldW=w*.48, shieldD=d*.5;
-      t3box(list,px,y+.65,pz,w*.99,.18,d*.99,'#0b3b2a',{edge:'#052e16',line:.3});
-      t3box(list,px-w*.06,t, pz, shieldW, 2.15, shieldD, shieldColor,{top:t3shade(shieldColor,.18),edge:t3shade(shieldColor,-.35),line:.45});
-      t3box(list,px-w*.06,t+2.16,pz,shieldW*.86,.06,shieldD*.82,'#8fa6a3',{line:.15});
-      t3addChip(list,px-w*.06,t+2.15,pz,w*.19,.55,d*.16,'#101820',{pins:3});
-      for (var sv=0;sv<3;sv++) t3box(list,px-w*.18+sv*w*.055,t+2.7,pz+d*.08,w*.03,.08,d*.18,'#334155',{line:.1});
-      var usbX=px-w/2+1.45;
-      t3box(list,usbX,t,pz,2.7,1.7,d*.31,silver,{top:'#e2e8f0',edge:'#475569',line:.35});
-      t3box(list,usbX-1.35,t+.35,pz,1.2,.65,d*.16,dark,{edge:'#020617',line:.2});
-      t3addHeader(list,px,y+.7,pz-d*.39,w*.82,1.3,10,'x',black);
-      t3addHeader(list,px,y+.7,pz+d*.39,w*.82,1.3,10,'x',black);
-      if (/ESP32|ESP8266/i.test(n)){
-        for (var ai=0;ai<4;ai++) t3box(list,px+w*.33-ai*w*.045,t+2.35,pz-d*.46,w*.035,.22,.9,'#0f172a',{top:'#f3d27a',edge:'#71500d',line:.18});
-        t3box(list,px+w*.18,t+1.25,pz+w*.0,w*.06,.5,.5,'#0f172a',{edge:'#020617',line:.2});
-        t3box(list,px-w*.28,t+1.7,pz+d*.34,1.9,.55,.9,'#e5e7eb',{top:'#f8fafc',edge:'#64748b',line:.2});
-      } else if (/UNO|MEGA/i.test(n)){
+      t3box(list,px,y+.55,pz,w*.99,.18,d*.99,'#0b3b2a',{edge:'#052e16',line:.3});
+      var espLike=/ESP32|ESP8266|Pico|RP2040/i.test(n);
+      var shieldColor=espLike?'#b9c7ca':/UNO|MEGA|NANO/i.test(n)?'#2563eb':'#1f2937';
+      var sW=espLike?w*.58:w*.48, sD=espLike?d*.54:d*.5, sH=espLike?2.9:2.15;
+      t3box(list,px-w*.04,t,pz,sW,sH,sD,shieldColor,{top:espLike?'#e5ecee':t3shade(shieldColor,.18),edge:t3shade(shieldColor,-.4),line:.5});
+      // 屏蔽罩顶板 + 冲压散热缝 + 边缘焊缝
+      t3box(list,px-w*.04,t+sH,pz,sW*.92,.1,sD*.9,espLike?'#eef4f5':t3shade(shieldColor,.24),{edge:'#64748b',line:.35});
+      if (espLike){
+        for (var sv=0;sv<6;sv++) t3box(list,px-w*.04-sW*.32+sv*sW*.128,t+sH+.13,pz,sW*.032,.035,sD*.58,'#64748b',{line:.08});
+        t3box(list,px-w*.04,t+sH+.08,pz,sW*.96,.06,sD*.94,'rgba(148,163,184,.28)',{line:.08});
+      }
+      t3addChip(list,px-w*.04,t+sH+.11,pz,w*.2,.5,d*.16,'#101820',{pins:3});
+      // 天线：PCB 蛇形走线（ESP 系列右侧）
+      if (espLike){
+        // 右侧 PCB 天线：黑色基板 + 金色蛇形走线
+        t3box(list,px+w*.33,t+.08,pz-d*.18,w*.18,.26,d*.34,'#0f172a',{top:'#14243a',edge:'#020617',line:.2});
+        for (var ai=0;ai<4;ai++){
+          t3box(list,px+w*.26+ai*w*.035,t+.34,pz-d*.18,w*.022,.035,d*.26,gold,{top:'#f3d27a',edge:'#71500d',line:.08});
+          if (ai<3) t3box(list,px+w*.35+ai*w*.035,t+.34,pz-d*.18+((ai%2)?-1:1)*d*.1,.022,.035,d*.14,gold,{top:'#f3d27a',edge:'#71500d',line:.06});
+        }
+      }
+      // USB-C / Micro-USB 金属口
+      var usbX=px-w/2+1.55;
+      t3box(list,usbX,t,pz,2.9,1.75,d*.34,silver,{top:'#e2e8f0',edge:'#475569',line:.4});
+      t3box(list,usbX-1.45,t+.38,pz,1.25,.62,d*.18,dark,{edge:'#020617',line:.2});
+      // 两侧排针
+      t3addHeader(list,px,y+.72,pz-d*.39,w*.82,1.3,10,'x',black);
+      t3addHeader(list,px,y+.72,pz+d*.39,w*.82,1.3,10,'x',black);
+      // EN / BOOT 按键 + 电源灯
+      if (espLike){
+        t3box(list,px+w*.31,t+.25,pz+d*.16,.62,.55,.62,'#0f172a',{top:'#334155',edge:'#020617',line:.2});
+        t3box(list,px+w*.31,t+.25,pz-d*.16,.62,.55,.62,'#0f172a',{top:'#334155',edge:'#020617',line:.2});
+        t3box(list,px+w*.18,t+.2,pz+d*.3,.36,.36,.36,'#ef4444',{top:'#fca5a5',edge:'#7f1d1d',line:.2,glow:true});
+      }
+      if (/UNO|MEGA/i.test(n)){
         t3addCyl(list,px-w*.42,t+.2,pz-d*.38,1.5,2.4,'#111827',{seg:9,top:'#374151'});
         t3addCyl(list,px-w*.42,t+2.6,pz-d*.38,.6,.9,'#9ca3af',{seg:8,top:'#e5e7eb'});
         t3addChip(list,px+w*.05,y+.7,pz,w*.16,.55,d*.2,'#101820',{pins:7});
@@ -13760,9 +13808,10 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       t3addPanel(list,px,y,pz,w*.92,d*.92,pcb);
       t3addHeader(list,px-w*.44,y+.55,pz,w*.56,1.1,3,'z',black);
       if (/DHT/i.test(n)){
-        t3box(list,px,y+.6,pz,w*.5,4.1,d*.54,'#e5e7eb',{top:'#f8fafc',edge:'#94a3b8',line:.3});
-        for (var dhi=0;dhi<4;dhi++) t3box(list,px-w*.13+dhi*w*.085,y+1.0,pz+d*.03,w*.035,2.8,.12,'#334155',{line:.15});
-        for (var dht=0;dht<5;dht++) t3box(list,px,y+4.72,pz-d*.18+dht*d*.09,w*.32,.06,.035,'#334155',{line:.1});
+        t3box(list,px,y+.6,pz,w*.5,4.1,d*.54,'#e5e7eb',{top:'#f8fafc',edge:'#94a3b8',line:.35});
+        // DHT 白色外壳的侧面栅格 + 顶面透气槽
+        for (var dhi=0;dhi<4;dhi++) t3box(list,px-w*.15+dhi*w*.1,y+1.0,pz+d*.27,w*.045,2.9,.07,'#475569',{line:.12});
+        for (var dht=0;dht<5;dht++) t3box(list,px,y+4.72,pz-d*.18+dht*d*.09,w*.32,.07,.045,'#334155',{line:.1});
       } else if (/BMP|BME/i.test(n)){
         t3box(list,px,y+.7,pz,w*.45,1.1,d*.4,'#cbd5e1',{top:'#f1f5f9',edge:'#64748b',line:.3});
         t3addCyl(list,px,y+1.8,pz,.42,.15,'#111827',{seg:8});
@@ -13811,15 +13860,21 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         t3addCylX(list,px+w*.35,y+2.1,pz,w*.38,.45,silver,{seg:12,top:'#f1f5f9',edge:'#64748b',line:.3});
         if (/HOLDER/i.test(n)) t3box(list,px,y+.6,pz,w*.72,.6,d*.55,black,{edge:'#020617',line:.3});
       } else if (/LiPo/i.test(n)){
-        t3box(list,px,y+.7,pz,w*.72,4.2,d*.7,'#cbd5e1',{top:'#e5e7eb',edge:'#64748b',line:.35});
-        t3box(list,px-w*.34,y+.8,pz,w*.04,4.0,d*.72,'#e2e8f0',{edge:'#94a3b8',line:.2});
-        t3box(list,px+w*.34,y+.8,pz,w*.04,4.0,d*.72,'#e2e8f0',{edge:'#94a3b8',line:.2});
-        t3box(list,px-w*.1,y+1.1,pz-w*.35,w*.4,2.2,.08,'#2563eb',{edge:'#1e3a8a',line:.2});
-        t3box(list,px,y+4.92,pz,w*.5,.08,d*.37,'#2563eb',{edge:'#1e3a8a',line:.2});
-        t3box(list,px,y+4.72,pz,w*.32,.1,d*.18,'#f8fafc',{edge:'#94a3b8',line:.2});
-        t3box(list,px-w*.25,y+4.2,pz+d*.34,.45,.55,.55,'#ef4444',{edge:'#7f1d1d',line:.2});
-        t3box(list,px+w*.02,y+4.2,pz+d*.34,.45,.55,.55,'#111827',{edge:'#020617',line:.2});
-        t3box(list,px+w*.28,y+.7,pz+d*.3,.9,.55,1.3,silver,{edge:'#475569',line:.2});
+        // 软包电芯：银色铝塑膜、封边、深色标签、红黑出线和 JST 座
+        t3box(list,px,y+.7,pz,w*.72,4.2,d*.7,'#b8c2cc',{top:'#e2e8f0',edge:'#64748b',line:.4});
+        t3box(list,px-w*.34,y+.8,pz,w*.045,4.0,d*.72,'#dbe3e8',{edge:'#94a3b8',line:.25});
+        t3box(list,px+w*.34,y+.8,pz,w*.045,4.0,d*.72,'#dbe3e8',{edge:'#94a3b8',line:.25});
+        // 侧边蓝标签 + 顶部深色铭牌
+        t3box(list,px-w*.1,y+1.15,pz-w*.35,w*.42,2.2,.09,'#1d4ed8',{edge:'#1e3a8a',line:.25});
+        t3box(list,px,y+4.92,pz,w*.54,.07,d*.42,'#0f172a',{edge:'#020617',line:.2});
+        t3box(list,px-w*.05,y+4.99,pz,w*.28,.035,d*.08,'#93c5fd',{edge:'#3b82f6',line:.1});
+        t3box(list,px+w*.15,y+4.99,pz,w*.16,.035,d*.06,'#f8fafc',{edge:'#94a3b8',line:.1});
+        // 红黑出线
+        t3box(list,px+w*.2,y+4.18,pz+d*.36,w*.26,.18,.18,'#dc2626',{top:'#f87171',edge:'#7f1d1d',line:.15});
+        t3box(list,px+w*.2,y+3.98,pz+d*.42,w*.26,.16,.16,'#111827',{top:'#374151',edge:'#020617',line:.15});
+        // JST / PH2.0 白色插座
+        t3box(list,px+w*.35,y+.75,pz+d*.28,1.05,.95,1.35,'#f8fafc',{top:'#ffffff',edge:'#94a3b8',line:.25});
+        t3box(list,px+w*.35,y+1.1,pz+d*.28,.5,.4,.7,'#334155',{edge:'#020617',line:.15});
       } else if (/9V/i.test(n)){
         t3box(list,px,y+.6,pz,w*.5,4.2,d*.5,'#111827',{top:'#1f2937',edge:'#020617',line:.3});
         t3box(list,px,y+4.8,pz,1.2,.35,1.2,silver,{top:'#e5e7eb',edge:'#475569',line:.2});
@@ -14299,15 +14354,34 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
 
   function t3build(){
     var ctx=T3.ctx; if (!ctx) return;
-    ctx.clearRect(0,0,T3.w,T3.h);
-    t3drawGround();
     var b=t3layout(), bw=b.w, bd=b.h, bt=Math.max(.8,+D.board.thick||1.6);
+    var allParts=D.parts.slice(), focusPart=null;
+    if (T3.focusId) allParts.forEach(function(p){ if (p.id===T3.focusId) focusPart=p; });
+    if (!focusPart) T3.focusId=null;
+    if (focusPart){
+      T3.panX=-(-bw/2+(focusPart.x+focusPart.w/2)/7);
+      T3.panZ=-(-bd/2+(focusPart.y+focusPart.h/2)/7);
+    } else { T3.panX=0; T3.panZ=0; }
+    ctx.clearRect(0,0,T3.w,T3.h);
+    T3.solderPts=[];
+    t3drawGround();
     T3.group='PCB';
     var boardFaces=[];
     t3box(boardFaces, 0,-bt,0,bw,bt,bd, D.board.color||'#0c432f', {top:t3shade(D.board.color||'#0c432f',.28),edge:'#3d8d70',line:.8});
     t3drawFaces(boardFaces);
     if (T3.traces) t3drawPCB(bw,bd);
-    var parts=D.parts.slice(), cf=[];
+    // 元件接触阴影：让每颗料真正“落在”PCB 上
+    var parts=focusPart?[focusPart]:allParts;
+    parts.forEach(function(p){
+      var cx=-bw/2+(p.x+p.w/2)/7, cz=-bd/2+(p.y+p.h/2)/7;
+      var ww=p.w/7, dd=p.h/7;
+      var off=.65;
+      var sh=[{x:cx-ww/2+off,z:cz-dd/2+off},{x:cx+ww/2+off,z:cz-dd/2+off},{x:cx+ww/2+off,z:cz+dd/2+off},{x:cx-ww/2+off,z:cz+dd/2+off}].map(function(pt){ return t3point({x:pt.x,y:.06,z:pt.z}); });
+      var ctx=T3.ctx; ctx.save(); ctx.fillStyle='rgba(0,0,0,.22)';
+      ctx.beginPath(); ctx.moveTo(sh[0].x,sh[0].y); for (var si=1;si<4;si++) ctx.lineTo(sh[si].x,sh[si].y); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+    var cf=[];
     parts.forEach(function(p,i){
       var ex=T3.explode/100*(6+(i%4)*3);
       var px=-bw/2+(p.x+p.w/2)/7, pz=-bd/2+(p.y+p.h/2)/7;
@@ -14323,16 +14397,84 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     T3.group='WIRES';
     t3drawWires(parts,bw,bd);
     t3labels(parts,bw,bd);
-    t3drawCase();
+    if (!focusPart) t3drawCase();
+    if (T3.weld) t3drawWeld();
   }
 
+  function t3drawWeld(){
+    var ctx=T3.ctx, pts=T3.solderPts;
+    if (!ctx || !pts || !pts.length) return;
+    var idx=Math.floor(T3.weldT*.9)%pts.length;
+    var pt=pts[idx], q=t3point({x:pt.x,y:pt.y+.2,z:pt.z});
+    if (q.z<60 || q.z>620) return;
+    var sc=Math.max(.45,Math.min(.95,q.s/8.8));
+    var wob=Math.sin(T3.weldT*.55)*1.4;
+    ctx.save();
+    ctx.translate(q.x+wob,q.y);
+    // 焊锡丝
+    ctx.strokeStyle='rgba(226,232,240,.85)'; ctx.lineWidth=1.6*sc; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(13*sc,-62*sc); ctx.quadraticCurveTo(18*sc,-25*sc,3*sc,8*sc); ctx.stroke();
+    // 电烙铁（低多边形 2D 侧视）
+    ctx.save(); ctx.rotate(-.68); ctx.scale(sc,sc);
+    // 红色电源线
+    ctx.strokeStyle='#b91c1c'; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(0,-54); ctx.bezierCurveTo(-12,-78,-28,-76,-38,-62); ctx.stroke();
+    // 蓝色手柄
+    var hg=ctx.createLinearGradient(-9,-60,9,-24); hg.addColorStop(0,'#1e3a8a'); hg.addColorStop(.45,'#2563eb'); hg.addColorStop(1,'#0f172a');
+    ctx.fillStyle=hg; ctx.strokeStyle='#0b1220'; ctx.lineWidth=.8;
+    if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(-9,-62,18,38,7); ctx.fill(); ctx.stroke(); } else { ctx.fillRect(-9,-62,18,38); ctx.strokeRect(-9,-62,18,38); }
+    // 金属套筒
+    var mg=ctx.createLinearGradient(-7,-26,7,-6); mg.addColorStop(0,'#f8fafc'); mg.addColorStop(.5,'#94a3b8'); mg.addColorStop(1,'#475569');
+    ctx.fillStyle=mg; ctx.beginPath(); ctx.moveTo(-7,-25); ctx.lineTo(7,-25); ctx.lineTo(5,3); ctx.lineTo(-5,3); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#334155'; ctx.stroke();
+    // 铜头
+    ctx.fillStyle='#c2703d'; ctx.beginPath(); ctx.moveTo(-4,2); ctx.lineTo(4,2); ctx.lineTo(1,15); ctx.lineTo(-1,15); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#7c2d12'; ctx.lineWidth=.7; ctx.stroke();
+    ctx.restore();
+    // 焊点高亮 + 火花
+    var g=ctx.createRadialGradient(0,0,0,0,0,20*sc); g.addColorStop(0,'rgba(255,246,180,.95)'); g.addColorStop(.35,'rgba(253,224,71,.45)'); g.addColorStop(1,'rgba(253,224,71,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,20*sc,0,Math.PI*2); ctx.fill();
+    for (var i=0;i<5;i++){
+      var a=T3.weldT*.13+i*2.1, rr=(4+((T3.weldT*.8+i*7)%14))*sc;
+      ctx.fillStyle='rgba(254,240,138,'+(0.85-i*.12)+')';
+      ctx.beginPath(); ctx.arc(Math.cos(a)*rr,Math.sin(a)*rr,1.4*sc,0,Math.PI*2); ctx.fill();
+    }
+    // 烟
+    ctx.fillStyle='rgba(203,213,225,.12)';
+    ctx.beginPath(); ctx.arc(-5*sc,-18*sc,7*sc,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-10*sc,-28*sc,5*sc,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  function t3weldLoop(){
+    if (!T3.weld){ T3.weldRaf=0; return; }
+    T3.weldT+=.055;
+    t3build();
+    T3.weldRaf=requestAnimationFrame(t3weldLoop);
+  }
+  function t3setWeld(on){
+    T3.weld=!!on;
+    if (T3.weld){
+      T3.weldT=0; T3.solder=true;
+      var so=document.getElementById('hw3dSolder'); if (so) so.checked=true;
+      var sp=document.getElementById('hw3dSpin'); if (sp&&sp.checked){ sp.checked=false; t3setSpin(false); }
+      if (!T3.weldRaf) T3.weldRaf=requestAnimationFrame(t3weldLoop);
+    } else {
+      if (T3.weldRaf){ cancelAnimationFrame(T3.weldRaf); T3.weldRaf=0; }
+      t3build();
+    }
+  }
+  function t3fitZoom(){
+    var base=T3.w>620?1.42:(T3.w>=330?1.16:1.02);
+    var bw=Math.max(20,+D.board.w||78), bd=Math.max(20,+D.board.h||62);
+    var scale=Math.min(1,80/Math.max(bw,bd));
+    return Math.max(.58,base*scale);
+  }
   function t3resize(){
     if (!T3.canvas || !T3.stage) return;
     var r=T3.stage.getBoundingClientRect();
     if (r.width < 40 || r.height < 40) return;
     T3.dpr=Math.min(2, window.devicePixelRatio || 1);
     T3.w=r.width; T3.h=r.height; T3.cx=r.width/2; T3.cy=r.height*.57;
-    if (!T3.viewed){ T3.zoom = r.width>620 ? 1.32 : (r.width>=330 ? 1.12 : 1.0); T3.viewed=true; }
+    if (!T3.viewed){ T3.zoom = t3fitZoom(); T3.viewed=true; }
     T3.canvas.width=Math.round(r.width*T3.dpr); T3.canvas.height=Math.round(r.height*T3.dpr);
     T3.ctx.setTransform(T3.dpr,0,0,T3.dpr,0,0);
     T3.focal=Math.min(1450,Math.max(760,r.width*1.45));
@@ -14359,11 +14501,12 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (!T3.auto && T3.raf){ cancelAnimationFrame(T3.raf); T3.raf=0; }
   }
   function t3view(v){
+    if (T3.focusId){ T3.focusId=null; T3.panX=0; T3.panZ=0; t3focusUI(); }
     if (v==='front'){ T3.yaw=0; T3.pitch=.2; }
     else if (v==='side'){ T3.yaw=-Math.PI/2; T3.pitch=.25; }
     else if (v==='top'){ T3.yaw=0; T3.pitch=1.46; }
     else { T3.yaw=-.58; T3.pitch=.46; }
-    T3.zoom=T3.caseOn?.9:(T3.w>620?1.32:(T3.w>=330?1.12:1.0));
+    T3.zoom=T3.caseOn?Math.min(t3fitZoom(),.92):t3fitZoom();
     document.querySelectorAll('[data-hw3v]').forEach(function(b){ b.classList.toggle('on', b.dataset.hw3v===v); });
     t3resize();
   }
@@ -14373,14 +14516,40 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (st) st.innerHTML='<div><b>'+D.parts.length+'</b><span>元件</span></div><div><b>'+D.parts.length+'</b><span>独立模型</span></div><div><b>'+D.wires.length+'</b><span>连线</span></div><div><b>'+(T3.solder?sc:0)+'</b><span>焊点'+(T3.solder?'':' · OFF')+'</span></div><div><b>'+D.board.w+'×'+D.board.h+'</b><span>板子 mm</span></div><div><b>'+(T3.caseOn?'ON':'OFF')+'</b><span>外壳剖视</span></div>';
     if (list){
       list.innerHTML=D.parts.slice(0,12).map(function(p){
-        return '<div class="hw-3d-item" style="--pc:'+esc(p.color||CATC[p.cat]||'#0f766e')+'"><i></i><span>'+esc(p.name)+'<small>'+t3modelLabel(p)+'</small></span><b>'+t3partHeight(p)+'mm</b></div>';
+        return '<div class="hw-3d-item'+(T3.focusId===p.id?' on':'')+'" data-pid="'+esc(p.id)+'" title="点击单独查看 3D 模型" style="--pc:'+esc(p.color||CATC[p.cat]||'#0f766e')+'"><i></i><span>'+esc(p.name)+'<small>'+t3modelLabel(p)+'</small></span><b>'+t3partHeight(p)+'mm</b></div>';
       }).join('') || '<p class="hw-3d-tip">板子上还没有元件，去「电路设计」拖一个进来。</p>';
     }
+    t3focusUI();
+  }
+  function t3focusUI(){
+    var tag=document.getElementById('hw3dFocus'), nm=document.getElementById('hw3dFocusName'), all=document.getElementById('hw3dAll');
+    var p=null; D.parts.forEach(function(x){ if (x.id===T3.focusId) p=x; });
+    if (!p) T3.focusId=null;
+    if (tag){ tag.hidden=!p; if (p&&nm) nm.textContent=p.name; }
+    if (all) all.hidden=!p;
+  }
+  function t3focus(id){
+    var p=null; D.parts.forEach(function(x){ if (x.id===id) p=x; });
+    if (!p) return;
+    T3.focusId=T3.focusId===id?null:id;
+    T3.panX=0; T3.panZ=0;
+    if (T3.focusId){
+      var w=Math.max(2.6,p.w/7), d=Math.max(2.6,p.h/7);
+      T3.yaw=-.62; T3.pitch=.38;
+      T3.zoom=Math.min(4.6,Math.max(2.4,12/Math.max(w,d)));
+    } else {
+      T3.yaw=-.58; T3.pitch=.46;
+      T3.zoom=t3fitZoom();
+    }
+    t3updateStats(); t3build();
   }
   function t3exportOBJ(){
     var out=['# C++ 知识星图 · 硬件 3D 模型','# units: mm','# board '+D.board.w+' x '+D.board.h+' mm'];
+    var keepFocus=T3.focusId, keepZoom=T3.zoom, keepYaw=T3.yaw, keepPitch=T3.pitch;
+    T3.focusId=null; T3.panX=0; T3.panZ=0; T3.zoom=t3fitZoom(); T3.yaw=-.58; T3.pitch=.46;
     T3.recordFaces=[]; T3.record=true; t3build();
     T3.record=false;
+    T3.focusId=keepFocus; T3.zoom=keepZoom; T3.yaw=keepYaw; T3.pitch=keepPitch;
     var faces=T3.recordFaces, vi=1, last='';
     faces.forEach(function(f){
       if (f.group!==last){ out.push('o '+String(f.group).replace(/\s+/g,'_')); last=f.group; }
@@ -14390,6 +14559,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     });
     out.push('# faces: '+faces.length);
     download((D.name||'hardware')+'-3d.obj',out.join('\n'),'text/plain;charset=utf-8');
+    t3build();
     toast('OBJ 已导出：包含 PCB、元件模型、焊点与外壳');
   }
   function t3shot(){
@@ -14419,20 +14589,26 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     });
     function endDrag(e){ T3.drag=null; cv.classList.remove('grabbing'); }
     cv.addEventListener('pointerup',endDrag); cv.addEventListener('pointercancel',endDrag);
-    cv.addEventListener('wheel',function(e){ e.preventDefault(); T3.zoom=Math.max(.45,Math.min(2.6,T3.zoom*Math.exp(-e.deltaY*.0012))); t3build(); },{passive:false});
+    cv.addEventListener('wheel',function(e){ e.preventDefault(); T3.zoom=Math.max(.45,Math.min(5.5,T3.zoom*Math.exp(-e.deltaY*.0012))); t3build(); },{passive:false});
     cv.addEventListener('dblclick',function(){ t3view('iso'); });
     document.querySelectorAll('[data-hw3v]').forEach(function(b){ b.addEventListener('click',function(){ t3view(b.dataset.hw3v); }); });
     var cb=document.getElementById('hw3dCase');
-    if (cb) cb.addEventListener('change',function(){ T3.caseOn=cb.checked; T3.zoom=cb.checked?.9:(T3.w>620?1.32:(T3.w>=330?1.12:1.0)); t3updateStats(); t3build(); });
+    if (cb) cb.addEventListener('change',function(){ if(T3.focusId){T3.focusId=null;T3.panX=0;T3.panZ=0;t3focusUI();} T3.caseOn=cb.checked; T3.zoom=cb.checked?Math.min(t3fitZoom(),.92):t3fitZoom(); t3updateStats(); t3build(); });
     var tr=document.getElementById('hw3dTraces');
     if (tr) tr.addEventListener('change',function(){ T3.traces=tr.checked; t3build(); });
     var so=document.getElementById('hw3dSolder');
     if (so) so.addEventListener('change',function(){ T3.solder=so.checked; t3updateStats(); t3build(); });
+    var wd=document.getElementById('hw3dWeld');
+    if (wd) wd.addEventListener('change',function(){ t3setWeld(wd.checked); });
     var sp=document.getElementById('hw3dSpin');
-    if (sp) sp.addEventListener('change',function(){ t3setSpin(sp.checked); });
+    if (sp) sp.addEventListener('change',function(){ if(sp.checked){ var wd2=document.getElementById('hw3dWeld'); if(wd2&&wd2.checked){ wd2.checked=false; t3setWeld(false);} } t3setSpin(sp.checked); });
     var ex=document.getElementById('hw3dExplode'), exv=document.getElementById('hw3dExplodeV');
     if (ex) ex.addEventListener('input',function(){ T3.explode=+ex.value||0; if(exv) exv.textContent=T3.explode+'%'; t3build(); });
     var rs=document.getElementById('hw3dReset'); if (rs) rs.addEventListener('click',function(){ T3.explode=0; if(ex) ex.value=0; if(exv) exv.textContent='0%'; t3view('iso'); });
+    var li=document.getElementById('hw3dList');
+    if (li) li.addEventListener('click',function(e){ var it=e.target.closest('.hw-3d-item'); if(it) t3focus(it.dataset.pid); });
+    var all=document.getElementById('hw3dAll'); if (all) all.addEventListener('click',function(){ t3focus(T3.focusId); });
+    var fa=document.getElementById('hw3dFocusAll'); if (fa) fa.addEventListener('click',function(){ t3focus(T3.focusId); });
     var ob=document.getElementById('hw3dObj'); if (ob) ob.addEventListener('click',t3exportOBJ);
     var sh=document.getElementById('hw3dShot'); if (sh) sh.addEventListener('click',t3shot);
     window.addEventListener('resize',function(){ if (!document.querySelector('[data-hwview="space3d"]').hidden) t3resize(); });
@@ -14449,7 +14625,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (v && !v.hidden) t3resize();
   }
 
-  window.CPP_HW3D = { refresh: t3refresh, reset: function(){ t3view('iso'); }, exportOBJ: t3exportOBJ };
+  window.CPP_HW3D = { refresh: t3refresh, reset: function(){ t3view('iso'); }, exportOBJ: t3exportOBJ, focus: t3focus };
 
   window.CPP_HW = {
     demo: function(){ loadDemo(true); },
