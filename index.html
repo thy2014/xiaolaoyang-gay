@@ -2330,13 +2330,6 @@ body.v2.v2.dash .blk-hwbadge{font:700 8px/1 var(--font-mono);color:var(--blue);b
   border-radius:999px;padding:3px 5px;margin-left:4px}
 body.v2.v2.dash .blk-empty{border:1px dashed var(--line);border-radius:10px;padding:18px 12px;background:var(--surface-2)}
 
-@media (max-width:1240px){
-  #phw .hw-design{display:flex;flex-direction:column;height:auto;flex:none!important}
-  #phw .hw-palette{height:260px;flex:0 0 260px;max-height:260px}
-  #phw .hw-boardwrap{min-height:520px;flex:0 0 auto}
-  #phw .hw-inspect{height:320px;flex:0 0 320px;max-height:360px}
-  #phw .hw-case{grid-template-columns:minmax(0,1fr) 290px}
-}
 @media (max-width:900px){
   #phw .hw-app{height:auto;min-height:0;padding:10px 10px 20px}
   #phw .hw-design{display:flex;flex-direction:column;height:auto}
@@ -2358,6 +2351,89 @@ body.v2.v2.dash .blk-empty{border:1px dashed var(--line);border-radius:10px;padd
   #phw .hw-actions button[data-hw="export"],#phw .hw-actions button[data-hw="import"]{display:none}
   #phw .hw-block-grid{grid-template-columns:1fr}
   #phw .hw-matrix{width:88vw}
+}
+
+/* ===== 新版 3D 工作台排版 ===== */
+#phw .hw-app{gap:8px;padding:12px 18px 14px}
+#phw .hw-head{padding:10px 14px}
+#phw .hw-head h2{font-size:21px}
+#phw .hw-head p{font-size:12px;margin-top:3px}
+#phw .hw-tabs{background:var(--hw-soft);border-color:transparent;padding:3px;border-radius:12px}
+#phw .hw-tabs button{padding:8px 10px;border-radius:9px}
+#phw .hw-tabs button.on{background:var(--hw-panel);color:var(--hw-accent);border:1px solid var(--hw-line);box-shadow:0 1px 5px rgba(10,40,35,.06)}
+body.dark #phw .hw-tabs button.on{color:var(--hw-accent)}
+#phw .hw-design{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0;position:relative}
+#phw .hw-workbar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:0 0 auto;
+  background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:16px;
+  padding:8px 10px;box-shadow:0 4px 16px rgba(8,35,30,.035);
+}
+#phw .hw-worktitle{display:flex;flex-direction:column;gap:3px;min-width:170px;padding:0 12px 0 3px;
+  border-right:1px solid var(--hw-line);margin-right:1px}
+#phw .hw-worktitle span{font:800 7.5px/1 var(--font-mono);letter-spacing:.14em;color:var(--hw-accent)}
+#phw .hw-worktitle b{font:800 12px/1.2 var(--font-sans);color:var(--hw-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+#phw .hw-worktitle em{font:500 8.5px/1 var(--font-mono);font-style:normal;color:var(--hw-muted);white-space:nowrap}
+#phw .hw-workbar .hw-hint{font-size:9.5px;min-width:150px}
+#phw .hw-workbar .hw-viewbtns{flex:0 0 auto}
+#phw .hw-workbar .hw-zoomers{margin-left:0;flex:0 0 auto}
+#phw .hw-panelbtns{display:flex;gap:3px;padding:3px;margin-left:auto;background:var(--hw-soft);border:1px solid var(--hw-line);border-radius:10px}
+#phw .hw-panelbtns button{
+  border:0;background:transparent;color:var(--hw-muted);font:600 9.5px/1 var(--font-sans);
+  border-radius:7px;padding:6px 8px;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+#phw .hw-panelbtns button:hover{background:var(--hw-panel);color:var(--hw-ink)}
+#phw .hw-panelbtns button.on{background:var(--hw-accent-soft);color:var(--hw-accent);box-shadow:none}
+#phw .hw-panelbtns button.attention{background:var(--hw-accent-soft);color:var(--hw-accent);box-shadow:0 0 0 3px var(--hw-accent-soft)}
+#phw .hw-workarea{display:grid;grid-template-columns:238px minmax(0,1fr);gap:10px;flex:1;min-height:0;position:relative}
+#phw .hw-palette{grid-column:1;grid-row:1}
+#phw .hw-boardwrap{grid-column:2;grid-row:1}
+#phw .hw-inspect{grid-column:3;grid-row:1;display:none}
+#phw .hw-design.inspect-open .hw-workarea{grid-template-columns:238px minmax(0,1fr) 292px}
+#phw .hw-design.inspect-open .hw-inspect{display:flex}
+#phw .hw-design.palette-closed .hw-workarea{grid-template-columns:minmax(0,1fr)}
+#phw .hw-design.palette-closed .hw-palette{display:none}
+#phw .hw-design.palette-closed .hw-boardwrap{grid-column:1}
+#phw .hw-design.palette-closed.inspect-open .hw-workarea{grid-template-columns:minmax(0,1fr) 292px}
+#phw .hw-design.palette-closed.inspect-open .hw-inspect{grid-column:2}
+#phw .hw-inspect-close{flex:0 0 25px!important;width:25px;padding:5px!important;color:var(--hw-muted)!important;
+  font:700 14px/1 var(--font-sans)!important;box-shadow:none!important;background:transparent!important}
+#phw .hw-inspect-close:hover{color:var(--hw-accent)!important;background:var(--hw-soft)!important}
+@media (min-width:961px) and (max-width:1240px){
+  #phw .hw-design{height:auto;flex:none!important}
+  #phw .hw-workbar .hw-hint{display:none}
+  #phw .hw-workarea{grid-template-columns:220px minmax(0,1fr);height:500px;min-height:500px;flex:0 0 auto}
+  #phw .hw-palette{height:auto;max-height:none;flex:0 0 auto}
+  #phw .hw-design.inspect-open .hw-workarea{grid-template-columns:220px minmax(0,1fr)}
+  #phw .hw-design.palette-closed .hw-workarea{grid-template-columns:minmax(0,1fr)}
+  #phw .hw-design.palette-closed.inspect-open .hw-workarea{grid-template-columns:minmax(0,1fr)}
+  #phw .hw-boardwrap{min-height:500px}
+  #phw .hw-design.inspect-open .hw-inspect{
+    display:flex;position:absolute;right:0;top:0;bottom:0;width:272px;height:auto;max-height:none;z-index:30;
+    box-shadow:-10px 0 30px rgba(8,35,30,.18);border-radius:14px;
+  }
+}
+@media (max-width:960px){
+  #phw .hw-design{height:auto;flex:none!important}
+  #phw .hw-workarea{display:flex;flex-direction:column;height:auto;min-height:0;flex:0 0 auto}
+  #phw .hw-palette{grid-column:auto;width:auto;height:250px;max-height:250px;flex:0 0 250px}
+  #phw .hw-boardwrap{grid-column:auto;min-height:460px;flex:0 0 auto}
+  #phw .hw-design.inspect-open .hw-inspect{display:flex;height:300px;max-height:340px;flex:0 0 300px}
+}
+@media (max-width:900px){
+  #phw .hw-app{padding:10px 10px 20px}
+  #phw .hw-worktitle{min-width:145px}
+  #phw .hw-workbar .hw-hint{display:none}
+  #phw .hw-palette{height:250px;max-height:250px;flex-basis:250px}
+  #phw .hw-boardwrap{min-height:460px}
+}
+@media (max-width:560px){
+  #phw .hw-worktitle{border-right:0;min-width:0;flex:1 1 100%;padding-right:0;margin-bottom:1px}
+  #phw .hw-worktitle b{max-width:none}
+  #phw .hw-worktitle span{display:none}
+  #phw .hw-worktitle em{display:none}
+  #phw .hw-workbar{gap:5px;padding:7px}
+  #phw .hw-panelbtns button{padding:6px}
+  #phw .hw-app{padding:8px}
 }
 
 /* ---------- 总览硬件入口 ---------- */
@@ -6458,62 +6534,76 @@ cout &lt;&lt; v[0];</pre>
       <button type="button" data-hwt="blocks">图形化硬件</button>
     </nav>
 
-    <!-- 3D 电路设计：在真实 3D 板上摆元件、连线和查看模型 -->
+    <!-- 3D 电路设计：全宽 3D 工作台，左右面板可收起 -->
     <div class="hw-view hw-design" data-hwview="design">
-      <aside class="hw-palette">
-        <div class="hw-search"><span>⌕</span><input id="hwSearch" type="search" placeholder="搜 ESP32、OLED、DHT22…" autocomplete="off"><kbd>100+</kbd></div>
-        <div class="hw-cats" id="hwCats"></div>
-        <div class="hw-parts" id="hwParts"></div>
-        <div class="hw-pfoot"><span>拖到板子上，或单击添加</span><button type="button" data-hw="custom">＋ 自定义</button></div>
-      </aside>
-
-      <section class="hw-boardwrap">
-        <div class="hw-boardbar">
-          <div class="hw-modes">
-            <button type="button" class="on" data-hwmode="select">选择</button>
-            <button type="button" data-hwmode="wire">连线</button>
-          </div>
-          <span class="hw-hint" id="hwHint">拖动元件移动 · 空白旋转 · 滚轮缩放</span>
-          <div class="hw-viewbtns" id="hwDesignViews">
-            <button type="button" class="on" data-hwdv="iso">立体</button>
-            <button type="button" data-hwdv="top">顶视</button>
-            <button type="button" data-hwdv="front">正视</button>
-          </div>
-          <div class="hw-zoomers">
-            <button type="button" data-hwzoom="out" title="缩小 3D 视图">−</button><b id="hwZoom">1.4×</b><button type="button" data-hwzoom="in" title="放大 3D 视图">＋</button>
-          </div>
+      <div class="hw-workbar">
+        <div class="hw-worktitle">
+          <span>3D CIRCUIT WORKBENCH</span>
+          <b id="hwWorkName">智能环境监测板</b>
+          <em id="hwWorkMeta">78 × 62 mm · 9 个元件</em>
         </div>
-        <div class="hw-canvas hw-design-canvas" id="hwCanvas">
-          <div class="hw-design-stage" id="hwDesignStage">
-            <canvas id="hwDesignCanvas" role="application" aria-label="3D 电路设计画布：拖动 3D 元件摆位，拖动空白旋转，滚轮缩放" tabindex="0">你的浏览器不支持 Canvas。</canvas>
-            <div class="hw-design-hud"><b>3D EDIT</b><span>拖动元件摆位 · 空白拖动旋转 · 滚轮缩放</span></div>
-            <div class="hw-design-legend"><span>铜走线</span><span>焊点</span><span>3D 元件</span></div>
-          </div>
-          <div class="hw-space" id="hwSpace" aria-hidden="true">
-            <div class="hw-board" id="hwBoard">
-              <div class="hw-silk" id="hwSilk"><b>CPPSTAR · HW-01</b>REV A · 2 LAYER · 1.6 mm</div>
-              <svg class="hw-wires" id="hwWires" xmlns="http://www.w3.org/2000/svg"></svg>
-              <div id="hwPartsLayer"></div>
+        <div class="hw-modes">
+          <button type="button" class="on" data-hwmode="select">选择</button>
+          <button type="button" data-hwmode="wire">连线</button>
+        </div>
+        <span class="hw-hint" id="hwHint">拖动元件移动 · 空白平移 · Shift 旋转 · 滚轮缩放 · 双击复位</span>
+        <div class="hw-viewbtns" id="hwDesignViews">
+          <button type="button" class="on" data-hwdv="iso">立体</button>
+          <button type="button" data-hwdv="top">顶视</button>
+          <button type="button" data-hwdv="front">正视</button>
+        </div>
+        <div class="hw-zoomers">
+          <button type="button" data-hwzoom="out" title="缩小 3D 视图">−</button><b id="hwZoom">1.4×</b><button type="button" data-hwzoom="in" title="放大 3D 视图">＋</button>
+        </div>
+        <div class="hw-panelbtns">
+          <button type="button" class="on" data-hwpanel="palette" title="显示或收起元件库" aria-pressed="true">元件库</button>
+          <button type="button" data-hwpanel="inspect" title="显示或收起属性面板" aria-pressed="false">属性</button>
+          <button type="button" class="on" data-hwpanel="calm" title="防晕视角：空白拖动平移，按住 Shift 旋转" aria-pressed="true">防晕</button>
+        </div>
+      </div>
+
+      <div class="hw-workarea">
+        <aside class="hw-palette">
+          <div class="hw-search"><span>⌕</span><input id="hwSearch" type="search" placeholder="搜 ESP32、OLED、DHT22…" autocomplete="off"><kbd>100+</kbd></div>
+          <div class="hw-cats" id="hwCats"></div>
+          <div class="hw-parts" id="hwParts"></div>
+          <div class="hw-pfoot"><span>拖到板子上，或单击添加</span><button type="button" data-hw="custom">＋ 自定义</button></div>
+        </aside>
+
+        <section class="hw-boardwrap">
+          <div class="hw-canvas hw-design-canvas" id="hwCanvas">
+            <div class="hw-design-stage" id="hwDesignStage">
+              <canvas id="hwDesignCanvas" role="application" aria-label="3D 电路设计画布：拖动 3D 元件摆位，空白拖动平移，Shift 拖动旋转，滚轮缩放" tabindex="0">你的浏览器不支持 Canvas。</canvas>
+              <div class="hw-design-hud"><b>3D EDIT</b><span>拖动元件摆位 · 空白平移 · Shift 旋转 · 滚轮缩放 · 双击复位</span></div>
+              <div class="hw-design-legend"><span>铜走线</span><span>焊点</span><span>3D 元件</span></div>
+            </div>
+            <div class="hw-space" id="hwSpace" aria-hidden="true">
+              <div class="hw-board" id="hwBoard">
+                <div class="hw-silk" id="hwSilk"><b>CPPSTAR · HW-01</b>REV A · 2 LAYER · 1.6 mm</div>
+                <svg class="hw-wires" id="hwWires" xmlns="http://www.w3.org/2000/svg"></svg>
+                <div id="hwPartsLayer"></div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="hw-status">
-          <span class="dot"></span><span id="hwSaveState">本地自动保存</span>
-          <span>元件 <b id="hwPartCount">0</b></span>
-          <span>连线 <b id="hwWireCount">0</b></span>
-          <span>板子 <b id="hwBoardSize">110 × 70 mm</b></span>
-          <span id="hwStatusMsg">就绪</span>
-        </div>
-      </section>
+          <div class="hw-status">
+            <span class="dot"></span><span id="hwSaveState">本地自动保存</span>
+            <span>元件 <b id="hwPartCount">0</b></span>
+            <span>连线 <b id="hwWireCount">0</b></span>
+            <span>板子 <b id="hwBoardSize">110 × 70 mm</b></span>
+            <span id="hwStatusMsg">就绪</span>
+          </div>
+        </section>
 
-      <aside class="hw-inspect">
-        <div class="hw-itabs">
-          <button type="button" class="on" data-hwt2="props">属性</button>
-          <button type="button" data-hwt2="code">C++</button>
-        </div>
-        <div class="hw-inspect-body" id="hwProps"></div>
-        <pre class="hw-codepeek" id="hwCodePeek"></pre>
-      </aside>
+        <aside class="hw-inspect">
+          <div class="hw-itabs">
+            <button type="button" class="on" data-hwt2="props">属性</button>
+            <button type="button" data-hwt2="code">C++</button>
+            <button type="button" class="hw-inspect-close" id="hwInspectClose" title="收起属性">×</button>
+          </div>
+          <div class="hw-inspect-body" id="hwProps"></div>
+          <pre class="hw-codepeek" id="hwCodePeek"></pre>
+        </aside>
+      </div>
     </div>
 
     <!-- 外壳 -->
@@ -12881,7 +12971,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       pendingPin = {id:pid, side:side};
       selected = {type:'part', id:pid};
       renderParts(); renderInspector();
-      if (t3Visible('design')){ T3D.selectedId=pid; T3=T3D; els.hint.textContent='已选中「'+((partById(pid)||{}).name||'元件')+'」，再点另一个元件完成连线'; t3build(); }
+      if (t3Visible('design')){ T3D.selectedId=pid; T3=T3D; els.hint.textContent='已选中「'+((partById(pid)||{}).name||'元件')+'」'+(side==='l'?'左':'右')+'侧引脚 · 再点另一个引脚完成连线'; t3build(); }
       else els.hint.textContent = '已选中一个引脚，再点另一个元件的引脚完成连线。';
       var el = $('.hw-part[data-id="' + pid + '"] .hw-pin.' + side);
       if (el) el.classList.add('pending');
@@ -13069,6 +13159,9 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (els.partCount) els.partCount.textContent = D.parts.length;
     if (els.wireCount) els.wireCount.textContent = D.wires.length;
     if (els.boardSize) els.boardSize.textContent = D.board.w + ' × ' + D.board.h + ' mm';
+    var wn=document.getElementById('hwWorkName'), wm=document.getElementById('hwWorkMeta');
+    if (wn) wn.textContent = D.name || '未命名电路板';
+    if (wm) wm.textContent = D.board.w + ' × ' + D.board.h + ' mm · ' + D.parts.length + ' 个元件';
   }
 
   function changed(){
@@ -13480,6 +13573,10 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       b.addEventListener('click', function(){
         mode = b.dataset.hwmode; pendingPin = null;
         $$('[data-hwmode]').forEach(function(x){ x.classList.toggle('on', x === b); });
+        if (mode==='wire'){
+          var dd=document.querySelector('.hw-design');
+          if (dd && dd.classList.contains('inspect-open')) d3TogglePanel('inspect');
+        }
         if (t3Visible('design')) d3Hint();
         else els.hint.textContent = mode === 'wire' ? '点一个引脚，再点另一个引脚，完成一根线。' : '拖动元件摆位置；点元件两侧的圆点开始连线。';
         renderParts();
@@ -13489,7 +13586,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       b.addEventListener('click', function(){
         if (t3Visible('design')){
           T3=T3D;
-          T3D.zoom=Math.max(.45,Math.min(5.5,T3D.zoom+(b.dataset.hwzoom==='in'?.12:-.12)));
+          T3D.zoom=Math.max(.6,Math.min(2.35,T3D.zoom+(b.dataset.hwzoom==='in'?.08:-.08)));
           t3dRun(t3build); d3ZoomLabel();
           return;
         }
@@ -13559,12 +13656,12 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     return {
       canvas:null, ctx:null, stage:null, w:0, h:0, cx:0, cy:0, dpr:1,
       yaw:-0.58, pitch:0.46, zoom:1.16, dist:190, focal:920,
-      auto:false, caseOn:false, traces:true, solder:true, weld:false, weldT:0, weldRaf:0, solderPts:[], explode:0, drag:null, raf:0, timer:0, ready:false, viewed:false, record:false, recordFaces:[], group:'HARDWARE', focusId:null, panX:0, panZ:0, gseq:0,
-      selectedId:null, partDrag:null, hoverId:null
+      auto:false, caseOn:false, traces:true, solder:true, weld:false, weldT:0, weldRaf:0, solderPts:[], explode:0, drag:null, raf:0, timer:0, ready:false, viewed:false, record:false, recordFaces:[], group:'HARDWARE', focusId:null, panX:0, panZ:0, gseq:0, paletteAuto:false, viewInset:0,
+      selectedId:null, partDrag:null, hoverId:null, calm:true, pointer:null
     };
   }
   var T3P=t3state(), T3D=t3state(), T3=T3P;
-  T3D.zoom=1.42; T3D.pitch=.62;
+  T3D.zoom=1.15; T3D.pitch=.82; T3D.yaw=-.5; T3D.calm=true;
 
   function t3hex(hex){
     var h = String(hex || '#0f766e').replace('#','');
@@ -14556,7 +14653,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (focusPart){
       T3.panX=-(-bw/2+(focusPart.x+focusPart.w/2)/7);
       T3.panZ=-(-bd/2+(focusPart.y+focusPart.h/2)/7);
-    } else { T3.panX=0; T3.panZ=0; }
+    }
     ctx.clearRect(0,0,T3.w,T3.h);
     T3.solderPts=[];
     t3drawGround();
@@ -14591,6 +14688,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     t3drawFaces(cf);
     T3.group='WIRES';
     t3drawWires(parts,bw,bd);
+    d3drawPins();
     t3labels(parts,bw,bd);
     if (!focusPart && T3.selectedId) t3drawSelection();
     if (!focusPart) t3drawCase();
@@ -14848,18 +14946,76 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   function d3Hint(){
     if (!els.hint) return;
     els.hint.textContent = mode==='wire'
-      ? '连线模式：点第一个元件，再点第二个元件，完成一根线'
-      : '拖动元件移动 · 空白旋转 · 滚轮缩放';
+      ? '连线模式：点 3D 引脚，再点另一个引脚'
+      : (T3D.calm ? '拖动元件移动 · 空白平移 · Shift 旋转 · 滚轮缩放 · 双击复位' : '拖动元件移动 · 空白旋转 · 滚轮缩放 · 双击复位');
+  }
+  function d3InspectorAttention(on){
+    var b=document.querySelector('[data-hwpanel="inspect"]');
+    if (b) b.classList.toggle('attention',!!on);
+  }
+  function d3FitDesign(){
+    var z=t3fitZoom();
+    if (T3D.viewInset>0 && T3D.w>0){
+      var full=Math.max(260,T3D.w-34), avail=Math.max(220,T3D.w-T3D.viewInset-18);
+      z=Math.max(.5,Math.min(1.7,z*avail/full));
+    }
+    return z;
+  }
+  function d3NudgeInset(){
+    if (T3D.viewInset>0) d3panBy(-T3D.viewInset/2,0);
+  }
+  function d3LayoutChanged(){
+    if (!t3Visible('design')) return;
+    var design=document.querySelector('.hw-design');
+    T3D.viewInset=(design && design.classList.contains('inspect-open') && window.innerWidth>960 && window.innerWidth<=1240) ? 272 : 0;
+    setTimeout(function(){
+      T3=T3D;
+      t3resize();
+      T3D.panX=0; T3D.panZ=0;
+      T3D.zoom=d3FitDesign();
+      d3NudgeInset();
+      t3build(); d3ZoomLabel();
+    },0);
+  }
+  function d3TogglePanel(name){
+    var design=document.querySelector('.hw-design');
+    if (!design || !name) return;
+    if (name==='palette'){
+      T3D.paletteAuto=false;
+      var closed=design.classList.toggle('palette-closed');
+      var pb=document.querySelector('[data-hwpanel="palette"]');
+      if (pb){ pb.classList.toggle('on',!closed); pb.setAttribute('aria-pressed',String(!closed)); }
+      d3LayoutChanged();
+    } else if (name==='inspect'){
+      var open=design.classList.toggle('inspect-open');
+      var ib=document.querySelector('[data-hwpanel="inspect"]');
+      if (ib){ ib.classList.toggle('on',open); ib.setAttribute('aria-pressed',String(open)); }
+      if (open) d3InspectorAttention(false);
+      var paletteBtn=document.querySelector('[data-hwpanel="palette"]');
+      if (open && window.innerWidth<=1100 && !design.classList.contains('palette-closed')){
+        design.classList.add('palette-closed'); T3D.paletteAuto=true;
+        if (paletteBtn){ paletteBtn.classList.remove('on'); paletteBtn.setAttribute('aria-pressed','false'); }
+      } else if (!open && T3D.paletteAuto){
+        design.classList.remove('palette-closed'); T3D.paletteAuto=false;
+        if (paletteBtn){ paletteBtn.classList.add('on'); paletteBtn.setAttribute('aria-pressed','true'); }
+      }
+      d3LayoutChanged();
+    } else if (name==='calm'){
+      T3D.calm=!T3D.calm;
+      var cb=document.querySelector('[data-hwpanel="calm"]');
+      if (cb){ cb.classList.toggle('on',T3D.calm); cb.setAttribute('aria-pressed',String(T3D.calm)); }
+      d3Hint();
+    }
   }
   function d3ViewUI(v){
     $$('#hwDesignViews [data-hwdv]').forEach(function(b){ b.classList.toggle('on', b.dataset.hwdv===v); });
   }
   function d3View(v){
     t3dRun(function(){
-      if (v==='top'){ T3D.yaw=0; T3D.pitch=1.46; }
-      else if (v==='front'){ T3D.yaw=0; T3D.pitch=.12; }
-      else { T3D.yaw=-.58; T3D.pitch=.62; }
-      T3D.zoom=t3fitZoom(); T3D.viewed=true; t3build();
+      if (v==='top'){ T3D.yaw=0; T3D.pitch=1.42; }
+      else if (v==='front'){ T3D.yaw=0; T3D.pitch=.34; }
+      else { T3D.yaw=-.5; T3D.pitch=.82; }
+      T3D.panX=0; T3D.panZ=0; T3D.zoom=d3FitDesign(); d3NudgeInset(); T3D.viewed=true; t3build();
     });
     d3ViewUI(v); d3ZoomLabel();
   }
@@ -14871,11 +15027,16 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var p=partById(id); if (!p) return;
     selected={type:'part',id:id}; T3D.selectedId=id;
     renderParts(); renderWires(); renderInspector();
+    var design=document.querySelector('.hw-design');
+    if (design && !design.classList.contains('inspect-open')) d3InspectorAttention(true);
+    if (mode!=='wire' && els.hint) els.hint.textContent='已选中「'+p.name+'」 · 点“属性”编辑参数 · 拖动摆位';
     t3dRun(t3build);
   }
   function d3Clear(){
     selected=null; T3D.selectedId=null; pendingPin=null;
+    d3InspectorAttention(false);
     renderParts(); renderWires(); renderInspector();
+    d3Hint();
     t3dRun(t3build);
   }
   function d3DeleteSelected(){
@@ -14911,6 +15072,69 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       });
       return best;
     });
+  }
+  function d3pinList(){
+    var b=t3layout(), bw=b.w, bd=b.h, out=[];
+    D.parts.forEach(function(p){
+      var pr=t3partRect(p,bw,bd);
+      ['l','r'].forEach(function(side){
+        var x=pr.cx+(side==='r'?pr.w/2:-pr.w/2);
+        var py=Math.max(1.4,Math.min(4.8,t3partHeight(p)*.42));
+        var q=t3point({x:x,y:py,z:pr.cz});
+        out.push({id:p.id,side:side,sx:q.x,sy:q.y,depth:q.z});
+      });
+    });
+    return out;
+  }
+  function d3pinAt(clientX,clientY){
+    if (!T3D.canvas) return null;
+    var r=T3D.canvas.getBoundingClientRect();
+    var x=clientX-r.left, y=clientY-r.top, best=null, bestD=14;
+    d3pinList().forEach(function(pin){
+      var d=Math.hypot(pin.sx-x,pin.sy-y);
+      if (d<bestD){ bestD=d; best=pin; }
+    });
+    return best;
+  }
+  function d3drawPins(){
+    var ctx=T3.ctx; if (!ctx || T3!==T3D) return;
+    if (mode!=='wire' && !T3.selectedId) return;
+    var pins=d3pinList(), accent=t3accent();
+    pins.forEach(function(pin){
+      var isSel=selected && selected.type==='part' && selected.id===pin.id;
+      var isPend=pendingPin && pendingPin.id===pin.id && pendingPin.side===pin.side;
+      if (mode!=='wire' && !isSel) return;
+      var r=isPend?5.8:(isSel?4.6:4.2);
+      ctx.save();
+      ctx.fillStyle='rgba(3,16,13,.58)'; ctx.beginPath(); ctx.arc(pin.sx,pin.sy,r+2.4,0,Math.PI*2); ctx.fill();
+      ctx.shadowColor=isPend?'#fbbf24':accent; ctx.shadowBlur=isPend?14:9;
+      ctx.fillStyle=isPend?'#fbbf24':(mode==='wire'?'#5eead4':accent);
+      ctx.strokeStyle=isPend?'#78350f':'#07211c'; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.arc(pin.sx,pin.sy,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur=0;
+      if (isPend || isSel){ ctx.fillStyle='#f8fafc'; ctx.beginPath(); ctx.arc(pin.sx,pin.sy,r*.32,0,Math.PI*2); ctx.fill(); }
+      ctx.strokeStyle=isPend?'rgba(251,191,36,.7)':'rgba(94,234,212,.8)';
+      ctx.lineWidth=1.1; ctx.beginPath(); ctx.arc(pin.sx,pin.sy,r+3.2,0,Math.PI*2); ctx.stroke();
+      if (isPend){
+        ctx.font='700 8px "Cascadia Code",Consolas,monospace';
+        ctx.textAlign='center'; ctx.textBaseline='bottom';
+        ctx.fillStyle='#fbbf24'; ctx.fillText('待连',pin.sx,pin.sy-r-4);
+      }
+      ctx.restore();
+    });
+  }
+  function d3panBy(dx,dy){
+    var base=t3point({x:0,y:0,z:0});
+    var bx=t3point({x:10,y:0,z:0});
+    var bz=t3point({x:0,y:0,z:10});
+    var ax=(bx.x-base.x)/10, ay=(bx.y-base.y)/10;
+    var azx=(bz.x-base.x)/10, azy=(bz.y-base.y)/10;
+    var det=ax*azy-azx*ay;
+    if (Math.abs(det)<1e-4){
+      var s=base.s||1; T3.panX-=dx/s; T3.panZ+=dy/s; return;
+    }
+    T3.panX += (dx*azy-azx*dy)/det;
+    T3.panZ += (ax*dy-dx*ay)/det;
   }
   function d3worldFromScreen(clientX,clientY){
     return t3dRun(function(){
@@ -14969,14 +15193,16 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (!cv || !stage) return;
     T3D.canvas=cv; T3D.ctx=cv.getContext('2d'); T3D.stage=stage;
     cv.addEventListener('pointerdown',function(e){
-      if (e.button!==undefined && e.button!==0) return;
+      var right=e.button===2;
+      if (e.button!==undefined && e.button!==0 && !right) return;
       var hit=d3partAt(e.clientX,e.clientY);
-      if (mode==='wire'){
-        if (hit){ e.preventDefault(); clickPin(hit.id,'r'); t3dRun(t3build); }
-        else { pendingPin=null; d3Clear(); }
-        return;
+      if (mode==='wire' && !right){
+        var pin=d3pinAt(e.clientX,e.clientY);
+        if (pin){ e.preventDefault(); clickPin(pin.id,pin.side); t3dRun(t3build); return; }
+        if (hit){ e.preventDefault(); clickPin(hit.id,'r'); t3dRun(t3build); return; }
+        pendingPin=null; d3Clear(); return;
       }
-      if (hit){
+      if (hit && !right && !e.shiftKey){
         e.preventDefault();
         d3Select(hit.id);
         var p=partById(hit.id); if (!p) return;
@@ -14985,25 +15211,34 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         try { cv.setPointerCapture(e.pointerId); } catch(err){}
         return;
       }
-      T3D.drag={x:e.clientX,y:e.clientY,yaw:T3D.yaw,pitch:T3D.pitch,moved:false};
+      e.preventDefault();
+      T3D.drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,yaw:T3D.yaw,pitch:T3D.pitch,moved:false,orbit:right||e.shiftKey||!T3D.calm};
+      if (T3D.drag.orbit) { T3D.drag.x=e.clientX; T3D.drag.y=e.clientY; }
       stage.classList.add('grabbing');
       try { cv.setPointerCapture(e.pointerId); } catch(err){}
     });
     cv.addEventListener('pointermove',function(e){
       if (T3D.partDrag){ e.preventDefault(); d3movePart(e); return; }
       if (T3D.drag){
-        T3D.drag.moved=T3D.drag.moved || Math.abs(e.clientX-T3D.drag.x)+Math.abs(e.clientY-T3D.drag.y)>3;
-        T3D.yaw=T3D.drag.yaw+(e.clientX-T3D.drag.x)*.0075;
-        T3D.pitch=Math.max(-.12,Math.min(1.5,T3D.drag.pitch+(e.clientY-T3D.drag.y)*.0065));
+        var dx=e.clientX-T3D.drag.x, dy=e.clientY-T3D.drag.y;
+        T3D.drag.moved=T3D.drag.moved || Math.abs(e.clientX-T3D.drag.sx)+Math.abs(e.clientY-T3D.drag.sy)>3;
+        if (T3D.drag.orbit){
+          T3D.yaw=T3D.drag.yaw+dx*.0045;
+          T3D.pitch=Math.max(.28,Math.min(1.3,T3D.drag.pitch+dy*.0038));
+        } else {
+          d3panBy(dx,dy);
+          T3D.drag.x=e.clientX; T3D.drag.y=e.clientY;
+        }
         t3dRun(t3build);
         return;
       }
-      stage.style.cursor=d3partAt(e.clientX,e.clientY)?'grab':'default';
+      if (mode==='wire') stage.style.cursor=d3pinAt(e.clientX,e.clientY)?'crosshair':'default';
+      else stage.style.cursor=d3partAt(e.clientX,e.clientY)?'grab':'default';
     });
     function end(e){
       d3finishPart();
       if (T3D.drag){
-        if (!T3D.drag.moved && mode==='select') d3Clear();
+        if (!T3D.drag.moved && mode==='select' && !T3D.drag.orbit) d3Clear();
         T3D.drag=null;
       }
       stage.classList.remove('grabbing');
@@ -15011,9 +15246,10 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     }
     cv.addEventListener('pointerup',end);
     cv.addEventListener('pointercancel',end);
+    cv.addEventListener('contextmenu',function(e){ e.preventDefault(); });
     cv.addEventListener('wheel',function(e){
       e.preventDefault();
-      T3D.zoom=Math.max(.45,Math.min(5.5,T3D.zoom*Math.exp(-e.deltaY*.0012)));
+      T3D.zoom=Math.max(.6,Math.min(2.35,T3D.zoom*Math.exp(-e.deltaY*.0007)));
       t3dRun(t3build); d3ZoomLabel();
     },{passive:false});
     cv.addEventListener('dblclick',function(){ d3Reset(); });
@@ -15021,6 +15257,14 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     stage.addEventListener('drop',function(e){ e.preventDefault(); d3drop(e); });
     $$('#hwDesignViews [data-hwdv]').forEach(function(b){
       b.addEventListener('click',function(){ d3View(b.dataset.hwdv); });
+    });
+    $$('[data-hwpanel]').forEach(function(b){
+      b.addEventListener('click',function(){ d3TogglePanel(b.dataset.hwpanel); });
+    });
+    var inspectClose=document.getElementById('hwInspectClose');
+    if (inspectClose) inspectClose.addEventListener('click',function(){
+      var design=document.querySelector('.hw-design');
+      if (design && design.classList.contains('inspect-open')) d3TogglePanel('inspect');
     });
     window.addEventListener('keydown',function(e){
       if (!t3Visible('design')) return;
@@ -15030,7 +15274,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         e.preventDefault(); d3DeleteSelected();
       }
     });
-    window.addEventListener('resize',function(){ if (t3Visible('design')){ T3=T3D; t3resize(); d3ZoomLabel(); } });
+    window.addEventListener('resize',function(){ if (t3Visible('design')) d3LayoutChanged(); });
     if (window.ResizeObserver){
       try { new ResizeObserver(function(){ if (t3Visible('design')){ T3=T3D; t3resize(); d3ZoomLabel(); } }).observe(stage); } catch(e){}
     }
