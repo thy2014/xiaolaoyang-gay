@@ -1,4 +1,4 @@
-size: 914235
+size: 925930
 cards: 133
 hw: 2
 hw3d: 2
@@ -9,6 +9,9 @@ weld: 4
 case3d: 2
 caseMini: 2
 screen: 4
+scrColor: 4
 hwb: 2
-exe: 7186944
-Wed Dec 16 11:07:15 UTC 2026
+drc: 3
+undo: 6
+exe: 7199232
+Wed Dec 16 12:09:18 UTC 2026
