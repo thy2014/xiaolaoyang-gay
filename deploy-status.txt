@@ -1,4 +1,4 @@
-size: 888764
+size: 914235
 cards: 133
 hw: 2
 hw3d: 2
@@ -7,6 +7,8 @@ models: 2
 solder: 3
 weld: 4
 case3d: 2
+caseMini: 2
 screen: 4
-exe: 7161856
-Wed Dec 16 10:42:58 UTC 2026
+hwb: 2
+exe: 7186944
+Wed Dec 16 11:07:15 UTC 2026
