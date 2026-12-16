@@ -2225,7 +2225,7 @@ body.dark #phw .hw-cats button.on{color:#04120f}
 #phw .hw-screen-preview{display:grid;grid-template-columns:repeat(16,1fr);gap:1px;width:110px;padding:4px;
   background:#06120f;border:4px solid #1b382e;border-radius:7px;margin-top:8px}
 #phw .hw-screen-preview i{aspect-ratio:1;background:#123329;border-radius:1px}
-#phw .hw-screen-preview i.on{background:var(--hw-accent)}
+#phw .hw-screen-preview i.on{background:var(--scr-on,#5eead4)}
 
 /* ---------- 固件 ---------- */
 #phw .hw-firmware{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0;
@@ -2473,6 +2473,36 @@ body.dark #phw .hw-tabs button.on{color:var(--hw-accent)}
   #phw .hw-workbar{gap:5px;padding:7px}
   #phw .hw-panelbtns button{padding:6px}
   #phw .hw-app{padding:8px}
+}
+
+/* ---------- 3D 设计：撤销重做 / 电路体检 ---------- */
+#phw .hw-histbtns{display:flex;gap:3px;padding:3px;background:var(--hw-soft);border:1px solid var(--hw-line);border-radius:10px}
+#phw .hw-histbtns button{border:0;background:transparent;color:var(--hw-muted);font:600 9.5px/1 var(--font-sans);border-radius:7px;padding:6px 8px;cursor:pointer;white-space:nowrap;transition:.15s}
+#phw .hw-histbtns button:hover:not(:disabled){color:var(--hw-accent)}
+#phw .hw-histbtns button:disabled{opacity:.38;cursor:default}
+#phw #hwDrcBtn{color:var(--hw-accent);background:var(--hw-panel);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#phw .hw-drc{position:absolute;top:12px;right:12px;width:min(316px,calc(100% - 24px));max-height:calc(100% - 24px);
+  display:flex;flex-direction:column;background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:14px;
+  box-shadow:0 14px 34px rgba(0,0,0,.24);overflow:hidden;z-index:6}
+#phw .hw-drc[hidden]{display:none}
+#phw .hw-drc-hd{display:flex;align-items:center;gap:8px;padding:9px 11px;border-bottom:1px solid var(--hw-line);background:var(--hw-soft)}
+#phw .hw-drc-hd b{font:700 11px/1 var(--font-sans);color:var(--hw-ink);white-space:nowrap}
+#phw .hw-drc-hd span{font:700 9px/1.2 var(--font-mono);color:var(--hw-accent);margin-right:auto}
+#phw .hw-drc-hd button{border:0;background:transparent;color:var(--hw-muted);font:700 15px/1 var(--font-sans);cursor:pointer;padding:2px 5px;border-radius:6px}
+#phw .hw-drc-hd button:hover{color:var(--hw-ink);background:var(--hw-line)}
+#phw .hw-drc-list{overflow:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:5px}
+#phw .hw-drc-item{display:flex;gap:7px;align-items:flex-start;border:1px solid var(--hw-line);background:var(--hw-soft);border-radius:10px;padding:7px 8px;font:500 9.5px/1.55 var(--font-sans);color:var(--hw-ink)}
+#phw .hw-drc-item i{flex:0 0 auto;width:16px;height:16px;border-radius:6px;display:grid;place-items:center;font:800 9px/1 var(--font-mono);font-style:normal;color:#fff;margin-top:1px}
+#phw .hw-drc-item.err i{background:#dc2626}
+#phw .hw-drc-item.warn i{background:#d97706}
+#phw .hw-drc-item.ok i{background:#059669}
+#phw .hw-drc-item.tip i{background:#0ea5e9}
+#phw .hw-drc-item.err{border-color:rgba(220,38,38,.38)}
+#phw .hw-drc-item.warn{border-color:rgba(217,119,6,.38)}
+#phw .hw-drc-item b{font-weight:700}
+@media (max-width:760px){
+  #phw .hw-histbtns{flex-wrap:wrap}
+  #phw .hw-drc{top:8px;right:8px;max-height:calc(100% - 16px)}
 }
 
 /* ---------- 总览硬件入口 ---------- */
@@ -6585,6 +6615,11 @@ cout &lt;&lt; v[0];</pre>
           <button type="button" class="on" data-hwmode="select">选择</button>
           <button type="button" data-hwmode="wire">连线</button>
         </div>
+        <div class="hw-histbtns" id="hwHistBtns">
+          <button type="button" id="hwUndo" title="撤销 (Ctrl+Z)" disabled>↶ 撤销</button>
+          <button type="button" id="hwRedo" title="重做 (Ctrl+Y)" disabled>↷ 重做</button>
+          <button type="button" id="hwDrcBtn" title="电路体检：缺主控、未连线、元件重叠、重复连线一键检查">⛑ 体检</button>
+        </div>
         <span class="hw-hint" id="hwHint">拖动元件移动 · 空白平移 · Shift 旋转 · 滚轮缩放 · 双击复位</span>
         <div class="hw-viewbtns" id="hwDesignViews">
           <button type="button" class="on" data-hwdv="iso">立体</button>
@@ -6615,6 +6650,10 @@ cout &lt;&lt; v[0];</pre>
               <canvas id="hwDesignCanvas" role="application" aria-label="3D 电路设计画布：拖动 3D 元件摆位，空白拖动平移，Shift 拖动旋转，滚轮缩放" tabindex="0">你的浏览器不支持 Canvas。</canvas>
               <div class="hw-design-hud"><b>3D EDIT</b><span>拖动元件摆位 · 空白平移 · Shift 旋转 · 滚轮缩放 · 双击复位</span></div>
               <div class="hw-design-legend"><span>铜走线</span><span>焊点</span><span>3D 元件</span></div>
+              <div class="hw-drc" id="hwDrcPanel" hidden>
+                <div class="hw-drc-hd"><b>电路体检</b><span id="hwDrcScore">100 分</span><button type="button" id="hwDrcClose" title="关闭">×</button></div>
+                <div class="hw-drc-list" id="hwDrcList"></div>
+              </div>
             </div>
             <div class="hw-space" id="hwSpace" aria-hidden="true">
               <div class="hw-board" id="hwBoard">
@@ -6733,6 +6772,7 @@ cout &lt;&lt; v[0];</pre>
         <h3>屏幕参数</h3>
         <div class="hw-field"><span>类型</span><select id="hwScreenType"><option>16×16 LED 点阵</option><option>0.96" OLED</option><option>1.3" TFT</option><option>2.8" IPS</option></select></div>
         <div class="hw-field"><span>接口</span><select id="hwScreenBus"><option>I2C</option><option>SPI</option><option>并行 8080</option></select></div>
+        <div class="hw-field"><span>灯色</span><select id="hwScreenColor"><option>青绿</option><option>琥珀</option><option>冰蓝</option><option>玫红</option><option>纯白</option><option>彩虹</option></select></div>
         <div class="hw-field"><span>亮度</span><input type="range" id="hwScreenBright" min="10" max="100" value="80"></div>
         <div class="hw-field"><span>刷新率</span><input type="number" id="hwScreenFps" min="1" max="120" value="30"> </div>
         <p class="hw-screen-meta" id="hwScreenMeta">16×16 LED 点阵 · 256 颗 LED · 80% · 30 FPS</p>
@@ -12726,7 +12766,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         {x:410,y:15,w:130,h:145,label:'电源区'}
       ],
       case:{w:118,h:78,d:28,wall:2,mat:'透明亚克力',color:'#d9f7ee',vent:true,stand:true,cut:true,fan:false,see:true},
-      screen:{type:'16×16 LED 点阵',bus:'I2C',bright:80,fps:30},
+      screen:{type:'16×16 LED 点阵',bus:'I2C',bright:80,fps:30,color:'青绿'},
       matrix:demoMatrix('smile'),
       hwb:[]
     };
@@ -12768,6 +12808,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     });
     D.wires.forEach(function(w,i){ if (!w.id) w.id = 'w'+(i+1); });
     clampPartsToBoard();
+    hwHistInit();
   }
 
   function save(force){
@@ -13212,12 +13253,120 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (wm) wm.textContent = D.board.w + ' × ' + D.board.h + ' mm · ' + D.parts.length + ' 个元件';
   }
 
+  /* ---------- 撤销 / 重做 / 电路体检 ---------- */
+  var HWH = { undo: [], redo: [], last: '', t: 0, lock: false };
+  var DRC_LAST = null;
+  function hwSnap(){
+    return JSON.stringify({name:D.name, board:D.board, parts:D.parts, wires:D.wires, zones:D.zones,
+      "case":D["case"], screen:D.screen, matrix:D.matrix, hwb:D.hwb});
+  }
+  function hwHistButtons(){
+    var u = $('#hwUndo'), r = $('#hwRedo');
+    if (u) u.disabled = !HWH.undo.length;
+    if (r) r.disabled = !HWH.redo.length;
+  }
+  function hwHistInit(){
+    HWH.undo = []; HWH.redo = []; HWH.t = 0; HWH.lock = false;
+    HWH.last = hwSnap();
+    hwHistButtons();
+  }
+  function hwHistRecord(){
+    if (HWH.lock) return;
+    var s = hwSnap();
+    if (s === HWH.last) return;
+    var now = Date.now();
+    if (now - HWH.t > 480 || !HWH.undo.length){
+      HWH.undo.push(HWH.last);
+      if (HWH.undo.length > 50) HWH.undo.shift();
+    }
+    HWH.redo = [];
+    HWH.last = s; HWH.t = now;
+    hwHistButtons();
+  }
+  function hwApplySnap(str){
+    HWH.lock = true;
+    try {
+      var o = JSON.parse(str);
+      var keepHwb = Array.isArray(o.hwb) ? o.hwb : null;
+      D = sanitize(o);
+      if (keepHwb) D.hwb = keepHwb;
+      selected = null; pendingPin = null; mode = 'select';
+      $$('.hw-modes button').forEach(function(b){ b.classList.toggle('on', b.dataset.hwmode === 'select'); });
+      clampPartsToBoard();
+      HWH.last = hwSnap();
+      changed();
+    } finally { HWH.lock = false; }
+    applyCase(); renderMatrix();
+    hwHistButtons();
+  }
+  function hwUndo(){
+    if (!HWH.undo.length){ toast('没有可撤销的操作'); return; }
+    HWH.redo.push(HWH.last);
+    var str = HWH.undo.pop();
+    hwApplySnap(str);
+    toast('已撤销');
+  }
+  function hwRedo(){
+    if (!HWH.redo.length){ toast('没有可重做的操作'); return; }
+    HWH.undo.push(HWH.last);
+    var str = HWH.redo.pop();
+    hwApplySnap(str);
+    toast('已重做');
+  }
+  function hwDrc(){
+    var items = [], parts = D.parts || [], wires = D.wires || [];
+    var hasMcu = parts.some(function(p){ return p.cat === 'mcu' || p.cat === 'sbc'; });
+    var hasPower = parts.some(function(p){ return p.cat === 'power'; });
+    if (!parts.length) items.push({lv:'err', t:'板子上还没有元件', d:'从左侧元件库点选或拖入元件，开始设计电路板。'});
+    else if (!hasMcu) items.push({lv:'err', t:'缺少主控板', d:'至少放一块 ESP32 / Arduino / Pico / 树莓派，不然固件不知道烧给谁。'});
+    if (parts.length && !hasPower) items.push({lv:'warn', t:'没有电源或稳压模块', d:'建议加锂电池、USB 供电或 AMS1117 稳压模块，否则板子可能没电。'});
+    var deg = {};
+    wires.forEach(function(w){ deg[w.from] = (deg[w.from] || 0) + 1; deg[w.to] = (deg[w.to] || 0) + 1; });
+    var lone = parts.filter(function(p){ return !deg[p.id]; });
+    if (lone.length){
+      items.push({lv:'warn', t:lone.length + ' 个元件还没连线', d:lone.slice(0, 5).map(function(p){ return p.name; }).join('、') + (lone.length > 5 ? ' 等' : '') + '。切到「连线」模式，点两个元件的引脚即可连接。'});
+    } else if (parts.length){
+      items.push({lv:'ok', t:'所有元件都已接入电路', d:'共 ' + parts.length + ' 个元件、' + wires.length + ' 条连线。'});
+    }
+    var overlap = 0;
+    for (var i = 0; i < parts.length; i++) for (var j = i + 1; j < parts.length; j++){
+      var a = parts[i], b = parts[j];
+      var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      var oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox > 0 && oy > 0 && ox * oy > Math.min(a.w * a.h, b.w * b.h) * .22){
+        overlap++;
+        items.push({lv:'warn', t:'元件重叠：' + a.name + ' 与 ' + b.name, d:'把它们挪开一点，避免焊接时打架。'});
+      }
+    }
+    var seen = {}, dup = 0;
+    wires.forEach(function(w){ var k = [w.from, w.to].sort().join('|'); if (seen[k]) dup++; seen[k] = 1; });
+    if (dup) items.push({lv:'warn', t:'有 ' + dup + ' 条重复连线', d:'同一对元件连了多次，可以删掉多余的连线。'});
+    if (D.board.w < 50 || D.board.h < 35) items.push({lv:'warn', t:'电路板尺寸偏小', d:'当前 ' + D.board.w + '×' + D.board.h + ' mm，放不下太多元件，可在属性面板里改大。'});
+    if (parts.length && !parts.some(function(p){ return p.cat === 'display'; })) items.push({lv:'tip', t:'还没有显示屏', d:'加一块 OLED 或 LED 点阵，可以把传感器数据显示出来。'});
+    if (parts.length && !parts.some(function(p){ return p.cat === 'sensor' || p.cat === 'input'; })) items.push({lv:'tip', t:'没有输入或传感器', d:'加一个按键、DHT22 或光敏电阻，板子才能感知外部世界。'});
+    if (parts.length && !parts.some(function(p){ return p.cat === 'actuator'; })) items.push({lv:'tip', t:'没有输出执行器', d:'加一个 LED、蜂鸣器或舵机，让程序能控制点什么。'});
+    var err = items.filter(function(x){ return x.lv === 'err'; }).length;
+    var warn = items.filter(function(x){ return x.lv === 'warn'; }).length;
+    var score = Math.max(0, 100 - err * 25 - warn * 12);
+    DRC_LAST = {items:items, score:score, err:err, warn:warn};
+    var panel = $('#hwDrcPanel'), list = $('#hwDrcList'), sc = $('#hwDrcScore');
+    if (!panel || !list) return;
+    if (sc) sc.textContent = score + ' 分' + (err ? ' · ' + err + ' 错误' : '') + (warn ? ' · ' + warn + ' 警告' : '');
+    list.innerHTML = items.map(function(it){
+      var ic = it.lv === 'ok' ? '✓' : (it.lv === 'tip' ? 'i' : '!');
+      return '<div class="hw-drc-item ' + it.lv + '"><i>' + ic + '</i><div><b>' + esc(it.t) + '</b><br>' + esc(it.d) + '</div></div>';
+    }).join('');
+    panel.hidden = false;
+    toast('体检完成：' + score + ' 分');
+  }
+
   function changed(){
     if (selected && selected.type==='part' && !partById(selected.id)) selected=null;
     T3D.selectedId = (selected && selected.type==='part') ? selected.id : null;
     renderBoard(); renderParts(); renderWires(); renderInspector(); updateCounts(); updateCode(); save();
     if (t3Visible('design')){ T3=T3D; t3build(); }
     t3soon();
+    hwHistRecord();
   }
 
   /* ---------- 固件 C++ ---------- */
@@ -13253,7 +13402,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var scrFps = Math.max(1, Math.min(120, +scr.fps || 30));
     var scrBus = String(scr.bus || ((matrixOn || oledOn) ? 'I2C' : 'SPI'));
     var hasScreen = matrixOn || oledOn || tftOn || ipsOn;
-    var acRgb = t3hex(t3accent());
+    var scrThemeName = String((D.screen && D.screen.color) || '青绿');
+    var acRgb = t3hex(SCR_COLORS[scrThemeName] || '#5eead4');
     var dht = sensors.filter(function(p){ return /DHT/i.test(p.name); })[0];
     var hasOled = oledOn || (displays.some(function(p){ return /OLED/i.test(p.name); }) && !tftOn && !ipsOn);
     var lines = [];
@@ -13899,6 +14049,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
 
   /* ---------- LED / OLED / TFT / IPS 屏幕模拟 ---------- */
   var SCR = { off: 0, anim: false, raf: 0, last: 0, paint: null };
+  var SCR_COLORS = {'青绿':'#5eead4','琥珀':'#fbbf24','冰蓝':'#60a5fa','玫红':'#fb7185','纯白':'#f8fafc'};
 
   function scrGeo(){
     var t = (D.screen && D.screen.type) || '16×16 LED 点阵';
@@ -13929,6 +14080,9 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var sc = D.screen || {};
     var g = scrGeo(), kind = g.kind;
     var accent = t3accent(), ac = t3hex(accent);
+    var themeName = sc.color || '青绿';
+    var theme = SCR_COLORS[themeName] || '#5eead4';
+    var rainbow = themeName === '彩虹';
     var bright = Math.max(.1, Math.min(1, (+sc.bright || 80) / 100));
     var fps = Math.max(1, Math.min(120, +sc.fps || 30));
     var name = (D.name || 'CPPSTAR');
@@ -13954,11 +14108,12 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         scrRound(ctx, x, y, 24, 24, 7);
         ctx.fillStyle = '#0e2a22'; ctx.fill();
         if (scrOn(r, c)){
+          var cellCol = rainbow ? ('hsl(' + ((r * 22 + c * 11 + (SCR.off || 0) * 22 + 360) % 360) + ',90%,62%)') : theme;
           ctx.save();
-          ctx.shadowColor = accent; ctx.shadowBlur = 12 * bright;
+          ctx.shadowColor = cellCol; ctx.shadowBlur = 12 * bright;
           ctx.globalAlpha = .35 + .65 * bright;
           var lg = ctx.createRadialGradient(x+9, y+8, 1, x+12, y+12, 15);
-          lg.addColorStop(0, '#ffffff'); lg.addColorStop(.35, t3shade(accent, .25)); lg.addColorStop(1, accent);
+          lg.addColorStop(0, '#ffffff'); lg.addColorStop(.35, rainbow ? cellCol : t3shade(theme, .25)); lg.addColorStop(1, cellCol);
           ctx.fillStyle = lg;
           scrRound(ctx, x+1, y+1, 22, 22, 6); ctx.fill();
           ctx.restore(); ctx.globalAlpha = 1;
@@ -13979,7 +14134,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       for (r = 0; r < 16; r++) for (c = 0; c < 16; c++){
         if (!scrOn(r, c)) continue;
         ctx.globalAlpha = .3 + .7 * bright;
-        ctx.fillStyle = '#c9fff1';
+        ctx.fillStyle = rainbow ? ('hsl(' + ((r * 22 + c * 11 + 360) % 360) + ',88%,76%)') : theme;
         ctx.fillRect(108 + c * 12.5 + .6, 130 + r * 12.5 + .6, 11.3, 11.3);
       }
       ctx.globalAlpha = 1;
@@ -14020,7 +14175,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         if (!scrOn(r, c)) continue;
         ctx.globalAlpha = .25 + .75 * bright;
         var hue = (r * 24 + c * 6) % 360;
-        ctx.fillStyle = 'hsl(' + hue + ',72%,' + (48 + 12 * bright) + '%)';
+        ctx.fillStyle = rainbow ? ('hsl(' + hue + ',72%,' + (48 + 12 * bright) + '%)') : t3shade(theme, ((r + c) % 2 ? .12 : -.06));
         ctx.fillRect(202 + c * 9.75 + .8, 222 + r * 9.75 + .8, 8.1, 8.1);
       }
       ctx.globalAlpha = 1;
@@ -14042,7 +14197,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       for (r = 0; r < 16; r++) for (c = 0; c < 16; c++){
         if (!scrOn(r, c)) continue;
         ctx.globalAlpha = .25 + .75 * bright;
-        ctx.fillStyle = t3shade(accent, .22);
+        ctx.fillStyle = rainbow ? ('hsl(' + ((r * 22 + c * 11 + 360) % 360) + ',88%,64%)') : theme;
         scrRound(ctx, 96 + c * 7.875 + .5, 208 + r * 7.875 + .5, 6.9, 6.9, 1.6); ctx.fill();
         ctx.globalAlpha *= .7;
         ctx.fillStyle = '#ffffff';
@@ -14123,6 +14278,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var sc = D.screen || {};
     var bright = Math.max(10, Math.min(100, +sc.bright || 80));
     box.style.opacity = (0.45 + 0.55 * bright / 100).toFixed(2);
+    var pvTheme = SCR_COLORS[sc.color] || '#5eead4';
+    box.style.setProperty('--scr-on', pvTheme);
     var meta = $('#hwScreenMeta');
     if (meta){
       var t = sc.type || '16×16 LED 点阵';
@@ -14130,8 +14287,14 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       if (/OLED/i.test(t)) res = '0.96" OLED · 128×64 单色';
       else if (/TFT/i.test(t)) res = '1.3" TFT · 240×240 彩色';
       else if (/IPS/i.test(t)) res = '2.8" IPS · 320×240 彩色';
-      meta.textContent = res + ' · ' + (sc.bus || 'I2C') + ' · ' + bright + '% · ' + (sc.fps || 30) + ' FPS';
+      meta.textContent = res + ' · ' + (sc.bus || 'I2C') + ' · 灯色 ' + (sc.color || '青绿') + ' · ' + bright + '% · ' + (sc.fps || 30) + ' FPS';
     }
+    var stEl = document.getElementById('hwScreenType'); if (stEl) stEl.value = t;
+    var sbEl = document.getElementById('hwScreenBus');
+    if (sbEl && [].slice.call(sbEl.options).some(function(o){ return o.value === (sc.bus || 'I2C'); })) sbEl.value = sc.bus || 'I2C';
+    var sbrEl = document.getElementById('hwScreenBright'); if (sbrEl) sbrEl.value = bright;
+    var sfEl = document.getElementById('hwScreenFps'); if (sfEl) sfEl.value = Math.max(1, Math.min(120, +sc.fps || 30));
+    var scEl = document.getElementById('hwScreenColor'); if (scEl) scEl.value = (sc.color || '青绿');
   }
   function bindScreen(){
     var cv = document.getElementById('hwScreenCanvas');
@@ -14176,12 +14339,13 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         renderMatrix(); applyCase(); updateCode(); save();
       });
     });
-    ['hwScreenType','hwScreenBus','hwScreenBright','hwScreenFps'].forEach(function(id){
+    ['hwScreenType','hwScreenBus','hwScreenColor','hwScreenBright','hwScreenFps'].forEach(function(id){
       var el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', function(){
         if (id === 'hwScreenType') D.screen.type = el.value;
         else if (id === 'hwScreenBus') D.screen.bus = el.value;
+        else if (id === 'hwScreenColor') D.screen.color = el.value;
         else if (id === 'hwScreenBright') D.screen.bright = +el.value;
         else D.screen.fps = Math.max(1, Math.min(120, +el.value || 30));
         renderMatrix(); applyCase(); updateCode(); save();
@@ -14610,6 +14774,11 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       });
     });
     $$('[data-hwt]').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.hwt); }); });
+    var hwU = $('#hwUndo'), hwR = $('#hwRedo'), hwD = $('#hwDrcBtn'), hwDc = $('#hwDrcClose');
+    if (hwU) hwU.addEventListener('click', hwUndo);
+    if (hwR) hwR.addEventListener('click', hwRedo);
+    if (hwD) hwD.addEventListener('click', hwDrc);
+    if (hwDc) hwDc.addEventListener('click', function(){ var pnl = $('#hwDrcPanel'); if (pnl) pnl.hidden = true; });
     $$('[data-hwmode]').forEach(function(b){
       b.addEventListener('click', function(){
         mode = b.dataset.hwmode; pendingPin = null;
@@ -16305,6 +16474,13 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       if (tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable) return;
       if ((e.key==='Delete'||e.key==='Backspace') && selected && selected.type==='part'){
         e.preventDefault(); d3DeleteSelected();
+      } else if ((e.ctrlKey||e.metaKey) && (e.key==='z'||e.key==='Z')){
+        e.preventDefault(); if (e.shiftKey) hwRedo(); else hwUndo();
+      } else if ((e.ctrlKey||e.metaKey) && (e.key==='y'||e.key==='Y')){
+        e.preventDefault(); hwRedo();
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key==='r'||e.key==='R') && selected && selected.type==='part'){
+        var rp = partById(selected.id);
+        if (rp){ e.preventDefault(); rp.rot = ((+rp.rot || 0) + 90) % 360; changed(); toast('元件已旋转 90°'); }
       }
     });
     window.addEventListener('resize',function(){ if (t3Visible('design')) d3LayoutChanged(); });
