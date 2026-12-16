@@ -2165,49 +2165,43 @@ body.dark #phw .hw-cats button.on{color:#04120f}
 #phw .hw-statgrid b{display:block;font:800 16px/1.1 var(--font-mono);color:var(--hw-accent)}
 #phw .hw-statgrid span{font:500 8.5px/1.3 var(--font-sans);color:var(--hw-muted)}
 
-/* ---------- 外壳 ---------- */
+/* ---------- 外壳（3D 预览） ---------- */
 #phw .hw-case{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:10px;height:100%;min-height:0}
 #phw .hw-case-stage{position:relative;overflow:hidden;border:1px solid var(--hw-line);border-radius:var(--r-card);
   background:
-    radial-gradient(circle at 50% 36%,rgba(45,212,191,.13),transparent 55%),
+    radial-gradient(circle at 50% 38%,rgba(45,212,191,.13),transparent 58%),
     linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
     #07120f;
   background-size:auto,24px 24px,24px 24px,auto;
-  display:flex;align-items:center;justify-content:center;min-height:440px;
+  min-height:440px;
 }
-#phw .hw-case-stage::after{content:"CASE PREVIEW · 2.5D";position:absolute;left:16px;top:14px;
-  font:700 8.5px/1 var(--font-mono);letter-spacing:.16em;color:rgba(209,250,229,.5)}
-#phw .hw-case-rig{position:relative;transform:translateY(10px);filter:drop-shadow(0 28px 30px rgba(0,0,0,.42))}
-#phw .hw-case-front{position:relative;width:var(--cw);height:var(--ch);background:var(--case-bg);
-  border:1px solid var(--case-line);border-radius:10px;overflow:hidden;transition:.25s;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 24px rgba(0,0,0,.08);
-}
-#phw .hw-case-front::before{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;
-  background:linear-gradient(120deg,rgba(255,255,255,.36),transparent 34%,rgba(255,255,255,.08) 70%,transparent)}
-#phw .hw-case-top{position:absolute;left:calc(var(--cd) * .55);top:calc(var(--cd) * -1);width:var(--cw);height:var(--cd);
-  background:var(--case-top);border:1px solid var(--case-line);transform:skewX(-42deg);transform-origin:bottom left;
-  border-radius:7px 7px 0 0;transition:.25s}
-#phw .hw-case-side{position:absolute;left:var(--cw);top:calc(var(--cd) * -.45);width:var(--cd);height:var(--ch);
-  background:var(--case-side);border:1px solid var(--case-line);transform:skewY(-42deg);transform-origin:top left;
-  border-radius:0 7px 7px 0;transition:.25s}
-#phw .hw-case-screen{position:absolute;left:50%;top:17%;width:48%;height:31%;transform:translateX(-50%);
-  background:#06120f;border:3px solid #24352f;border-radius:7px;box-shadow:0 4px 12px rgba(0,0,0,.3);overflow:hidden;
-  display:grid;grid-template-columns:repeat(16,1fr);gap:2px;padding:4px;
-}
-#phw .hw-case-screen i{background:#11352b;border-radius:1px}
-#phw .hw-case-screen i.on{background:var(--hw-accent);box-shadow:0 0 4px var(--hw-accent)}
-#phw .hw-case-vents{position:absolute;left:12%;bottom:15%;width:34%;height:14%;
-  background:repeating-linear-gradient(90deg,var(--case-line) 0 2px,transparent 2px 7px);opacity:.5;border-radius:4px}
-#phw .hw-case-stand{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--case-line);
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
-#phw .hw-case-stand.a{left:8px;top:8px}#phw .hw-case-stand.b{right:8px;top:8px}
-#phw .hw-case-stand.c{left:8px;bottom:8px}#phw .hw-case-stand.d{right:8px;bottom:8px}
-#phw .hw-case-label{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
-  font:700 7px/1 var(--font-mono);letter-spacing:.15em;color:var(--case-label);white-space:nowrap}
+#phw .hw-case-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#phw .hw-case-stage.grabbing canvas{cursor:grabbing}
+#phw .hw-case-hud{position:absolute;left:16px;bottom:14px;display:flex;flex-direction:column;gap:3px;pointer-events:none;z-index:2}
+#phw .hw-case-hud b{font:800 8px/1 var(--font-mono);letter-spacing:.16em;color:#5eead4}
+#phw .hw-case-hud span{font:500 9px/1.4 var(--font-sans);color:rgba(209,250,229,.62)}
+#phw .hw-case-views{position:absolute;left:16px;top:14px;display:flex;gap:3px;padding:3px;background:rgba(6,22,18,.72);
+  border:1px solid rgba(94,234,212,.2);border-radius:10px;backdrop-filter:blur(6px);z-index:2}
+#phw .hw-case-views button{border:0;background:transparent;color:rgba(209,250,229,.72);font:600 9.5px/1 var(--font-sans);
+  border-radius:7px;padding:6px 9px;cursor:pointer;transition:.15s}
+#phw .hw-case-views button:hover{color:#fff}
+#phw .hw-case-views button.on{background:rgba(94,234,212,.16);color:#5eead4}
+#phw .hw-case-zoomers{position:absolute;right:16px;top:14px;display:flex;align-items:center;gap:4px;padding:3px;
+  background:rgba(6,22,18,.72);border:1px solid rgba(94,234,212,.2);border-radius:10px;backdrop-filter:blur(6px);z-index:2}
+#phw .hw-case-zoomers button{border:0;background:transparent;color:rgba(209,250,229,.8);width:24px;height:24px;border-radius:7px;
+  font:700 13px/1 var(--font-sans);cursor:pointer}
+#phw .hw-case-zoomers button:hover{background:rgba(94,234,212,.14);color:#fff}
+#phw .hw-case-zoomers b{font:700 9.5px/1 var(--font-mono);color:#9fd9c9;min-width:36px;text-align:center}
+#phw .hw-case-badge{position:absolute;right:16px;bottom:14px;font:600 9.5px/1 var(--font-mono);color:rgba(209,250,229,.78);
+  background:rgba(6,22,18,.72);border:1px solid rgba(94,234,212,.2);border-radius:999px;padding:7px 11px;backdrop-filter:blur(6px);z-index:2}
 #phw .hw-case-form{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);
   padding:12px;overflow:auto;min-height:0}
-#phw .hw-case-form h3{margin:0 0 8px;font-size:13px}
+#phw .hw-case-formhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#phw .hw-case-formhd h3{margin:0;font-size:13px}
+#phw .hw-case-formhd button{border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-accent);
+  border-radius:8px;padding:6px 9px;font:600 9.5px/1 var(--font-sans);cursor:pointer}
+#phw .hw-case-formhd button:hover{background:var(--hw-accent-soft)}
 #phw .hw-case-form .hw-field{grid-template-columns:78px minmax(0,1fr)}
 #phw .hw-case-tip{font:500 9.5px/1.7 var(--font-sans);color:var(--hw-muted);margin:8px 0 0}
 #phw .hw-check{display:flex;align-items:center;gap:7px;margin:7px 0;font:500 10.5px/1.2 var(--font-sans);color:var(--hw-ink)}
@@ -2216,16 +2210,15 @@ body.dark #phw .hw-cats button.on{color:#04120f}
 /* ---------- LED 屏幕 ---------- */
 #phw .hw-screen{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;height:100%;min-height:0}
 #phw .hw-matrix-wrap{background:#06120f;border:1px solid #1d3a32;border-radius:var(--r-card);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;min-height:0;overflow:auto}
-#phw .hw-matrix{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;width:min(440px,72vw);aspect-ratio:1;
-  padding:12px;background:#081b16;border:8px solid #152f26;border-radius:14px;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 14px 28px rgba(0,0,0,.35)}
-#phw .hw-matrix button{border:0;border-radius:3px;background:#123329;cursor:pointer;padding:0;transition:.08s}
-#phw .hw-matrix button:hover{background:#1d5140}
-#phw .hw-matrix button.on{background:var(--hw-accent);box-shadow:0 0 7px var(--hw-accent),0 0 2px #fff inset}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;min-height:0;overflow:auto}
+#phw .hw-screen-device{width:min(510px,64vw);aspect-ratio:1;display:grid;place-items:center;
+  filter:drop-shadow(0 22px 26px rgba(0,0,0,.42))}
+#phw .hw-screen-device canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
 #phw .hw-matrix-tools{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 #phw .hw-matrix-tools button{border:1px solid #2a4a3f;background:#0c211a;color:#9fd9c9;border-radius:7px;
   padding:6px 9px;font:600 9.5px/1 var(--font-sans);cursor:pointer}
 #phw .hw-matrix-tools button:hover{border-color:var(--hw-accent);color:#fff}
+#phw .hw-matrix-tools button.on{border-color:var(--hw-accent);color:#06231d;background:var(--hw-accent)}
 #phw .hw-screen-side{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);padding:12px;overflow:auto}
 #phw .hw-screen-side h3{margin:0 0 8px;font-size:13px}
 #phw .hw-screen-meta{font:500 9.5px/1.7 var(--font-mono);color:var(--hw-muted);margin-top:8px}
@@ -2350,7 +2343,7 @@ body.v2.v2.dash .blk-empty{border:1px dashed var(--line);border-radius:10px;padd
   #phw .hw-actions button{padding:8px;font-size:10.5px}
   #phw .hw-actions button[data-hw="export"],#phw .hw-actions button[data-hw="import"]{display:none}
   #phw .hw-block-grid{grid-template-columns:1fr}
-  #phw .hw-matrix{width:88vw}
+  #phw .hw-screen-device{width:86vw}
 }
 
 /* ===== 新版 3D 工作台排版 ===== */
@@ -6606,23 +6599,24 @@ cout &lt;&lt; v[0];</pre>
       </div>
     </div>
 
-    <!-- 外壳 -->
+    <!-- 外壳（3D 预览） -->
     <div class="hw-view hw-case" data-hwview="case" hidden>
-      <div class="hw-case-stage">
-        <div class="hw-case-rig" id="hwCaseRig">
-          <div class="hw-case-top"></div>
-          <div class="hw-case-side"></div>
-          <div class="hw-case-front">
-            <div class="hw-case-screen" id="hwCaseScreen"></div>
-            <div class="hw-case-vents" id="hwCaseVents"></div>
-            <span class="hw-case-stand a"></span><span class="hw-case-stand b"></span>
-            <span class="hw-case-stand c"></span><span class="hw-case-stand d"></span>
-            <span class="hw-case-label" id="hwCaseLabel">CPPSTAR · HW-01</span>
-          </div>
+      <div class="hw-case-stage" id="hwCaseStage">
+        <canvas id="hwCaseCanvas" role="application" aria-label="3D 外壳预览：拖动旋转，滚轮缩放，双击复位" tabindex="0">你的浏览器不支持 Canvas。</canvas>
+        <div class="hw-case-views" id="hwCaseViews">
+          <button type="button" class="on" data-hwcv="iso">立体</button>
+          <button type="button" data-hwcv="front">正视</button>
+          <button type="button" data-hwcv="side">侧视</button>
+          <button type="button" data-hwcv="top">顶视</button>
         </div>
+        <div class="hw-case-zoomers">
+          <button type="button" data-hwcz="out" title="缩小外壳视图">−</button><b id="hwCaseZoom">1.0×</b><button type="button" data-hwcz="in" title="放大外壳视图">＋</button>
+        </div>
+        <div class="hw-case-hud"><b>3D CASE</b><span>拖动旋转 · 滚轮缩放 · 双击复位</span></div>
+        <div class="hw-case-badge" id="hwCaseBadge">118 × 78 × 28 mm · 透明亚克力</div>
       </div>
       <div class="hw-case-form">
-        <h3>外壳配置</h3>
+        <div class="hw-case-formhd"><h3>外壳配置</h3><button type="button" id="hwCaseFit" title="按电路板尺寸自动适配外壳">按板子适配</button></div>
         <div class="hw-field"><span>宽度 mm</span><input type="number" id="hwCaseW" min="30" max="260" value="118"></div>
         <div class="hw-field"><span>高度 mm</span><input type="number" id="hwCaseH" min="30" max="220" value="78"></div>
         <div class="hw-field"><span>厚度 mm</span><input type="number" id="hwCaseD" min="10" max="120" value="28"></div>
@@ -6633,7 +6627,8 @@ cout &lt;&lt; v[0];</pre>
         <label class="hw-check"><input type="checkbox" id="hwCaseStand" checked>四角 M3 铜柱</label>
         <label class="hw-check"><input type="checkbox" id="hwCaseCut" checked>屏幕开孔</label>
         <label class="hw-check"><input type="checkbox" id="hwCaseFan">加 5V 风扇位</label>
-        <p class="hw-case-tip">这里做的是外观和结构配置；切到「3D 装配」可以看实时剖视、爆炸图，并导出 OBJ 继续建模。</p>
+        <label class="hw-check"><input type="checkbox" id="hwCaseSee" checked>显示内部电路板</label>
+        <p class="hw-case-tip">3D 外壳会按实际毫米尺寸实时生成：可拖动旋转检查开孔、栅格、风扇位和内部电路板干涉；切到「3D 装配」还能看半透明剖视并导出 OBJ。</p>
       </div>
     </div>
 
@@ -6677,7 +6672,7 @@ cout &lt;&lt; v[0];</pre>
     <!-- LED 屏幕 -->
     <div class="hw-view hw-screen" data-hwview="screen" hidden>
       <div class="hw-matrix-wrap">
-        <div class="hw-matrix" id="hwMatrix" aria-label="16×16 LED 点阵"></div>
+        <div class="hw-screen-device"><canvas id="hwScreenCanvas" width="1120" height="1120" role="application" aria-label="屏幕模拟器：点击像素绘制图案" tabindex="0">你的浏览器不支持 Canvas。</canvas></div>
         <div class="hw-matrix-tools">
           <button type="button" data-hwm="clear">清空</button>
           <button type="button" data-hwm="fill">全亮</button>
@@ -6685,6 +6680,7 @@ cout &lt;&lt; v[0];</pre>
           <button type="button" data-hwm="smile">笑脸</button>
           <button type="button" data-hwm="heart">爱心</button>
           <button type="button" data-hwm="cpp">C++</button>
+          <button type="button" data-hwm="anim">▶ 动效</button>
         </div>
       </div>
       <aside class="hw-screen-side">
@@ -6693,9 +6689,9 @@ cout &lt;&lt; v[0];</pre>
         <div class="hw-field"><span>接口</span><select id="hwScreenBus"><option>I2C</option><option>SPI</option><option>并行 8080</option></select></div>
         <div class="hw-field"><span>亮度</span><input type="range" id="hwScreenBright" min="10" max="100" value="80"></div>
         <div class="hw-field"><span>刷新率</span><input type="number" id="hwScreenFps" min="1" max="120" value="30"> </div>
-        <p class="hw-screen-meta" id="hwScreenMeta">16×16 · 256 颗 LED · 30 FPS</p>
+        <p class="hw-screen-meta" id="hwScreenMeta">16×16 LED 点阵 · 256 颗 LED · 80% · 30 FPS</p>
         <div class="hw-screen-preview" id="hwScreenPreview"></div>
-        <p class="hw-case-tip">点格子画图案。生成固件时会把当前帧转成 <code>uint16_t frame[16]</code> 数组。</p>
+        <p class="hw-case-tip">直接在屏幕上点像素画画（可按住拖动）。切屏幕类型，画面会换成对应的 OLED / TFT / IPS 模拟效果；固件里的 <code>drawFrame()</code> 会按所选屏幕生成驱动代码。</p>
       </aside>
     </div>
 
@@ -12679,7 +12675,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         {x:10,y:155,w:165,h:150,label:'传感器区'},
         {x:410,y:15,w:130,h:145,label:'电源区'}
       ],
-      case:{w:118,h:78,d:28,wall:2,mat:'透明亚克力',color:'#d9f7ee',vent:true,stand:true,cut:true,fan:false},
+      case:{w:118,h:78,d:28,wall:2,mat:'透明亚克力',color:'#d9f7ee',vent:true,stand:true,cut:true,fan:false,see:true},
       screen:{type:'16×16 LED 点阵',bus:'I2C',bright:80,fps:30},
       matrix:demoMatrix('smile')
     };
@@ -13195,23 +13191,38 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     var displays = D.parts.filter(function(p){ return p.cat==='display'; });
     var buzzers = D.parts.filter(function(p){ return p.cat==='actuator' && /蜂鸣|BUZZ/i.test(p.name+p.badge); });
     var servos = D.parts.filter(function(p){ return /舵机|SG90|MG996/i.test(p.name); });
-    var matrixOn = D.screen && /矩阵|点阵/i.test(D.screen.type || '');
+    var scr = D.screen || {type:'16×16 LED 点阵', bus:'I2C', bright:80, fps:30};
+    var scrType = String(scr.type || '16×16 LED 点阵');
+    var matrixOn = /点阵|矩阵/i.test(scrType);
+    var oledOn = /OLED/i.test(scrType);
+    var tftOn = /TFT/i.test(scrType);
+    var ipsOn = /IPS/i.test(scrType);
+    var scrBright = Math.max(1, Math.min(100, +scr.bright || 80));
+    var scrFps = Math.max(1, Math.min(120, +scr.fps || 30));
+    var scrBus = String(scr.bus || ((matrixOn || oledOn) ? 'I2C' : 'SPI'));
+    var hasScreen = matrixOn || oledOn || tftOn || ipsOn;
+    var acRgb = t3hex(t3accent());
     var dht = sensors.filter(function(p){ return /DHT/i.test(p.name); })[0];
-    var hasOled = displays.some(function(p){ return /OLED/i.test(p.name); });
+    var hasOled = oledOn || (displays.some(function(p){ return /OLED/i.test(p.name); }) && !tftOn && !ipsOn);
     var lines = [];
     lines.push('// ============================================================');
     lines.push('// ' + (D.name || '未命名硬件') + ' · 自动生成的硬件固件');
     lines.push('// 板卡：' + boardName + '  |  PCB：' + D.board.w + ' × ' + D.board.h + ' mm / ' + D.board.layers + ' 层');
     lines.push('// 外壳：' + D.case.w + ' × ' + D.case.h + ' × ' + D.case.d + ' mm · ' + D.case.mat);
+    lines.push('// 屏幕：' + scrType + '  |  接口：' + scrBus + '  |  亮度：' + scrBright + '%  |  刷新：' + scrFps + ' Hz');
     lines.push('// 由 C++ 知识星图 · 硬件工坊生成，引脚可按实际接线修改。');
     lines.push('// ============================================================');
     lines.push('');
     lines.push('#include <Arduino.h>');
     lines.push('#include <Wire.h>');
-    if (hasOled) {
-      lines.push('#include <Adafruit_GFX.h>');
-      lines.push('#include <Adafruit_SSD1306.h>');
+    if (hasOled || tftOn || ipsOn) lines.push('#include <Adafruit_GFX.h>');
+    if (hasOled) lines.push('#include <Adafruit_SSD1306.h>');
+    if (matrixOn) {
+      lines.push('#include <Adafruit_NeoPixel.h>');
+      lines.push('#include <Adafruit_NeoMatrix.h>');
     }
+    if (tftOn) lines.push('#include <Adafruit_ST7789.h>');
+    if (ipsOn) lines.push('#include <Adafruit_ILI9341.h>');
     if (dht) lines.push('#include <DHT.h>');
     if (servos.length) lines.push('#include <Servo.h>');
     lines.push('');
@@ -13223,15 +13234,28 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     lines.push('#define I2C_SDA     21');
     lines.push('#define I2C_SCL     22');
     lines.push('const uint8_t MATRIX_CS = 5;');
+    lines.push('#define PIN_MATRIX  5');
+    lines.push('#define TFT_CS      5');
+    lines.push('#define TFT_DC      16');
+    lines.push('#define TFT_RST     17');
+    lines.push('#define SCREEN_BRIGHT ' + scrBright);
+    lines.push('#define SCREEN_FPS    ' + scrFps);
     lines.push('');
-    if (matrixOn) {
-      lines.push('// 16×16 LED 点阵当前帧（每行 16 bit）');
+    if (hasScreen) {
+      lines.push('// 16×16 屏幕帧缓冲（每行 16 bit，来自屏幕模拟器当前图案）');
       lines.push('uint16_t frame[16] = {' + matrixWords().join(', ') + '};');
       lines.push('');
+    }
+    if (matrixOn) {
+      lines.push('Adafruit_NeoMatrix matrix = Adafruit_NeoMatrix(16, 16, PIN_MATRIX,');
+      lines.push('  NEO_MATRIX_TOP + NEO_MATRIX_LEFT + NEO_MATRIX_ZIGZAG,');
+      lines.push('  NEO_GRB + NEO_KHZ800);');
     }
     if (hasOled) {
       lines.push('Adafruit_SSD1306 display(128, 64, &Wire, -1);');
     }
+    if (tftOn) lines.push('Adafruit_ST7789 tft(TFT_CS, TFT_DC, TFT_RST);');
+    if (ipsOn) lines.push('Adafruit_ILI9341 tft(TFT_CS, TFT_DC, TFT_RST);');
     if (dht) {
       lines.push('DHT dht(PIN_DHT, DHT22);');
     }
@@ -13254,16 +13278,63 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     }
     if (dht) lines.push('  dht.begin();');
     if (servos.length) { lines.push('  servo.attach(PIN_SERVO);'); lines.push('  servo.write(90);'); }
-    if (matrixOn) lines.push('  pinMode(MATRIX_CS, OUTPUT);');
+    if (matrixOn) {
+      lines.push('  matrix.begin();');
+      lines.push('  matrix.setBrightness(SCREEN_BRIGHT);');
+      lines.push('  matrix.fillScreen(0);');
+      lines.push('  matrix.show();');
+    }
+    if (tftOn) {
+      lines.push('  tft.init(240, 240);');
+      lines.push('  tft.setRotation(2);');
+      lines.push('  tft.fillScreen(ST77XX_BLACK);');
+    }
+    if (ipsOn) {
+      lines.push('  tft.begin();');
+      lines.push('  tft.setRotation(1);');
+      lines.push('  tft.fillScreen(ILI9341_BLACK);');
+    }
     lines.push('  Serial.println("' + (D.name || 'hardware').replace(/"/g,'\\"') + ' ready");');
     lines.push('}');
     lines.push('');
+    if (hasScreen) {
+      lines.push('// 把 frame[16] 刷到所选屏幕（' + scrType + ' / ' + scrBus + '）');
+      lines.push('void drawFrame() {');
+      if (matrixOn) {
+        lines.push('  matrix.fillScreen(0);');
+        lines.push('  for (uint8_t r = 0; r < 16; r++)');
+        lines.push('    for (uint8_t c = 0; c < 16; c++)');
+        lines.push('      if (frame[r] & (1u << c))');
+        lines.push('        matrix.drawPixel(c, r, matrix.Color(' + acRgb.r + ', ' + acRgb.g + ', ' + acRgb.b + '));');
+        lines.push('  matrix.show();');
+      } else if (hasOled) {
+        lines.push('  for (uint8_t r = 0; r < 16; r++)');
+        lines.push('    for (uint8_t c = 0; c < 16; c++)');
+        lines.push('      if (frame[r] & (1u << c))');
+        lines.push('        display.fillRect(92 + c * 2, 2 + r * 2, 2, 2, SSD1306_WHITE);');
+      } else if (tftOn) {
+        lines.push('  tft.fillScreen(ST77XX_BLACK);');
+        lines.push('  tft.setTextSize(1); tft.setTextColor(ST77XX_WHITE);');
+        lines.push('  tft.setCursor(8, 8); tft.print("' + (D.name || 'CPPSTAR').replace(/"/g,'\\"') + '");');
+        lines.push('  for (uint8_t r = 0; r < 16; r++)');
+        lines.push('    for (uint8_t c = 0; c < 16; c++)');
+        lines.push('      if (frame[r] & (1u << c))');
+        lines.push('        tft.fillRect(72 + c * 6, 62 + r * 6, 5, 5, tft.color565((r * 17) & 255, 200, (255 - r * 12) & 255));');
+      } else if (ipsOn) {
+        lines.push('  tft.fillScreen(ILI9341_BLACK);');
+        lines.push('  tft.setTextSize(2); tft.setTextColor(ILI9341_WHITE);');
+        lines.push('  tft.setCursor(12, 10); tft.print("' + (D.name || 'CPPSTAR').replace(/"/g,'\\"') + '");');
+        lines.push('  for (uint8_t r = 0; r < 16; r++)');
+        lines.push('    for (uint8_t c = 0; c < 16; c++)');
+        lines.push('      if (frame[r] & (1u << c))');
+        lines.push('        tft.fillRect(16 + c * 6, 58 + r * 6, 5, 5, tft.color565(45, 212, 191));');
+      }
+      lines.push('}');
+      lines.push('');
+    }
     lines.push('void loop() {');
     lines.push('  digitalWrite(PIN_LED, HIGH);');
-    if (matrixOn) {
-      lines.push('  // TODO: 用 MAX7219 / HUB75 驱动库把 frame 刷到屏幕');
-      lines.push('  // for (int r = 0; r < 16; r++) matrix.writeRow(r, frame[r]);');
-    }
+    if (matrixOn || tftOn || ipsOn) lines.push('  drawFrame();');
     if (dht) {
       lines.push('  float t = dht.readTemperature();');
       lines.push('  float h = dht.readHumidity();');
@@ -13284,6 +13355,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       } else {
         lines.push('  display.setCursor(0, 18); display.println("Hello, hardware!");');
       }
+      if (hasScreen) lines.push('  drawFrame();');
       lines.push('  display.display();');
     }
     if (buttons.length) {
@@ -13298,9 +13370,14 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (servos.length) {
       lines.push('  for (int a = 30; a <= 150; a += 10) { servo.write(a); delay(25); }');
     }
-    lines.push('  delay(500);');
-    lines.push('  digitalWrite(PIN_LED, LOW);');
-    lines.push('  delay(500);');
+    if (hasScreen) {
+      lines.push('  delay(1000 / SCREEN_FPS);');
+      lines.push('  digitalWrite(PIN_LED, LOW);');
+    } else {
+      lines.push('  delay(500);');
+      lines.push('  digitalWrite(PIN_LED, LOW);');
+      lines.push('  delay(500);');
+    }
     lines.push('}');
     lines.push('');
     return lines.join('\n');
@@ -13327,58 +13404,24 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   function rgba(hex, a){ var c = hexToRgb(hex); return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')'; }
 
   function applyCase(){
-    var rig = $('#hwCaseRig'); if (!rig) return;
-    var c = D.case;
-    var cw = Math.max(150, Math.min(420, +c.w * 2.5));
-    var ch = Math.max(100, Math.min(320, +c.h * 2.5));
-    var cd = Math.max(25, Math.min(120, +c.d * 2.4));
-    rig.style.setProperty('--cw', cw + 'px');
-    rig.style.setProperty('--ch', ch + 'px');
-    rig.style.setProperty('--cd', cd + 'px');
-    var mat = String(c.mat || '');
-    var base = c.color || '#d9f7ee';
-    var dark = mat.indexOf('铝') >= 0;
-    var transparent = mat.indexOf('亚克力') >= 0 || mat.indexOf('PETG') >= 0;
-    var bg = dark
-      ? 'linear-gradient(135deg,' + mix(base,'#ffffff',.5) + ',' + mix(base,'#000000',.16) + ' 42%,' + mix(base,'#ffffff',.34) + ')'
-      : 'linear-gradient(135deg,' + mix(base,'#ffffff',.55) + ',' + base + ' 45%,' + mix(base,'#000000',.08) + ')';
-    rig.style.setProperty('--case-bg', bg);
-    rig.style.setProperty('--case-top', mix(base,'#ffffff',.35));
-    rig.style.setProperty('--case-side', mix(base,'#000000',.16));
-    rig.style.setProperty('--case-line', mix(base,'#000000',.28));
-    rig.style.setProperty('--case-label', dark ? '#ffffff' : mix(base,'#000000',.62));
-    var front = $('.hw-case-front', rig);
-    if (front) front.style.opacity = transparent ? '.9' : '1';
-    var scr = $('#hwCaseScreen');
-    if (scr) {
-      scr.style.display = c.cut ? 'grid' : 'none';
-      scr.innerHTML = '';
-      for (var i=0;i<256;i++){
-        var r = Math.floor(i/16), col = i%16;
-        var on = D.matrix[r] && D.matrix[r][col];
-        scr.innerHTML += '<i' + (on ? ' class="on"' : '') + '></i>';
-      }
-    }
-    var vents = $('#hwCaseVents'); if (vents) vents.style.display = c.vent ? 'block' : 'none';
-    $$('.hw-case-stand', rig).forEach(function(s){ s.style.display = c.stand ? 'block' : 'none'; });
-    var fan = $('.hw-case-fan', rig);
-    if (c.fan && !fan) {
-      fan = document.createElement('div'); fan.className = 'hw-case-fan';
-      fan.style.cssText = 'position:absolute;right:10%;top:55%;width:28%;height:28%;border:2px dashed var(--case-line);border-radius:50%;opacity:.6';
-      front.appendChild(fan);
-    } else if (fan) fan.style.display = c.fan ? 'block' : 'none';
-    var label = $('#hwCaseLabel');
-    if (label) label.textContent = (D.name || 'CPPSTAR') + ' · ' + c.w + '×' + c.h + '×' + c.d;
-    $('#hwCaseW').value = c.w; $('#hwCaseH').value = c.h; $('#hwCaseD').value = c.d;
-    $('#hwCaseWall').value = c.wall; $('#hwCaseMat').value = c.mat; $('#hwCaseColor').value = c.color;
-    $('#hwCaseVent').checked = !!c.vent; $('#hwCaseStand').checked = !!c.stand;
-    $('#hwCaseCut').checked = !!c.cut; $('#hwCaseFan').checked = !!c.fan;
+    var c = D.case; if (!c) return;
+    if (c.see == null) c.see = true;
+    var map = {hwCaseW:'w',hwCaseH:'h',hwCaseD:'d',hwCaseWall:'wall',hwCaseMat:'mat',hwCaseColor:'color'};
+    Object.keys(map).forEach(function(id){
+      var el = document.getElementById(id); if (el) el.value = c[map[id]];
+    });
+    ['Vent','Stand','Cut','Fan','See'].forEach(function(k){
+      var el = document.getElementById('hwCase' + k);
+      if (el) el.checked = !!c[k.toLowerCase()];
+    });
+    var badge = document.getElementById('hwCaseBadge');
+    if (badge) badge.textContent = (c.w | 0) + ' × ' + (c.h | 0) + ' × ' + (c.d | 0) + ' mm · ' + (c.mat || '');
+    if (t3Visible('case')) c3resize();
   }
 
   function bindCase(){
     function grab(id, k, num){
-      var el = document.getElementById(id);
-      if (!el) return;
+      var el = document.getElementById(id); if (!el) return;
       el.addEventListener('input', function(){
         D.case[k] = num ? (+el.value || 0) : el.value;
         applyCase(); updateCode(); save();
@@ -13386,56 +13429,618 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     }
     grab('hwCaseW','w',1); grab('hwCaseH','h',1); grab('hwCaseD','d',1); grab('hwCaseWall','wall',1);
     grab('hwCaseMat','mat',0); grab('hwCaseColor','color',0);
-    ['Vent','Stand','Cut','Fan'].forEach(function(k){
+    ['Vent','Stand','Cut','Fan','See'].forEach(function(k){
       var el = document.getElementById('hwCase'+k);
       if (el) el.addEventListener('change', function(){
         D.case[k.toLowerCase()] = el.checked; applyCase(); save();
       });
     });
+    var fitBtn = document.getElementById('hwCaseFit');
+    if (fitBtn) fitBtn.addEventListener('click', function(){
+      var bw = Math.max(20, +D.board.w || 78), bh = Math.max(20, +D.board.h || 62);
+      D.case.w = Math.round(bw + 40);
+      D.case.h = Math.round(bh + 22);
+      D.case.d = Math.max(18, +D.case.d || 28);
+      applyCase(); updateCode(); save();
+      toast('外壳已按板子 ' + bw + '×' + bh + ' mm 适配');
+    });
   }
 
-  /* ---------- LED 点阵 ---------- */
-  function renderMatrix(){
-    var box = $('#hwMatrix'); if (!box) return;
-    box.innerHTML = '';
-    for (var r=0;r<16;r++) for (var c=0;c<16;c++){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.r = r; b.dataset.c = c;
-      if (D.matrix[r] && D.matrix[r][c]) b.className = 'on';
-      b.addEventListener('pointerdown', function(e){
-        e.preventDefault();
-        var rr = +this.dataset.r, cc = +this.dataset.c;
-        var v = D.matrix[rr][cc] ? 0 : 1;
-        paint = {v:v};
-        setCell(this, v); save(); updateCode(); applyCase();
-      });
-      box.appendChild(b);
-    }
-    renderScreenPreview();
+  /* ---------- 外壳 3D 预览引擎（单位：mm） ---------- */
+  var C3_VIEWS = { iso:{yaw:-.52,pitch:.30}, front:{yaw:0,pitch:.06}, side:{yaw:-1.35,pitch:.10}, top:{yaw:0,pitch:1.36} };
+
+  function c3p(p){ return t3point(Array.isArray(p) ? [p[0], p[1], -p[2]] : {x:p.x, y:p.y, z:-p.z}); }
+  function c3quad(list, pts, color, opts){
+    opts = opts || {};
+    var q = pts.map(c3p), d = 0;
+    for (var i = 0; i < q.length; i++) d += q[i].z;
+    // 面朝向（引擎坐标：z 取反后右手系，法线朝外则正面可见）
+    var pa = pts[0], pb = pts[1], pc = pts[2];
+    var ux = pb[0]-pa[0], uy = pb[1]-pa[1], uz = -(pb[2]-pa[2]);
+    var vx = pc[0]-pa[0], vy = pc[1]-pa[1], vz = -(pc[2]-pa[2]);
+    var nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+    var cxm = 0, cym = 0, czm = 0;
+    for (var k = 0; k < pts.length; k++){ cxm += pts[k][0]; cym += pts[k][1]; czm += pts[k][2]; }
+    cxm /= pts.length; cym /= pts.length; czm /= pts.length;
+    var yaw = T3.yaw, pitch = T3.pitch, dist = T3.dist || 190;
+    var cyw = Math.cos(yaw), syw = Math.sin(yaw), cpt = Math.cos(pitch), spt = Math.sin(pitch);
+    var camX = -dist * syw * cpt, camY = dist * spt, camZ = -dist * cyw * cpt;
+    var facing = nx * (camX - cxm) + ny * (camY - cym) + nz * (camZ + czm);
+    list.push({ pts:q, color:color, depth:d/q.length - (opts.bias || 0), alpha:opts.alpha == null ? 1 : opts.alpha,
+      edge:opts.edge || null, line:opts.line || .5, glow:!!opts.glow, top:!!opts.top, front:facing > 0 });
   }
-  function setCell(btn, v){
-    var r = +btn.dataset.r, c = +btn.dataset.c;
-    if (!D.matrix[r]) return;
-    D.matrix[r][c] = v ? 1 : 0;
-    btn.classList.toggle('on', !!v);
+  function c3box(list, x0, x1, y0, y1, z0, z1, color, opts){
+    opts = opts || {};
+    var a = opts.alpha == null ? 1 : opts.alpha;
+    var edge = opts.edge || 'rgba(2,12,9,.28)';
+    var line = opts.line == null ? .5 : opts.line;
+    var tp = opts.topShade == null ? .18 : opts.topShade;
+    var sp = opts.sideShade == null ? -.08 : opts.sideShade;
+    var dp = opts.darkShade == null ? -.24 : opts.darkShade;
+    var bo = opts.bias || 0;
+    c3quad(list, [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], t3shade(color,tp), {alpha:a,edge:edge,line:line,top:true,bias:bo});
+    c3quad(list, [[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0]], t3shade(color,dp), {alpha:a,edge:edge,line:line,bias:bo});
+    c3quad(list, [[x0,y1,z1],[x1,y1,z1],[x1,y0,z1],[x0,y0,z1]], t3shade(color,sp), {alpha:a,edge:edge,line:line,bias:bo});
+    c3quad(list, [[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]], t3shade(color,sp-.08), {alpha:a,edge:edge,line:line,bias:bo});
+    c3quad(list, [[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1]], t3shade(color,dp), {alpha:a,edge:edge,line:line,bias:bo});
+    c3quad(list, [[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]], t3shade(color,sp), {alpha:a,edge:edge,line:line,bias:bo});
+  }
+  function c3fitZoom(){
+    var c = D.case || {};
+    var cw = Math.max(30, +c.w || 118), ch = Math.max(20, +c.h || 78), cd = Math.max(10, +c.d || 28);
+    var oldZ = T3C.zoom, oldX = T3C.panX, oldZz = T3C.panZ;
+    T3C.zoom = 1; T3C.panX = 0; T3C.panZ = 0;
+    var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    [-cw/2, cw/2].forEach(function(x){
+      [-cd/2, cd/2].forEach(function(z){
+        [0, ch].forEach(function(y){
+          var q = c3p([x, y, z]);
+          minX = Math.min(minX, q.x); maxX = Math.max(maxX, q.x);
+          minY = Math.min(minY, q.y); maxY = Math.max(maxY, q.y);
+        });
+      });
+    });
+    T3C.zoom = oldZ; T3C.panX = oldX; T3C.panZ = oldZz;
+    var aw = Math.max(150, T3C.w - 96), ah = Math.max(140, T3C.h - 128);
+    return Math.max(.4, Math.min(2.6, Math.min(aw / Math.max(1, maxX - minX), ah / Math.max(1, maxY - minY))));
+  }
+  function c3ZoomLabel(){
+    var el = document.getElementById('hwCaseZoom');
+    if (el) el.textContent = T3C.zoom.toFixed(2).replace(/0$/, '') + '×';
+  }
+  function c3resize(){
+    var cv = T3C.canvas, stage = T3C.stage;
+    if (!cv || !stage) return;
+    var r = stage.getBoundingClientRect();
+    if (r.width < 40 || r.height < 40) return;
+    T3 = T3C;
+    T3C.dpr = Math.min(2, window.devicePixelRatio || 1);
+    T3C.w = r.width; T3C.h = r.height;
+    T3C.cx = r.width / 2; T3C.cy = r.height * 0.54;
+    T3C.dist = 260;
+    T3C.focal = Math.min(1550, Math.max(880, r.width * 1.32));
+    cv.width = Math.round(r.width * T3C.dpr);
+    cv.height = Math.round(r.height * T3C.dpr);
+    T3C.ctx = cv.getContext('2d');
+    T3C.ctx.setTransform(T3C.dpr, 0, 0, T3C.dpr, 0, 0);
+    if (!T3C.viewed){ T3C.zoom = c3fitZoom(); T3C.viewed = true; }
+    c3build(); c3ZoomLabel();
+  }
+  function c3build(){
+    var cv = T3C.canvas, ctx = T3C.ctx;
+    if (!cv || !ctx) return;
+    T3 = T3C;
+    var W = T3C.w, H = T3C.h;
+    ctx.clearRect(0, 0, W, H);
+    var c = D.case || {};
+    var cw = Math.max(30, +c.w || 118), ch = Math.max(20, +c.h || 78), cd = Math.max(10, +c.d || 28);
+    var wall = Math.min(cw * .2, Math.max(.8, +c.wall || 2));
+    var mat = String(c.mat || '透明亚克力');
+    var base = c.color || '#d9f7ee';
+    var isAcrylic = mat.indexOf('亚克力') >= 0;
+    var isPETG = mat.indexOf('PETG') >= 0;
+    var isAlu = mat.indexOf('铝') >= 0;
+    var see = !!c.see;
+    var glass = isAcrylic ? .17 : (isPETG ? .44 : .9);
+    if (see && glass > .3) glass = isAlu ? .42 : .34;
+    var accent = t3accent();
+    var accSoft = t3rgba(accent, .55);
+    // 地面网格
+    ctx.save(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(94,234,212,.06)';
+    for (var gx = -120; gx <= 120; gx += 30){
+      var ga = c3p([gx, -0.2, -110]), gb = c3p([gx, -0.2, 110]);
+      ctx.beginPath(); ctx.moveTo(ga.x, ga.y); ctx.lineTo(gb.x, gb.y); ctx.stroke();
+    }
+    for (var gz = -120; gz <= 120; gz += 30){
+      var gc = c3p([-120, -0.2, gz]), gd = c3p([120, -0.2, gz]);
+      ctx.beginPath(); ctx.moveTo(gc.x, gc.y); ctx.lineTo(gd.x, gd.y); ctx.stroke();
+    }
+    ctx.restore();
+    // 地面投影
+    var sh = [c3p([-cw/2 - 8, 0, -cd/2 - 4]), c3p([cw/2 + 8, 0, -cd/2 - 4]), c3p([cw/2 + 8, 0, cd/2 + 8]), c3p([-cw/2 - 8, 0, cd/2 + 8])];
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.34)';
+    ctx.beginPath(); ctx.moveTo(sh[0].x, sh[0].y); for (var si = 1; si < 4; si++) ctx.lineTo(sh[si].x, sh[si].y); ctx.closePath(); ctx.fill(); ctx.restore();
+
+    var faces = [], inner = [], mounts = [];
+    var edgeC = isAlu ? 'rgba(255,255,255,.5)' : (glass < .5 ? 'rgba(255,255,255,.42)' : 'rgba(2,12,9,.32)');
+    var shTop = isAlu ? .4 : (isAcrylic ? .34 : .16);
+    var shSide = isAlu ? -.2 : -.08;
+    var shDark = isAlu ? -.36 : -.24;
+    function plate(x0, x1, y0, y1, z0, z1, opts){
+      c3box(faces, x0, x1, y0, y1, z0, z1, base, Object.assign({alpha:glass, edge:edgeC, line:.7, topShade:shTop, sideShade:shSide, darkShade:shDark}, opts || {}));
+    }
+    var xL = -cw/2, xR = cw/2, yB = 0, yT = ch, zB = -cd/2, zF = cd/2;
+    plate(xL, xR, yB, yT, zB, zB + wall);
+    plate(xL, xL + wall, yB, yT, zB + wall, zF);
+    plate(xR - wall, xR, yB, yT, zB + wall, zF);
+    plate(xL + wall, xR - wall, yB, yB + wall, zB + wall, zF - wall);
+    plate(xL + wall, xR - wall, yT - wall, yT, zB + wall, zF - wall);
+    var cutW = Math.min(cw * .5, 64), cutH = Math.min(ch * .34, 30);
+    var cutX = 0, cutY = ch * .64;
+    var cx0 = cutX - cutW/2, cx1 = cutX + cutW/2, cy0 = cutY - cutH/2, cy1 = cutY + cutH/2;
+    if (c.cut){
+      plate(xL, cx0, yB, yT, zF - wall, zF);
+      plate(cx1, xR, yB, yT, zF - wall, zF);
+      plate(cx0, cx1, yB, cy0, zF - wall, zF);
+      plate(cx0, cx1, cy1, yT, zF - wall, zF);
+    } else {
+      plate(xL, xR, yB, yT, zF - wall, zF);
+    }
+    // 内部电路板
+    if (glass < .8 || see){
+      var bwm = Math.max(10, Math.min(cw - wall*2 - 4, +D.board.w || 78));
+      var bhm = Math.max(10, Math.min(ch - wall*2 - 4, +D.board.h || 62));
+      var maxH = 4;
+      D.parts.forEach(function(p){ maxH = Math.max(maxH, Math.min(10, t3modelHeight(p))); });
+      var bz = zF - wall - maxH - 3.2;
+      var bcy = ch * .5;
+      var btop = bcy + bhm / 2;
+      c3box(inner, -bwm/2, bwm/2, bcy - bhm/2, btop, bz - 1.6, bz, D.board.color || '#0c432f',
+        {alpha:1, edge:'rgba(190,255,239,.34)', line:.5, topShade:.2, sideShade:-.08, darkShade:-.22});
+      D.parts.forEach(function(p){
+        var px = -bwm/2 + (p.x + p.w/2) / 7;
+        var py = btop - (p.y + p.h/2) / 7;
+        var pw = Math.max(2.4, (p.w || 60) / 7), ph = Math.max(2.4, (p.h || 40) / 7);
+        var th = Math.min(10, t3modelHeight(p));
+        var col = p.color || CATC[p.cat] || '#0f766e';
+        c3box(inner, px - pw/2, px + pw/2, py - ph/2, py + ph/2, bz, bz + th, col,
+          {alpha:1, edge:'rgba(2,12,9,.42)', line:.4, topShade:.22, sideShade:-.1, darkShade:-.26});
+      });
+      if (c.stand){
+        var so = Math.min(6, wall * 2 + 1);
+        [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){
+          var sx = q[0] * (bwm/2 - 2.5), sy = bcy - q[1] * (bhm/2 - 2.5);
+          var soBack = Math.max(zB + wall + .6, bz - 5.4);
+          c3box(inner, sx - so/2, sx + so/2, sy - so/2, sy + so/2, soBack, bz - 1.6, '#c9973f',
+            {alpha:1, edge:'rgba(60,32,8,.5)', line:.4, topShade:.3, sideShade:-.12, darkShade:-.3});
+        });
+      }
+    }
+    // 屏幕边框与玻璃
+    if (c.cut){
+      var bz1 = zF + 1.5, bcol = '#0d1f1a';
+      var bez = {alpha:.96, edge:'rgba(94,234,212,.28)', line:.5, topShade:.2, sideShade:-.08, darkShade:-.3, bias:4};
+      c3box(mounts, cx0 - 4, cx1 + 4, cy1, cy1 + 3.2, zF, bz1, bcol, bez);
+      c3box(mounts, cx0 - 4, cx1 + 4, cy0 - 3.2, cy0, zF, bz1, bcol, bez);
+      c3box(mounts, cx0 - 4, cx0, cy0, cy1, zF, bz1, bcol, bez);
+      c3box(mounts, cx1, cx1 + 4, cy0, cy1, zF, bz1, bcol, bez);
+      c3quad(mounts, [[cx0, cy1, zF + .7],[cx1, cy1, zF + .7],[cx1, cy0, zF + .7],[cx0, cy0, zF + .7]], '#04110e', {alpha:.96, edge:'rgba(94,234,212,.3)', line:.8});
+    }
+    // 散热栅格
+    if (c.vent){
+      var vx0 = xL + cw * .12, vx1 = xL + cw * .40;
+      var vy0 = ch * .11, vy1 = ch * .25;
+      var vn = 6, vsw = (vx1 - vx0) / (vn * 2 - 1);
+      for (var vi = 0; vi < vn; vi++){
+        var sx0 = vx0 + vi * vsw * 2;
+        c3box(mounts, sx0, sx0 + vsw, vy0, vy1, zF, zF + 1.1, '#08130f', {alpha:.88, edge:'rgba(94,234,212,.2)', line:.4, topShade:.1, sideShade:0, darkShade:-.1, bias:4});
+      }
+    }
+    // 风扇位
+    if (c.fan){
+      var fx = xR - cw * .22, fy = ch * .2, fr = Math.min(11, ch * .14);
+      var zfan = zF + 1.2, ring = [];
+      for (var fa = 23; fa >= 0; fa--){ var ra = fa / 24 * Math.PI * 2; ring.push([fx + Math.cos(ra) * fr, fy + Math.sin(ra) * fr, zfan]); }
+      c3quad(mounts, ring, '#06120f', {alpha:.92, edge:'rgba(94,234,212,.45)', line:1.1});
+      for (var fb = 0; fb < 5; fb++){
+        var a0 = fb / 5 * Math.PI * 2;
+        c3quad(mounts, [
+          [fx + Math.cos(a0 + .42) * 2.2, fy + Math.sin(a0 + .42) * 2.2, zfan + .2],
+          [fx + Math.cos(a0 + .82) * fr * .86, fy + Math.sin(a0 + .82) * fr * .86, zfan + .2],
+          [fx + Math.cos(a0 + .34) * fr * .86, fy + Math.sin(a0 + .34) * fr * .86, zfan + .2],
+          [fx + Math.cos(a0) * 2.2, fy + Math.sin(a0) * 2.2, zfan + .2]
+        ], 'rgba(168,190,182,.7)', {alpha:.8, edge:'rgba(2,12,9,.3)', line:.4});
+      }
+      c3box(mounts, fx - 2.2, fx + 2.2, fy - 2.2, fy + 2.2, zfan, zfan + .6, '#94a3b8', {alpha:.95, edge:'rgba(2,12,9,.4)', line:.4, topShade:.3, sideShade:-.1, darkShade:-.3, bias:6});
+    }
+    t3drawFaces(faces.filter(function(f){ return !f.front; }));
+    t3drawFaces(inner);
+    t3drawFaces(faces.filter(function(f){ return f.front; }));
+    t3drawFaces(mounts.filter(function(f){ return f.front; }));
+
+    // 判断正面是否朝向相机（小于 1 表示可见）
+    var qf = c3p([0, ch/2, zF]), qb2 = c3p([0, ch/2, zB]);
+    var frontVisible = qf.z < qb2.z;
+    // 屏幕点阵发光（屏幕空间叠加）
+    ctx.save();
+    if (c.cut && frontVisible && D.matrix){
+      var bright = Math.max(.1, Math.min(1, +((D.screen && D.screen.bright) || 80) / 100));
+      for (var rr = 0; rr < 16; rr++) for (var cc = 0; cc < 16; cc++){
+        if (!D.matrix[rr] || !D.matrix[rr][cc]) continue;
+        var lx = cx0 + 8 + (cc + .5) * (cutW - 16) / 16;
+        var ly = cy1 - 8 - (rr + .5) * (cutH - 16) / 16;
+        var qp = c3p([lx, ly, zF + 1.0]);
+        if (qp.z < 30 || qp.z > 900) continue;
+        var rad = Math.max(1.1, Math.min(3.2, qp.s * .34));
+        ctx.globalAlpha = .3 + .7 * bright;
+        ctx.fillStyle = accent;
+        ctx.shadowColor = accent; ctx.shadowBlur = 7 * bright;
+        ctx.beginPath(); ctx.arc(qp.x, qp.y, rad, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    }
+    // 玻璃反光
+    if (c.cut && frontVisible){
+      var p0 = c3p([cx0, cy1, zF + 1.1]), p1 = c3p([cx1, cy1, zF + 1.1]), p2 = c3p([cx1, cy0, zF + 1.1]), p3 = c3p([cx0, cy0, zF + 1.1]);
+      if (Math.abs(p2.x - p0.x) > 4){
+        var grd = ctx.createLinearGradient(p0.x, p0.y, p2.x, p2.y);
+        grd.addColorStop(0, 'rgba(255,255,255,.16)');
+        grd.addColorStop(.36, 'rgba(255,255,255,.03)');
+        grd.addColorStop(.37, 'rgba(255,255,255,0)');
+        ctx.fillStyle = grd;
+        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.closePath(); ctx.fill();
+      }
+    }
+    // 四角螺丝
+    if (c.stand && frontVisible){
+      [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){
+        var qs = c3p([q[0] * (cw/2 - 6), ch/2 + q[1] * (ch/2 - 6), zF + .8]);
+        if (qs.z < 20 || qs.z > 900) return;
+        var rad2 = Math.max(2, Math.min(5, qs.s * 1.3));
+        ctx.globalAlpha = .85; ctx.fillStyle = '#0a1714';
+        ctx.beginPath(); ctx.arc(qs.x, qs.y, rad2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(94,234,212,.5)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(qs.x - rad2 * .5, qs.y); ctx.lineTo(qs.x + rad2 * .5, qs.y);
+        ctx.moveTo(qs.x, qs.y - rad2 * .5); ctx.lineTo(qs.x, qs.y + rad2 * .5); ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    }
+    // 铭牌
+    var ql = c3p([0, ch * .06, zF + .6]);
+    if (frontVisible && ql.z > 30 && ql.z < 900){
+      ctx.font = '700 ' + Math.max(8, Math.min(13, ql.s * 1.9)) + 'px ui-monospace,Menlo,Consolas,monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = isAlu ? 'rgba(255,255,255,.82)' : accSoft;
+      ctx.fillText((D.name || 'CPPSTAR') + ' · ' + (c.w | 0) + '×' + (c.h | 0) + '×' + (c.d | 0), ql.x, ql.y);
+    }
+    ctx.restore();
+  }
+  function c3view(v){
+    var cfg = C3_VIEWS[v] || C3_VIEWS.iso;
+    T3 = T3C;
+    T3C.yaw = cfg.yaw; T3C.pitch = cfg.pitch;
+    T3C.panX = 0; T3C.panZ = 0;
+    T3C.zoom = c3fitZoom();
+    c3build(); c3ZoomLabel();
+    $$('#hwCaseViews [data-hwcv]').forEach(function(b){ b.classList.toggle('on', b.dataset.hwcv === v); });
+  }
+  function c3bind(){
+    var cv = document.getElementById('hwCaseCanvas'), stage = document.getElementById('hwCaseStage');
+    if (!cv || !stage) return;
+    T3C.canvas = cv; T3C.stage = stage; T3C.ctx = cv.getContext('2d');
+    T3C.yaw = C3_VIEWS.iso.yaw; T3C.pitch = C3_VIEWS.iso.pitch; T3C.zoom = 1; T3C.dist = 260;
+    var drag = null;
+    cv.addEventListener('pointerdown', function(e){
+      if (e.button !== 0) return;
+      e.preventDefault();
+      drag = { x:e.clientX, y:e.clientY, yaw:T3C.yaw, pitch:T3C.pitch };
+      stage.classList.add('grabbing');
+      try { cv.setPointerCapture(e.pointerId); } catch(err){}
+    });
+    cv.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      T3 = T3C;
+      T3C.yaw = drag.yaw + (e.clientX - drag.x) * .0055;
+      T3C.pitch = Math.max(.04, Math.min(1.36, drag.pitch + (e.clientY - drag.y) * .0045));
+      c3build();
+    });
+    function endDrag(){ drag = null; stage.classList.remove('grabbing'); }
+    cv.addEventListener('pointerup', endDrag);
+    cv.addEventListener('pointercancel', endDrag);
+    cv.addEventListener('wheel', function(e){
+      e.preventDefault();
+      T3C.zoom = Math.max(.55, Math.min(2.6, T3C.zoom * (1 - e.deltaY * .0008)));
+      T3 = T3C; c3build(); c3ZoomLabel();
+    }, {passive:false});
+    cv.addEventListener('dblclick', function(){ c3view('iso'); });
+    cv.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    $$('#hwCaseViews [data-hwcv]').forEach(function(b){
+      b.addEventListener('click', function(){ c3view(b.dataset.hwcv); });
+    });
+    $$('[data-hwcz]').forEach(function(b){
+      b.addEventListener('click', function(){
+        T3C.zoom = Math.max(.55, Math.min(2.6, T3C.zoom + (b.dataset.hwcz === 'in' ? .12 : -.12)));
+        T3 = T3C; c3build(); c3ZoomLabel();
+      });
+    });
+    window.addEventListener('resize', function(){ if (t3Visible('case')) { T3C.viewed = false; c3resize(); } });
+    if (window.ResizeObserver){
+      try { new ResizeObserver(function(){ if (t3Visible('case')) c3resize(); }).observe(stage); } catch(err){}
+    }
+  }
+
+  /* ---------- LED / OLED / TFT / IPS 屏幕模拟 ---------- */
+  var SCR = { off: 0, anim: false, raf: 0, last: 0, paint: null };
+
+  function scrGeo(){
+    var t = (D.screen && D.screen.type) || '16×16 LED 点阵';
+    if (/OLED/i.test(t)) return { kind:'oled', pat:{x:108,y:130,w:200,h:200} };
+    if (/TFT/i.test(t)) return { kind:'tft', pat:{x:202,y:222,w:156,h:156} };
+    if (/IPS/i.test(t)) return { kind:'ips', pat:{x:96,y:208,w:126,h:126} };
+    return { kind:'led', pat:{x:58,y:58,w:444,h:444} };
+  }
+  function scrOn(r, c){
+    var baseCol = (c + SCR.off) % 16;
+    return !!(D.matrix[r] && D.matrix[r][baseCol]);
+  }
+  function scrRound(ctx, x, y, w, h, r){
+    r = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+    ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+  }
+  function drawScreenCanvas(){
+    var cv = document.getElementById('hwScreenCanvas'); if (!cv) return;
+    if (cv.width !== 1120){ cv.width = 1120; cv.height = 1120; }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.save();
+    ctx.clearRect(0, 0, 560, 560);
+    var sc = D.screen || {};
+    var g = scrGeo(), kind = g.kind;
+    var accent = t3accent(), ac = t3hex(accent);
+    var bright = Math.max(.1, Math.min(1, (+sc.bright || 80) / 100));
+    var fps = Math.max(1, Math.min(120, +sc.fps || 30));
+    var name = (D.name || 'CPPSTAR');
+    var r, c, i;
+    var halo = ctx.createRadialGradient(280, 270, 30, 280, 270, 300);
+    halo.addColorStop(0, t3rgba(accent, .10)); halo.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = halo; ctx.fillRect(0, 0, 560, 560);
+
+    if (kind === 'led'){
+      scrRound(ctx, 20, 20, 520, 520, 36);
+      var bg = ctx.createLinearGradient(20, 20, 540, 540);
+      bg.addColorStop(0, '#12261f'); bg.addColorStop(1, '#07120f');
+      ctx.fillStyle = bg; ctx.fill();
+      ctx.strokeStyle = 'rgba(94,234,212,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+      scrRound(ctx, 42, 42, 476, 476, 24); ctx.fillStyle = '#050f0c'; ctx.fill();
+      ctx.strokeStyle = '#1d3a32'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '700 9px ui-monospace,Menlo,Consolas,monospace';
+      ctx.fillStyle = 'rgba(94,234,212,.55)';
+      ctx.fillText('16×16 LED MATRIX · 256 px · ' + (sc.bus || 'I2C'), 280, 42);
+      for (r = 0; r < 16; r++) for (c = 0; c < 16; c++){
+        var x = 58 + c * 28, y = 58 + r * 28;
+        scrRound(ctx, x, y, 24, 24, 7);
+        ctx.fillStyle = '#0e2a22'; ctx.fill();
+        if (scrOn(r, c)){
+          ctx.save();
+          ctx.shadowColor = accent; ctx.shadowBlur = 12 * bright;
+          ctx.globalAlpha = .35 + .65 * bright;
+          var lg = ctx.createRadialGradient(x+9, y+8, 1, x+12, y+12, 15);
+          lg.addColorStop(0, '#ffffff'); lg.addColorStop(.35, t3shade(accent, .25)); lg.addColorStop(1, accent);
+          ctx.fillStyle = lg;
+          scrRound(ctx, x+1, y+1, 22, 22, 6); ctx.fill();
+          ctx.restore(); ctx.globalAlpha = 1;
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,.05)';
+          ctx.beginPath(); ctx.arc(x+9, y+8, 2.4, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    } else if (kind === 'oled'){
+      scrRound(ctx, 40, 88, 480, 388, 22); ctx.fillStyle = '#0d1e19'; ctx.fill();
+      ctx.strokeStyle = 'rgba(94,234,212,.28)'; ctx.lineWidth = 1.5; ctx.stroke();
+      [[70,118],[490,118],[70,446],[490,446]].forEach(function(pt){
+        ctx.fillStyle = '#06110e'; ctx.beginPath(); ctx.arc(pt[0], pt[1], 9, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(214,178,94,.55)'; ctx.lineWidth = 2; ctx.stroke();
+      });
+      scrRound(ctx, 78, 130, 404, 204, 10); ctx.fillStyle = '#030b09'; ctx.fill();
+      ctx.strokeStyle = 'rgba(148,214,196,.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+      for (r = 0; r < 16; r++) for (c = 0; c < 16; c++){
+        if (!scrOn(r, c)) continue;
+        ctx.globalAlpha = .3 + .7 * bright;
+        ctx.fillStyle = '#c9fff1';
+        ctx.fillRect(108 + c * 12.5 + .6, 130 + r * 12.5 + .6, 11.3, 11.3);
+      }
+      ctx.globalAlpha = 1;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = 'rgba(201,255,241,' + (.4 + .6 * bright) + ')';
+      ctx.font = '800 16px ui-monospace,Menlo,Consolas,monospace';
+      ctx.fillText('CPPSTAR', 318, 164);
+      ctx.fillStyle = 'rgba(201,255,241,.68)';
+      ctx.font = '600 11px ui-monospace,Menlo,Consolas,monospace';
+      ctx.fillText('OLED 0.96"', 318, 186);
+      ctx.fillText('128×64 · ' + (sc.bus || 'I2C'), 318, 204);
+      ctx.fillText(fps + ' FPS', 318, 222);
+      scrRound(ctx, 318, 238, 140, 8, 4); ctx.fillStyle = 'rgba(201,255,241,.16)'; ctx.fill();
+      scrRound(ctx, 318, 238, 140 * bright, 8, 4); ctx.fillStyle = '#c9fff1'; ctx.fill();
+      ['GND','VCC','SCL','SDA'].forEach(function(lb, idx){
+        var px = 150 + idx * 70;
+        ctx.beginPath(); ctx.arc(px, 446, 8, 0, Math.PI * 2); ctx.fillStyle = '#0a1613'; ctx.fill();
+        ctx.strokeStyle = 'rgba(214,178,94,.7)'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(px, 446, 3, 0, Math.PI * 2); ctx.fillStyle = '#c9a24a'; ctx.fill();
+        ctx.fillStyle = 'rgba(201,255,241,.55)'; ctx.font = '600 9px ui-monospace,monospace'; ctx.textAlign = 'center';
+        ctx.fillText(lb, px, 472);
+      });
+    } else if (kind === 'tft'){
+      scrRound(ctx, 45, 55, 470, 470, 26); ctx.fillStyle = '#101c18'; ctx.fill();
+      ctx.strokeStyle = 'rgba(94,234,212,.3)'; ctx.lineWidth = 1.5; ctx.stroke();
+      scrRound(ctx, 85, 105, 390, 390, 12);
+      var tg = ctx.createLinearGradient(85, 105, 475, 495);
+      tg.addColorStop(0, '#0c2b26'); tg.addColorStop(1, '#061513');
+      ctx.fillStyle = tg; ctx.fill();
+      ctx.strokeStyle = 'rgba(148,214,196,.4)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(86, 106, 388, 36);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#d9fff5'; ctx.font = '700 14px ui-monospace,Menlo,Consolas,monospace';
+      ctx.fillText('CPPSTAR', 104, 125);
+      ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(217,255,245,.75)';
+      ctx.fillText(fps + ' FPS', 456, 125);
+      for (r = 0; r < 16; r++) for (c = 0; c < 16; c++){
+        if (!scrOn(r, c)) continue;
+        ctx.globalAlpha = .25 + .75 * bright;
+        var hue = (r * 24 + c * 6) % 360;
+        ctx.fillStyle = 'hsl(' + hue + ',72%,' + (48 + 12 * bright) + '%)';
+        ctx.fillRect(202 + c * 9.75 + .8, 222 + r * 9.75 + .8, 8.1, 8.1);
+      }
+      ctx.globalAlpha = 1;
+      for (i = 0; i < 5; i++){
+        ctx.fillStyle = 'hsl(' + (i * 70) + ',70%,55%)';
+        scrRound(ctx, 202 + i * 33, 424, 26, 10, 4); ctx.fill();
+      }
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = 'rgba(217,255,245,.6)'; ctx.font = '600 11px ui-monospace,monospace';
+      ctx.fillText('240×240 TFT · ' + (sc.bus || 'SPI'), 202, 458);
+    } else {
+      scrRound(ctx, 35, 78, 490, 404, 24); ctx.fillStyle = '#0c1916'; ctx.fill();
+      ctx.strokeStyle = 'rgba(94,234,212,.3)'; ctx.lineWidth = 1.5; ctx.stroke();
+      scrRound(ctx, 70, 125, 420, 315, 10);
+      var ig = ctx.createLinearGradient(70, 125, 490, 440);
+      ig.addColorStop(0, '#0a2b2b'); ig.addColorStop(1, '#051413');
+      ctx.fillStyle = ig; ctx.fill();
+      ctx.strokeStyle = 'rgba(148,214,196,.4)'; ctx.lineWidth = 1.5; ctx.stroke();
+      for (r = 0; r < 16; r++) for (c = 0; c < 16; c++){
+        if (!scrOn(r, c)) continue;
+        ctx.globalAlpha = .25 + .75 * bright;
+        ctx.fillStyle = t3shade(accent, .22);
+        scrRound(ctx, 96 + c * 7.875 + .5, 208 + r * 7.875 + .5, 6.9, 6.9, 1.6); ctx.fill();
+        ctx.globalAlpha *= .7;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(96 + c * 7.875 + 2, 208 + r * 7.875 + 1.6, 2.2, 2.2);
+      }
+      ctx.globalAlpha = 1;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#d9fff5'; ctx.font = '800 20px ui-monospace,Menlo,Consolas,monospace';
+      ctx.fillText('C++ HARDWARE', 250, 180);
+      ctx.fillStyle = t3rgba(accent, .95); ctx.font = '700 13px ui-monospace,monospace';
+      ctx.fillText(name, 250, 204);
+      ctx.fillStyle = 'rgba(217,255,245,.7)'; ctx.font = '600 11px ui-monospace,monospace';
+      ctx.fillText('2.8" IPS · 320×240', 250, 236);
+      ctx.fillText('BUS ' + (sc.bus || 'SPI') + ' · ' + fps + ' FPS', 250, 256);
+      scrRound(ctx, 250, 274, 200, 10, 5); ctx.fillStyle = 'rgba(217,255,245,.14)'; ctx.fill();
+      scrRound(ctx, 250, 274, 200 * bright, 10, 5); ctx.fillStyle = accent; ctx.fill();
+      ctx.fillStyle = 'rgba(217,255,245,.55)'; ctx.font = '600 10px ui-monospace,monospace';
+      ctx.fillText('BRIGHT ' + Math.round(bright * 100) + '%', 250, 304);
+      ctx.strokeStyle = t3rgba(accent, .75); ctx.lineWidth = 1.6; ctx.beginPath();
+      for (i = 0; i <= 40; i++){
+        var wx = 250 + i * 5;
+        var wy = 372 + Math.sin(i * .55 + SCR.off * .4) * 18 * bright;
+        if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+      }
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(71, 408, 418, 31);
+      ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(217,255,245,.7)'; ctx.font = '700 12px ui-monospace,monospace';
+      ctx.fillText('CPPSTAR · HW-01', 86, 428);
+      ctx.textAlign = 'right'; ctx.fillText('16×16 SPRITE', 474, 428);
+    }
+    ctx.restore();
+  }
+  function scrCanvasPoint(e){
+    var cv = document.getElementById('hwScreenCanvas');
+    var rect = cv.getBoundingClientRect();
+    return { x:(e.clientX - rect.left) * 560 / Math.max(1, rect.width), y:(e.clientY - rect.top) * 560 / Math.max(1, rect.height) };
+  }
+  function scrCellAt(pt){
+    var g = scrGeo();
+    if (pt.x < g.pat.x || pt.x > g.pat.x + g.pat.w || pt.y < g.pat.y || pt.y > g.pat.y + g.pat.h) return null;
+    var c = Math.floor((pt.x - g.pat.x) / (g.pat.w / 16));
+    var r = Math.floor((pt.y - g.pat.y) / (g.pat.h / 16));
+    if (r < 0 || r > 15 || c < 0 || c > 15) return null;
+    return { r:r, c:(c + SCR.off) % 16 };
+  }
+  function scrSetCell(r, c, v){ if (D.matrix[r]) D.matrix[r][c] = v ? 1 : 0; }
+  function scrRefresh(){ drawScreenCanvas(); renderScreenPreview(); }
+  function scrAnimLoop(){
+    if (!SCR.anim) return;
+    var fps = Math.max(1, Math.min(120, +D.screen.fps || 30));
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (!SCR.last) SCR.last = now;
+    if (now - SCR.last >= 1000 / fps){
+      SCR.last = now;
+      SCR.off = (SCR.off + 1) % 16;
+      if (t3Visible('screen')) drawScreenCanvas();
+    }
+    SCR.raf = requestAnimationFrame(scrAnimLoop);
+  }
+  function scrStopAnim(){
+    SCR.anim = false;
+    if (SCR.raf) { try { cancelAnimationFrame(SCR.raf); } catch(e){} }
+    SCR.raf = 0;
+    var btn = document.querySelector('[data-hwm="anim"]');
+    if (btn){ btn.classList.remove('on'); btn.textContent = '▶ 动效'; }
+  }
+
+  /* ---------- LED / OLED / TFT / IPS 屏幕 ---------- */
+  function renderMatrix(){
+    drawScreenCanvas();
     renderScreenPreview();
   }
   function renderScreenPreview(){
     var box = $('#hwScreenPreview'); if (!box) return;
     var html = '';
-    for (var r=0;r<16;r++) for (var c=0;c<16;c++) html += '<i' + (D.matrix[r] && D.matrix[r][c] ? ' class="on"' : '') + '></i>';
+    for (var r = 0; r < 16; r++) for (var c = 0; c < 16; c++) html += '<i' + (D.matrix[r] && D.matrix[r][c] ? ' class="on"' : '') + '></i>';
     box.innerHTML = html;
+    var sc = D.screen || {};
+    var bright = Math.max(10, Math.min(100, +sc.bright || 80));
+    box.style.opacity = (0.45 + 0.55 * bright / 100).toFixed(2);
     var meta = $('#hwScreenMeta');
-    if (meta) meta.textContent = (D.screen.type || '16×16 LED 点阵') + ' · 256 颗 LED · ' + D.screen.fps + ' FPS';
+    if (meta){
+      var t = sc.type || '16×16 LED 点阵';
+      var res = '16×16 LED 点阵 · 256 颗 LED';
+      if (/OLED/i.test(t)) res = '0.96" OLED · 128×64 单色';
+      else if (/TFT/i.test(t)) res = '1.3" TFT · 240×240 彩色';
+      else if (/IPS/i.test(t)) res = '2.8" IPS · 320×240 彩色';
+      meta.textContent = res + ' · ' + (sc.bus || 'I2C') + ' · ' + bright + '% · ' + (sc.fps || 30) + ' FPS';
+    }
   }
   function bindScreen(){
-    $$('#hwMatrix').forEach(function(box){
-      box.addEventListener('pointerdown', function(e){ e.preventDefault(); });
-    });
+    var cv = document.getElementById('hwScreenCanvas');
+    if (cv){
+      cv.addEventListener('pointerdown', function(e){
+        e.preventDefault();
+        var cell = scrCellAt(scrCanvasPoint(e));
+        if (!cell) return;
+        var v = (D.matrix[cell.r] && D.matrix[cell.r][cell.c]) ? 0 : 1;
+        SCR.paint = { v:v };
+        scrSetCell(cell.r, cell.c, v);
+        scrRefresh(); applyCase(); updateCode(); save();
+      });
+      cv.addEventListener('pointermove', function(e){
+        if (!SCR.paint) return;
+        var cell = scrCellAt(scrCanvasPoint(e));
+        if (!cell) return;
+        if (!!(D.matrix[cell.r] && D.matrix[cell.r][cell.c]) === !!SCR.paint.v) return;
+        scrSetCell(cell.r, cell.c, SCR.paint.v);
+        scrRefresh(); applyCase(); updateCode();
+      });
+      function endPaint(){
+        if (SCR.paint){ SCR.paint = null; save(); updateCode(); applyCase(); }
+      }
+      window.addEventListener('pointerup', endPaint);
+      window.addEventListener('pointercancel', endPaint);
+    }
     $$('[data-hwm]').forEach(function(b){
       b.addEventListener('click', function(){
         var k = b.dataset.hwm;
+        if (k === 'anim'){
+          SCR.anim = !SCR.anim;
+          b.classList.toggle('on', SCR.anim);
+          b.textContent = SCR.anim ? '⏸ 暂停' : '▶ 动效';
+          if (SCR.anim){ SCR.last = 0; scrAnimLoop(); }
+          return;
+        }
         if (k === 'clear') D.matrix = emptyMatrix();
         else if (k === 'fill') D.matrix = emptyMatrix().map(function(row){ return row.map(function(){ return 1; }); });
         else if (k === 'invert') D.matrix = D.matrix.map(function(row){ return row.map(function(v){ return v ? 0 : 1; }); });
@@ -13450,8 +14055,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         if (id === 'hwScreenType') D.screen.type = el.value;
         else if (id === 'hwScreenBus') D.screen.bus = el.value;
         else if (id === 'hwScreenBright') D.screen.bright = +el.value;
-        else D.screen.fps = +el.value || 30;
-        renderScreenPreview(); updateCode(); save();
+        else D.screen.fps = Math.max(1, Math.min(120, +el.value || 30));
+        renderMatrix(); applyCase(); updateCode(); save();
       });
     });
   }
@@ -13505,6 +14110,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       if (mode==='wire'){ mode='select'; $$('[data-hwmode]').forEach(function(x){ x.classList.toggle('on', x.dataset.hwmode==='select'); }); }
     }
     $$('[data-hwview]').forEach(function(v){ v.hidden = v.dataset.hwview !== name; });
+    if (name !== 'screen'){ scrStopAnim(); SCR.off = 0; }
     if (name === 'design'){
       T3=T3D;
       T3D.selectedId = (selected && selected.type==='part') ? selected.id : null;
@@ -13643,7 +14249,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   function init(){
     load();
     renderCats(); renderPalette(); renderBoard(); renderParts(); renderWires(); renderInspector(); updateCounts();
-    applyCase(); renderMatrix(); renderBlockCards(); bindCase(); bindScreen(); bindActions(); updateCode(); t3bind(); t3bindDesign(); switchTab('design');
+    applyCase(); renderMatrix(); renderBlockCards(); bindCase(); c3bind(); bindScreen(); bindActions(); updateCode(); t3bind(); t3bindDesign(); switchTab('design');
   }
 
   window.addEventListener('cpp-acct', function(){
@@ -13662,6 +14268,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
   }
   var T3P=t3state(), T3D=t3state(), T3=T3P;
   T3D.zoom=1.15; T3D.pitch=.82; T3D.yaw=-.5; T3D.calm=true;
+  var T3C=t3state();
+  T3C.yaw=-.52; T3C.pitch=.30; T3C.zoom=1; T3C.dist=260; T3C.calm=true;
 
   function t3hex(hex){
     var h = String(hex || '#0f766e').replace('#','');
