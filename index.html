@@ -2241,28 +2241,74 @@ body.dark #phw .hw-fwbar button.pri{color:#04120f}
 #phw .hw-code{width:100%;height:100%;resize:none;border:0;outline:none;background:#07120f;color:#c8f7e7;
   font:11.5px/1.7 var(--font-mono);padding:14px 16px;tab-size:2;white-space:pre}
 
-/* ---------- 积木接入 ---------- */
-#phw .hw-blocks{height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px}
-#phw .hw-block-main{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);padding:16px;overflow:auto}
-#phw .hw-block-main h3{margin:0 0 4px;font-size:16px}
-#phw .hw-block-main>p{margin:0 0 14px;color:var(--hw-muted);font-size:11.5px;line-height:1.7}
-#phw .hw-block-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-#phw .hw-block-card{border:1px solid var(--hw-line);background:var(--hw-soft);border-radius:11px;padding:9px;
-  display:flex;align-items:center;gap:7px}
-#phw .hw-block-card i{width:4px;height:28px;background:var(--hw-accent);border-radius:2px;flex:0 0 auto}
-#phw .hw-block-card b{display:block;font:600 10.5px/1.2 var(--font-sans)}
-#phw .hw-block-card span{display:block;font:500 8.5px/1.35 var(--font-mono);color:var(--hw-muted);margin-top:2px}
-#phw .hw-block-note{margin-top:12px;border:1px solid var(--hw-line);background:var(--hw-soft);border-radius:12px;padding:11px 12px}
-#phw .hw-block-note b{display:block;font:700 11px/1.2 var(--font-sans);color:var(--hw-ink)}
-#phw .hw-block-steps{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 6px}
-#phw .hw-block-steps span{font:600 8.5px/1 var(--font-mono);color:var(--hw-accent);background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:999px;padding:5px 7px}
-#phw .hw-block-note p{margin:0;color:var(--hw-muted);font:500 9.5px/1.65 var(--font-sans)}
-#phw .hw-block-side{background:#07120f;border:1px solid #1d3a32;border-radius:var(--r-card);padding:12px;overflow:auto}
-#phw .hw-block-side h4{margin:0 0 7px;color:#d1fae5;font:700 10px/1 var(--font-mono);letter-spacing:.12em}
-#phw .hw-block-side pre{margin:0 0 12px;color:#9fd9c9;font:10px/1.65 var(--font-mono);white-space:pre-wrap}
-#phw .hw-block-side button{width:100%;border:1px solid #2a4a3f;background:#0c211a;color:#d1fae5;
-  border-radius:8px;padding:10px;font:700 11px/1 var(--font-sans);cursor:pointer}
-#phw .hw-block-side button:hover{border-color:var(--hw-accent);color:#fff}
+/* ---------- 图形化硬件 · 积木工作台 ---------- */
+#phw .hw-blocks{display:grid;grid-template-columns:212px minmax(0,1fr) 332px;gap:10px;height:100%;min-height:0}
+#phw .hwb-pal,#phw .hwb-work,#phw .hwb-side{background:var(--hw-panel);border:1px solid var(--hw-line);border-radius:var(--r-card);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#phw .hwb-palhd{display:flex;align-items:baseline;gap:6px;padding:11px 12px 8px;border-bottom:1px solid var(--hw-line)}
+#phw .hwb-palhd b{font:700 12px/1 var(--font-sans);color:var(--hw-ink)}
+#phw .hwb-palhd span{font:500 9px/1 var(--font-sans);color:var(--hw-muted)}
+#phw .hwb-pal-list{flex:1;min-height:0;overflow:auto;padding:7px 8px 10px;display:flex;flex-direction:column;gap:5px}
+#phw .hwb-palcat{font:700 8px/1 var(--font-mono);letter-spacing:.14em;color:var(--hw-muted);margin:8px 2px 2px}
+#phw .hwb-palitem{display:flex;align-items:center;gap:7px;width:100%;text-align:left;border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);border-radius:11px;padding:6px 8px;cursor:pointer;font:600 10.5px/1.2 var(--font-sans);transition:transform .15s,border-color .15s,box-shadow .15s}
+#phw .hwb-palitem i{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:var(--bc);color:#fff;font:700 10px/1 var(--font-mono);font-style:normal;flex:0 0 auto}
+#phw .hwb-palitem:hover{border-color:var(--bc);transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+#phw .hwb-paltip{padding:8px 11px;border-top:1px solid var(--hw-line);font:500 9px/1.6 var(--font-sans);color:var(--hw-muted)}
+#phw .hwb-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--hw-line)}
+#phw .hwb-title{display:flex;align-items:baseline;gap:8px}
+#phw .hwb-title b{font:700 12px/1 var(--font-sans);color:var(--hw-ink)}
+#phw .hwb-title span{font:600 9px/1 var(--font-mono);color:var(--hw-muted)}
+#phw .hwb-actions{display:flex;gap:5px;flex-wrap:wrap}
+#phw .hwb-btn{border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);border-radius:8px;padding:6px 9px;font:600 9.5px/1 var(--font-sans);cursor:pointer}
+#phw .hwb-btn:hover{border-color:var(--hw-accent);color:var(--hw-accent)}
+#phw .hwb-btn.pri{background:var(--hw-accent);border-color:var(--hw-accent);color:#fff}
+#phw .hwb-btn.pri:hover{filter:brightness(1.08);color:#fff}
+#phw .hwb-btn.danger:hover{border-color:#dc2626;color:#dc2626}
+#phw .hwb-canvas{flex:1;min-height:0;overflow:auto;padding:16px 16px 36px;
+  background:radial-gradient(circle at 1px 1px,var(--hw-line) 1px,transparent 0) 0 0/18px 18px,var(--hw-soft)}
+#phw .hwb-stack{display:flex;flex-direction:column;gap:6px;max-width:580px;margin:0 auto}
+#phw .hwb-block{width:100%;border-radius:14px;border:1px solid var(--hw-line);background:var(--hw-panel);box-shadow:0 5px 14px rgba(0,0,0,.07);overflow:hidden;position:relative}
+#phw .hwb-block.hat{border-radius:20px 20px 14px 14px}
+#phw .hwb-btop{display:flex;align-items:center;gap:7px;padding:5px 7px 5px 10px;background:var(--bc);color:#fff}
+#phw .hwb-btop i{width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 10px/1 var(--font-mono);font-style:normal}
+#phw .hwb-btop b{font:700 10.5px/1 var(--font-sans);flex:1}
+#phw .hwb-btop small{font:600 8px/1 var(--font-mono);opacity:.82;letter-spacing:.08em}
+#phw .hwb-ctl{display:flex;gap:2px}
+#phw .hwb-ctl button{border:0;background:rgba(255,255,255,.16);color:#fff;width:20px;height:20px;border-radius:6px;cursor:pointer;font:700 11px/1 var(--font-sans);padding:0}
+#phw .hwb-ctl button:hover{background:rgba(255,255,255,.34)}
+#phw .hwb-bbody{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;padding:9px 11px 10px;font:600 10.5px/1.4 var(--font-sans);color:var(--hw-ink)}
+#phw .hwb-bbody span{white-space:nowrap}
+#phw .hwb-bbody input,#phw .hwb-bbody select{border:1px solid var(--hw-line);background:var(--hw-soft);color:var(--hw-ink);border-radius:8px;padding:5px 7px;font:600 10px/1.2 var(--font-sans);outline:none}
+#phw .hwb-bbody input[type=number]{width:58px}
+#phw .hwb-bbody input[type=text]{width:130px}
+#phw .hwb-bbody input.wide{flex:1;min-width:120px;width:auto}
+#phw .hwb-bbody input:focus,#phw .hwb-bbody select:focus{border-color:var(--bc)}
+#phw .hwb-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:240px;text-align:center;color:var(--hw-muted)}
+#phw .hwb-empty b{font:700 12px/1.3 var(--font-sans);color:var(--hw-ink)}
+#phw .hwb-empty span{font:500 9.5px/1.5 var(--font-sans)}
+#phw .hwb-side{background:#07120f;border-color:#1d3a32}
+#phw .hwb-codehd,#phw .hwb-consolehd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 11px;border-bottom:1px solid #1d3a32;flex:0 0 auto}
+#phw .hwb-codehd b,#phw .hwb-consolehd b{color:#d1fae5;font:700 9.5px/1 var(--font-mono);letter-spacing:.1em}
+#phw .hwb-codehd>div{display:flex;gap:4px}
+#phw .hwb-mini{border:1px solid #2a4a3f;background:#0c211a;color:#d1fae5;border-radius:7px;padding:5px 7px;font:600 9px/1 var(--font-sans);cursor:pointer}
+#phw .hwb-mini:hover{border-color:var(--hw-accent);color:#fff}
+#phw .hwb-code{flex:1 1 50%;min-height:110px;overflow:auto;margin:0;padding:10px 12px;background:#06120f;color:#a7e8d4;font:9.5px/1.62 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+#phw .hwb-consolehd{border-top:1px solid #1d3a32;border-bottom:1px solid #1d3a32}
+#phw .hwb-consolehd span{font:600 9px/1 var(--font-mono);color:#5eead4}
+#phw .hwb-console{flex:1 1 42%;min-height:130px;overflow:auto;padding:7px 12px 10px;background:#04100d;font:9.5px/1.75 var(--font-mono);color:#8fe3c8}
+#phw .hwb-console p{margin:0}
+#phw .hwb-console p.ok{color:#5eead4}
+#phw .hwb-console p.hwb-dim{color:rgba(159,217,201,.5)}
+@media (max-width:1240px){
+  #phw .hw-blocks{grid-template-columns:190px minmax(0,1fr);grid-template-rows:minmax(420px,1fr) 380px;height:auto;min-height:0}
+  #phw .hwb-side{grid-column:1 / -1}
+  #phw .hwb-pal,#phw .hwb-work{min-height:380px}
+}
+@media (max-width:900px){
+  #phw .hw-blocks{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  #phw .hwb-pal{max-height:230px}
+  #phw .hwb-work{min-height:440px}
+  #phw .hwb-side{min-height:420px}
+}
 
 /* ---------- 提示条 ---------- */
 #phw .hw-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);opacity:0;pointer-events:none;
@@ -6709,27 +6755,31 @@ cout &lt;&lt; v[0];</pre>
 
     <!-- 图形化硬件 -->
     <div class="hw-view hw-blocks" data-hwview="blocks" hidden>
-      <div class="hw-block-main">
-        <h3>硬件积木已经接进代码工坊</h3>
-        <p>不会写 C++ 也能先拼：初始化板子、设置引脚、点亮 LED、读传感器、刷屏幕、延时、串口输出。生成的是能直接跑的硬件仿真 C++，再接真实固件。</p>
-        <div class="hw-block-grid" id="hwBlockCards"></div>
-        <div class="hw-btnrow"><button type="button" class="pri" id="hwOpenBlocks">打开积木工坊 · 硬件分类</button></div>
-        <div class="hw-block-note">
-          <b>从积木到真实固件</b>
-          <div class="hw-block-steps"><span>① 拖积木</span><span>② 生成 C++</span><span>③ 仿真运行</span><span>④ 导出 .ino</span></div>
-          <p>积木里的引脚号和电路设计保持同一套约定：LED 2、按键 4、DHT 15、蜂鸣器 14、I2C 21/22。先生成仿真代码确认逻辑，再把「硬件工坊 → C++ 固件」里的代码放进 Arduino IDE。</p>
+      <aside class="hwb-pal">
+        <div class="hwb-palhd"><b>积木库</b><span>点一下加到程序</span></div>
+        <div class="hwb-pal-list" id="hwBlockPal"></div>
+        <div class="hwb-paltip">积木按顺序拼成硬件程序，右侧实时生成 C++，还能仿真运行看串口输出。</div>
+      </aside>
+      <section class="hwb-work">
+        <div class="hwb-toolbar">
+          <div class="hwb-title"><b>硬件积木 · 主程序</b><span id="hwbMeta">0 块积木</span></div>
+          <div class="hwb-actions">
+            <button type="button" class="hwb-btn pri" id="hwbRun">▶ 仿真运行</button>
+            <button type="button" class="hwb-btn" id="hwbStop">■ 停止</button>
+            <button type="button" class="hwb-btn" id="hwbDemo">载入示例</button>
+            <button type="button" class="hwb-btn danger" id="hwbClear">清空</button>
+          </div>
         </div>
-      </div>
-      <aside class="hw-block-side">
-        <h4>HARDWARE BLOCKS · 10</h4>
-        <pre id="hwBlockPreview">// 硬件积木示例
-硬件开始 "ESP32 DevKit"
-设置引脚 2 为 输出
-点亮 LED 2 为 亮
-延时 500 ms
-LED 屏幕显示 "Hello, hardware!"
-串口输出 "temp = " &lt;&lt; temp</pre>
-        <button type="button" id="hwBlockDemo">在工坊里载入这个示例</button>
+        <div class="hwb-canvas" id="hwbCanvas">
+          <div class="hwb-empty" id="hwbEmpty"><b>从左边点一块积木开始</b><span>推荐顺序：硬件开始 → 设置引脚 → 点亮 LED / LED 屏幕 → 延时 → 串口输出</span></div>
+          <div class="hwb-stack" id="hwbStack"></div>
+        </div>
+      </section>
+      <aside class="hwb-side">
+        <div class="hwb-codehd"><b>C++ 代码</b><div><button type="button" class="hwb-mini" id="hwbCopy">复制</button><button type="button" class="hwb-mini" id="hwbOpenIde">在积木工坊打开</button></div></div>
+        <pre class="hwb-code" id="hwbCode"></pre>
+        <div class="hwb-consolehd"><b>仿真输出</b><span id="hwbSimState">待运行</span></div>
+        <div class="hwb-console" id="hwbConsole"><p class="hwb-dim">点「仿真运行」查看串口输出和引脚变化</p></div>
       </aside>
     </div>
 
@@ -12677,7 +12727,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       ],
       case:{w:118,h:78,d:28,wall:2,mat:'透明亚克力',color:'#d9f7ee',vent:true,stand:true,cut:true,fan:false,see:true},
       screen:{type:'16×16 LED 点阵',bus:'I2C',bright:80,fps:30},
-      matrix:demoMatrix('smile')
+      matrix:demoMatrix('smile'),
+      hwb:[]
     };
   }
 
@@ -12692,7 +12743,8 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
       zones: Array.isArray(o.zones) ? o.zones : base.zones,
       case: Object.assign({}, base.case, o.case || {}),
       screen: Object.assign({}, base.screen, o.screen || {}),
-      matrix: Array.isArray(o.matrix) && o.matrix.length === 16 ? o.matrix : base.matrix
+      matrix: Array.isArray(o.matrix) && o.matrix.length === 16 ? o.matrix : base.matrix,
+      hwb: Array.isArray(o.hwb) ? o.hwb : base.hwb
     };
     out.parts = out.parts.filter(function(p){ return p && p.id && p.name; }).map(function(p){
       return Object.assign({id:p.id || ('p'+Math.random().toString(36).slice(2,8)),cat:'mcu',badge:'CUSTOM',name:'元件',
@@ -13526,6 +13578,83 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     if (!T3C.viewed){ T3C.zoom = c3fitZoom(); T3C.viewed = true; }
     c3build(); c3ZoomLabel();
   }
+  function c3light(hex, p){
+    var str = String(hex || '#0f766e');
+    if (str[0] !== '#' || (str.length !== 4 && str.length !== 7)) str = '#0f766e';
+    if (str.length === 4) str = '#' + str[1] + str[1] + str[2] + str[2] + str[3] + str[3];
+    var n = parseInt(str.slice(1), 16); if (isNaN(n)) n = 0x0f766e;
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255, t = p < 0 ? 0 : 255, a = Math.abs(p);
+    function h(v){ v = Math.round(v + (t - v) * a).toString(16); return v.length < 2 ? '0' + v : v; }
+    return '#' + h(r) + h(g) + h(b);
+  }
+  // 外壳内部元件的迷你 3D 模型（按类别细分外观）
+  function c3miniPart(list, p, px, py, pw, ph, bz, th, col){
+    var x0 = px - pw/2, x1 = px + pw/2, y0 = py - ph/2, y1 = py + ph/2, z0 = bz, z1 = bz + th;
+    var edge = 'rgba(2,12,9,.42)';
+    var base = {alpha:1, edge:edge, line:.4, topShade:.22, sideShade:-.1, darkShade:-.26};
+    var cat = p.cat || '';
+    if (cat === 'display'){
+      c3box(list, x0, x1, y0, y1, z0, z1, '#0b1a24',
+        {alpha:1, edge:'rgba(148,233,255,.5)', line:.5, topShade:.12, sideShade:-.1, darkShade:-.3});
+      c3box(list, x0 + pw*.07, x1 - pw*.07, y0 + ph*.07, y1 - ph*.07, z1, z1 + .28, '#12303f',
+        {alpha:1, edge:'rgba(94,234,212,.7)', line:.35, topShade:.3, sideShade:0, darkShade:0});
+      var cols = Math.max(3, Math.round(pw / 1.5)), rows = Math.max(3, Math.round(ph / 1.5));
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++){
+        if ((r * 3 + c * 5) % 4 === 0){
+          var gx0 = x0 + pw*.11 + (c / cols) * pw*.78;
+          var gy0 = y0 + ph*.11 + (r / rows) * ph*.78;
+          c3box(list, gx0, gx0 + (pw*.78 / cols)*.55, gy0, gy0 + (ph*.78 / rows)*.55, z1 + .28, z1 + .4, '#f59e0b',
+            {alpha:1, edge:'rgba(255,200,80,.55)', line:.2, topShade:.35, sideShade:0, darkShade:0});
+        }
+      }
+      return;
+    }
+    if (cat === 'mcu' || cat === 'sbc' || cat === 'chip' || cat === 'mem'){
+      c3box(list, x0, x1, y0, y1, z0, z0 + th*.55, col, base);
+      c3box(list, x0 + pw*.15, x1 - pw*.15, y0 + ph*.2, y1 - ph*.2, z0 + th*.55, z0 + th*.95, '#cbd5e1',
+        {alpha:1, edge:'rgba(51,65,85,.55)', line:.45, topShade:.32, sideShade:-.14, darkShade:-.3});
+      c3box(list, px - pw*.08, px + pw*.08, py - ph*.07, py + ph*.07, z0 + th*.95, z0 + th*1.04, '#334155',
+        {alpha:1, edge:'rgba(15,23,42,.5)', line:.25, topShade:.3, sideShade:0, darkShade:0});
+      var n = Math.max(2, Math.round(pw / 2.4)), hp = Math.min(1.0, pw / (n * 2.6)), hx = x0 + hp * .9;
+      for (var i = 0; i < n; i++){
+        c3box(list, hx, hx + hp, y0 - .85, y0 + .3, z0 + th*.55, z0 + th*.55 + Math.max(.8, th*.3), '#f2c94c',
+          {alpha:1, edge:'rgba(120,80,10,.6)', line:.25, topShade:.35, sideShade:-.1, darkShade:-.2});
+        hx += hp * 2.2;
+      }
+      return;
+    }
+    if (cat === 'actuator' && /LED/i.test((p.badge || '') + ' ' + (p.name || ''))){
+      c3box(list, x0, x1, y0, y1, z0, z0 + th*.35, '#1e293b', base);
+      c3box(list, px - pw*.28, px + pw*.28, py - ph*.28, py + ph*.28, z0 + th*.35, z0 + th*.9, col,
+        {alpha:1, edge:'rgba(255,255,255,.4)', line:.45, topShade:.35, sideShade:-.12, darkShade:-.25});
+      c3box(list, px - pw*.14, px + pw*.14, py - ph*.14, py + ph*.14, z0 + th*.9, z0 + th*1.12, '#fecaca',
+        {alpha:1, edge:'rgba(255,255,255,.55)', line:.3, topShade:.4, sideShade:0, darkShade:0});
+      return;
+    }
+    if (cat === 'sensor'){
+      c3box(list, x0, x1, y0, y1, z0, z0 + th*.85, '#e2e8f0', base);
+      c3box(list, x0 + pw*.12, x1 - pw*.12, y0 + ph*.15, y1 - ph*.15, z0 + th*.85, z0 + th*.96, '#94a3b8',
+        {alpha:1, edge:'rgba(51,65,85,.45)', line:.35, topShade:.28, sideShade:-.1, darkShade:-.22});
+      return;
+    }
+    if (cat === 'input'){
+      c3box(list, x0, x1, y0, y1, z0, z0 + th*.55, '#1f2937', base);
+      c3box(list, px - pw*.22, px + pw*.22, py - ph*.22, py + ph*.22, z0 + th*.55, z0 + th*.95, '#ef4444',
+        {alpha:1, edge:'rgba(60,10,10,.5)', line:.35, topShade:.3, sideShade:-.12, darkShade:-.25});
+      return;
+    }
+    if (cat === 'power'){
+      c3box(list, x0, x1, y0, y1, z0, z0 + th*.96, col, base);
+      c3box(list, x0 + pw*.08, x0 + pw*.2, y0 + ph*.1, y1 - ph*.1, z0 + th*.96, z0 + th*1.03, '#e2e8f0',
+        {alpha:1, edge:'rgba(148,163,184,.6)', line:.25, topShade:.3, sideShade:0, darkShade:0});
+      c3box(list, x1 - pw*.2, x1 - pw*.08, y0 + ph*.1, y1 - ph*.1, z0 + th*.96, z0 + th*1.03, '#ef4444',
+        {alpha:1, edge:'rgba(150,20,20,.6)', line:.25, topShade:.3, sideShade:0, darkShade:0});
+      return;
+    }
+    c3box(list, x0, x1, y0, y1, z0, z0 + th*.62, col, base);
+    c3box(list, x0 + pw*.1, x1 - pw*.1, y0 + ph*.12, y1 - ph*.12, z0 + th*.62, z0 + th, c3light(col, .22),
+      {alpha:1, edge:edge, line:.35, topShade:.3, sideShade:-.08, darkShade:-.2});
+  }
   function c3build(){
     var cv = T3C.canvas, ctx = T3C.ctx;
     if (!cv || !ctx) return;
@@ -13603,8 +13732,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
         var pw = Math.max(2.4, (p.w || 60) / 7), ph = Math.max(2.4, (p.h || 40) / 7);
         var th = Math.min(10, t3modelHeight(p));
         var col = p.color || CATC[p.cat] || '#0f766e';
-        c3box(inner, px - pw/2, px + pw/2, py - ph/2, py + ph/2, bz, bz + th, col,
-          {alpha:1, edge:'rgba(2,12,9,.42)', line:.4, topShade:.22, sideShade:-.1, darkShade:-.26});
+        c3miniPart(inner, p, px, py, pw, ph, bz, th, col);
       });
       if (c.stand){
         var so = Math.min(6, wall * 2 + 1);
@@ -14061,25 +14189,331 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     });
   }
 
-  /* ---------- 积木接入 ---------- */
-  function renderBlockCards(){
-    var box = $('#hwBlockCards'); if (!box || box.dataset.done) return;
-    box.dataset.done = '1';
-    var items = [
-      ['硬件开始','选择 ESP32 / Uno / Pico'],
-      ['设置引脚','输出 / 输入 / 上拉'],
-      ['点亮 LED','亮 / 灭 / 闪烁'],
-      ['PWM 输出','0–255 调光'],
-      ['读取引脚','按钮 / 开关'],
-      ['读传感器','DHT / 光线 / 土壤'],
-      ['LED 屏幕','显示一行文字'],
-      ['延时','毫秒级等待'],
-      ['串口输出','调试信息'],
-      ['蜂鸣器','频率 / 时长']
+  /* ---------- 图形化硬件 · 积木工作台 ---------- */
+  var HWB_ORDER = ['begin','pin','led','pwm','tone','read','sensor','screen','delay','serial'];
+  var HWB_DEFS = {
+    begin:  {cat:'开始', color:'#0f766e', icon:'▶', name:'硬件开始', parts:[{t:'硬件开始'},{f:'board',type:'select',opts:['ESP32 DevKit','Arduino Uno','Raspberry Pi Pico']}]},
+    pin:    {cat:'引脚', color:'#2563eb', icon:'⚡', name:'设置引脚', parts:[{t:'设置引脚'},{f:'pin',type:'number',def:2},{t:'为'},{f:'mode',type:'select',opts:['输出','输入','输入上拉','输入下拉']}]},
+    led:    {cat:'输出', color:'#f59e0b', icon:'●', name:'点亮 LED', parts:[{t:'点亮 LED'},{f:'pin',type:'number',def:2},{t:'为'},{f:'value',type:'select',opts:['亮','灭','闪烁','呼吸']}]},
+    pwm:    {cat:'输出', color:'#f59e0b', icon:'◐', name:'PWM 输出', parts:[{t:'PWM 输出 引脚'},{f:'pin',type:'number',def:2},{t:'占空比'},{f:'duty',type:'number',def:128,min:0,max:255}]},
+    tone:   {cat:'输出', color:'#f59e0b', icon:'♪', name:'蜂鸣器', parts:[{t:'蜂鸣器 引脚'},{f:'pin',type:'number',def:14},{t:'频率'},{f:'freq',type:'number',def:1200},{t:'Hz 时长'},{f:'ms',type:'number',def:80},{t:'毫秒'}]},
+    read:   {cat:'输入', color:'#8b5cf6', icon:'↓', name:'读取引脚', parts:[{t:'读取引脚'},{f:'pin',type:'number',def:4},{t:'存入'},{f:'var',type:'text',def:'value'}]},
+    sensor: {cat:'输入', color:'#8b5cf6', icon:'≈', name:'读传感器', parts:[{t:'读传感器'},{f:'kind',type:'select',opts:['DHT22 温度','DHT22 湿度','光敏电阻','土壤湿度']},{t:'引脚'},{f:'pin',type:'number',def:15}]},
+    screen: {cat:'显示', color:'#0ea5e9', icon:'▦', name:'LED 屏幕', parts:[{t:'LED 屏幕显示'},{f:'text',type:'text',def:'Hello, hardware!',wide:true}]},
+    delay:  {cat:'控制', color:'#64748b', icon:'⏱', name:'延时', parts:[{t:'延时'},{f:'ms',type:'number',def:500,min:0,max:10000},{t:'毫秒'}]},
+    serial: {cat:'控制', color:'#64748b', icon:'▤', name:'串口输出', parts:[{t:'串口输出'},{f:'text',type:'text',def:'system ready',wide:true}]}
+  };
+  var HWB = { blocks: [], loadedFor: null, seq: 1 };
+  var HWB_SIM = { token: 0, timers: [], running: false };
+
+  function hwbMake(type, vals){
+    var d = HWB_DEFS[type] || HWB_DEFS.begin;
+    var o = { id:'b' + (HWB.seq++), type:type, vals:{} };
+    d.parts.forEach(function(p){
+      if (!p.f) return;
+      var v = vals && vals[p.f] != null ? vals[p.f] : (p.def != null ? p.def : (p.opts ? p.opts[0] : ''));
+      o.vals[p.f] = v;
+    });
+    return o;
+  }
+  function hwbDemoBlocks(){
+    return [
+      hwbMake('begin', {board:'ESP32 DevKit'}),
+      hwbMake('pin', {pin:2, mode:'输出'}),
+      hwbMake('led', {pin:2, value:'闪烁'}),
+      hwbMake('delay', {ms:500}),
+      hwbMake('screen', {text:'Hello, hardware!'}),
+      hwbMake('serial', {text:'system ready'})
     ];
-    box.innerHTML = items.map(function(x){
-      return '<div class="hw-block-card"><i></i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>';
-    }).join('');
+  }
+  function hwbSave(){ D.hwb = HWB.blocks; save(); }
+  function hwbSafeId(s){
+    s = String(s == null ? 'value' : s).replace(/[^A-Za-z0-9_]/g, '_');
+    if (/^[0-9]/.test(s) || !s) s = '_' + s;
+    return s || 'value';
+  }
+  function hwbCppStr(s){ return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n'); }
+
+  function hwbFieldHTML(p, v){
+    if (p.type === 'select'){
+      return '<select data-f="' + p.f + '">' + p.opts.map(function(o){
+        return '<option' + (String(o) === String(v) ? ' selected' : '') + '>' + esc(String(o)) + '</option>';
+      }).join('') + '</select>';
+    }
+    if (p.type === 'number'){
+      return '<input type="number" data-f="' + p.f + '" value="' + esc(String(v)) + '"' +
+        (p.min != null ? ' min="' + p.min + '"' : '') + (p.max != null ? ' max="' + p.max + '"' : '') + '>';
+    }
+    return '<input type="text" data-f="' + p.f + '" value="' + esc(String(v)) + '"' + (p.wide ? ' class="wide"' : '') + '>';
+  }
+  function renderBlockPalette(){
+    var box = $('#hwBlockPal'); if (!box) return;
+    var groups = {}, order = [];
+    HWB_ORDER.forEach(function(k){
+      var d = HWB_DEFS[k]; if (!d) return;
+      if (!groups[d.cat]){ groups[d.cat] = []; order.push(d.cat); }
+      groups[d.cat].push(k);
+    });
+    var html = '';
+    order.forEach(function(cat){
+      html += '<div class="hwb-palcat">' + esc(cat) + '</div>';
+      groups[cat].forEach(function(k){
+        var d = HWB_DEFS[k];
+        html += '<button type="button" class="hwb-palitem" data-hwbadd="' + k + '" style="--bc:' + d.color + '"><i>' + d.icon + '</i><span>' + esc(d.name) + '</span></button>';
+      });
+    });
+    box.innerHTML = html;
+    $$('#hwBlockPal [data-hwbadd]').forEach(function(b){
+      b.addEventListener('click', function(){
+        HWB.blocks.push(hwbMake(b.dataset.hwbadd));
+        renderHwbStack(); hwbUpdateCode(); hwbSave();
+        var cv = $('#hwbCanvas'); if (cv) cv.scrollTop = cv.scrollHeight;
+      });
+    });
+  }
+  function renderHwbStack(){
+    var box = $('#hwbStack'), empty = $('#hwbEmpty'), meta = $('#hwbMeta');
+    if (!box) return;
+    var html = '';
+    HWB.blocks.forEach(function(b, i){
+      var d = HWB_DEFS[b.type]; if (!d) return;
+      var body = d.parts.map(function(p){
+        if (p.t) return '<span>' + esc(p.t) + '</span>';
+        return hwbFieldHTML(p, b.vals[p.f]);
+      }).join('');
+      html += '<div class="hwb-block' + (i === 0 && b.type === 'begin' ? ' hat' : '') + '" data-bid="' + b.id + '" style="--bc:' + d.color + '">' +
+        '<div class="hwb-btop"><i>' + d.icon + '</i><b>' + esc(d.name) + '</b><small>' + esc(d.cat) + '</small>' +
+        '<div class="hwb-ctl"><button type="button" data-hwbact="up" title="上移">↑</button><button type="button" data-hwbact="down" title="下移">↓</button><button type="button" data-hwbact="del" title="删除">×</button></div></div>' +
+        '<div class="hwb-bbody">' + body + '</div></div>';
+    });
+    box.innerHTML = html;
+    if (empty) empty.style.display = HWB.blocks.length ? 'none' : 'flex';
+    if (meta) meta.textContent = HWB.blocks.length + ' 块积木';
+    $$('#hwbStack .hwb-block').forEach(function(el){
+      var bid = el.dataset.bid;
+      var blk = HWB.blocks.filter(function(x){ return x.id === bid; })[0]; if (!blk) return;
+      $$('[data-hwbact]', el).forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var i = HWB.blocks.indexOf(blk), act = btn.dataset.hwbact;
+          if (i < 0) return;
+          if (act === 'del') HWB.blocks.splice(i, 1);
+          else if (act === 'up' && i > 0){ HWB.blocks.splice(i, 1); HWB.blocks.splice(i - 1, 0, blk); }
+          else if (act === 'down' && i < HWB.blocks.length - 1){ HWB.blocks.splice(i, 1); HWB.blocks.splice(i + 1, 0, blk); }
+          renderHwbStack(); hwbUpdateCode(); hwbSave();
+        });
+      });
+      $$('[data-f]', el).forEach(function(inp){
+        var ev = inp.tagName === 'SELECT' ? 'change' : 'input';
+        inp.addEventListener(ev, function(){
+          blk.vals[inp.dataset.f] = inp.type === 'number' ? (+inp.value || 0) : inp.value;
+          hwbUpdateCode(); hwbSave();
+        });
+      });
+    });
+  }
+  function hwbCodeText(){
+    var B = HWB.blocks;
+    var begin = B.filter(function(b){ return b.type === 'begin'; })[0];
+    var board = (begin && begin.vals.board) || 'ESP32 DevKit';
+    var L = [];
+    L.push('// 硬件积木生成的 C++ · 仿真程序');
+    L.push('// 板卡：' + board + '  |  积木：' + B.length + ' 块');
+    L.push('#include <Arduino.h>');
+    var usesDht = B.some(function(b){ return b.type === 'sensor' && /DHT22/.test(b.vals.kind); });
+    if (usesDht) L.push('#include <DHT.h>');
+    L.push('');
+    var vars = {};
+    B.forEach(function(b){ if (b.type === 'read' && b.vals['var']) vars[hwbSafeId(b.vals['var'])] = 1; });
+    Object.keys(vars).forEach(function(v){ L.push('int ' + v + ' = 0;'); });
+    if (usesDht){
+      var dhtPin = 15;
+      B.forEach(function(b){ if (b.type === 'sensor' && /DHT22/.test(b.vals.kind)) dhtPin = +b.vals.pin || 15; });
+      L.push('DHT dht(' + dhtPin + ', DHT22);');
+      L.push('float temperature = 0, humidity = 0;');
+    }
+    if (Object.keys(vars).length || usesDht) L.push('');
+    L.push('void setup() {');
+    L.push('  Serial.begin(115200);');
+    B.forEach(function(b){
+      if (b.type === 'pin'){
+        var m = {'输出':'OUTPUT','输入':'INPUT','输入上拉':'INPUT_PULLUP','输入下拉':'INPUT_PULLDOWN'}[b.vals.mode] || 'OUTPUT';
+        L.push('  pinMode(' + (+b.vals.pin || 0) + ', ' + m + ');');
+      }
+    });
+    if (usesDht) L.push('  dht.begin();');
+    L.push('  Serial.println("' + hwbCppStr(board) + ' ready");');
+    L.push('}');
+    L.push('');
+    L.push('void loop() {');
+    B.forEach(function(b){
+      var v = b.vals;
+      if (b.type === 'begin'){
+        L.push('  // ── 主程序开始 ──');
+      } else if (b.type === 'pin'){
+        // pinMode 已放在 setup()
+      } else if (b.type === 'led'){
+        var pin = +v.pin || 2;
+        if (v.value === '亮') L.push('  digitalWrite(' + pin + ', HIGH);');
+        else if (v.value === '灭') L.push('  digitalWrite(' + pin + ', LOW);');
+        else if (v.value === '闪烁'){
+          L.push('  digitalWrite(' + pin + ', HIGH);');
+          L.push('  delay(200);');
+          L.push('  digitalWrite(' + pin + ', LOW);');
+          L.push('  delay(200);');
+        } else {
+          L.push('  for (int d = 0; d <= 255; d += 5) { analogWrite(' + pin + ', d); delay(12); }');
+          L.push('  for (int d = 255; d >= 0; d -= 5) { analogWrite(' + pin + ', d); delay(12); }');
+        }
+      } else if (b.type === 'pwm'){
+        L.push('  analogWrite(' + (+v.pin || 2) + ', ' + Math.max(0, Math.min(255, +v.duty || 0)) + ');');
+      } else if (b.type === 'tone'){
+        L.push('  tone(' + (+v.pin || 14) + ', ' + (+v.freq || 1200) + ', ' + (+v.ms || 80) + ');');
+      } else if (b.type === 'read'){
+        L.push('  ' + hwbSafeId(v['var'] || 'value') + ' = digitalRead(' + (+v.pin || 4) + ');');
+      } else if (b.type === 'sensor'){
+        if (/DHT22/.test(v.kind)){
+          L.push(/温度/.test(v.kind) ? '  temperature = dht.readTemperature();' : '  humidity = dht.readHumidity();');
+        } else {
+          L.push('  int raw' + (+v.pin || 15) + ' = analogRead(' + (+v.pin || 15) + ');');
+        }
+      } else if (b.type === 'screen'){
+        L.push('  // 连接 16×16 LED 屏幕显示文字（详见「C++ 固件」页）');
+        L.push('  Serial.print("SCREEN: "); Serial.println("' + hwbCppStr(v.text) + '");');
+      } else if (b.type === 'delay'){
+        L.push('  delay(' + Math.max(0, +v.ms || 0) + ');');
+      } else if (b.type === 'serial'){
+        L.push('  Serial.println("' + hwbCppStr(v.text) + '");');
+      }
+    });
+    L.push('}');
+    L.push('');
+    return L.join('\n');
+  }
+  function hwbUpdateCode(){
+    var code = hwbCodeText();
+    var el = $('#hwbCode'); if (el) el.textContent = code;
+  }
+  function hwbLog(text, cls){
+    var box = $('#hwbConsole'); if (!box) return;
+    var dim = box.querySelector('.hwb-dim'); if (dim) dim.remove();
+    var p = document.createElement('p');
+    if (cls) p.className = cls;
+    p.textContent = text;
+    box.appendChild(p);
+    box.scrollTop = box.scrollHeight;
+  }
+  function hwbStop(){
+    HWB_SIM.token++;
+    HWB_SIM.timers.forEach(function(t){ clearTimeout(t); });
+    HWB_SIM.timers = [];
+    HWB_SIM.running = false;
+  }
+  function hwbRun(){
+    if (!HWB.blocks.length){ toast('先从左边点一块积木'); return; }
+    hwbStop();
+    var token = ++HWB_SIM.token;
+    var box = $('#hwbConsole'); if (box) box.innerHTML = '';
+    var st = $('#hwbSimState'); if (st) st.textContent = '运行中…';
+    HWB_SIM.running = true;
+    var B = HWB.blocks.slice(), t = 0, evs = [];
+    B.forEach(function(b){
+      var v = b.vals;
+      if (b.type === 'begin'){
+        evs.push({t:t, text:'[0 ms] 板卡 ' + v.board + ' 初始化 · 串口 115200 · I2C 21/22'});
+      } else if (b.type === 'pin'){
+        evs.push({t:t, text:'[' + t + ' ms] pinMode(' + (+v.pin || 0) + ', ' + ({'输出':'OUTPUT','输入':'INPUT','输入上拉':'INPUT_PULLUP','输入下拉':'INPUT_PULLDOWN'}[v.mode] || 'OUTPUT') + ')'});
+      } else if (b.type === 'led'){
+        var pin = +v.pin || 2;
+        if (v.value === '亮') evs.push({t:t, text:'[' + t + ' ms] pin ' + pin + ' → HIGH  ● 亮'});
+        else if (v.value === '灭') evs.push({t:t, text:'[' + t + ' ms] pin ' + pin + ' → LOW  ○ 灭'});
+        else if (v.value === '闪烁'){
+          evs.push({t:t, text:'[' + t + ' ms] pin ' + pin + ' → HIGH  ● 亮'}); t += 200;
+          evs.push({t:t, text:'[' + t + ' ms] pin ' + pin + ' → LOW  ○ 灭'}); t += 200;
+          evs.push({t:t, text:'[' + t + ' ms] pin ' + pin + ' → HIGH  ● 亮'}); t += 200;
+          evs.push({t:t, text:'[' + t + ' ms] pin ' + pin + ' → LOW  ○ 灭'}); t += 200;
+        } else {
+          evs.push({t:t, text:'[' + t + ' ms] pin ' + pin + ' PWM 0→255→0 呼吸灯'}); t += 600;
+        }
+      } else if (b.type === 'pwm'){
+        evs.push({t:t, text:'[' + t + ' ms] analogWrite(' + (+v.pin || 2) + ', ' + (+v.duty || 0) + ') 占空比 ' + Math.round((+v.duty || 0) / 255 * 100) + '%'});
+      } else if (b.type === 'tone'){
+        evs.push({t:t, text:'[' + t + ' ms] tone(' + (+v.pin || 14) + ', ' + (+v.freq || 1200) + ' Hz, ' + (+v.ms || 80) + ' ms) ♪'});
+      } else if (b.type === 'read'){
+        evs.push({t:t, text:'[' + t + ' ms] ' + hwbSafeId(v['var'] || 'value') + ' = digitalRead(' + (+v.pin || 4) + ') → 1'});
+      } else if (b.type === 'sensor'){
+        if (/温度/.test(v.kind)) evs.push({t:t, text:'[' + t + ' ms] temperature = 23.6 °C'});
+        else if (/湿度/.test(v.kind)) evs.push({t:t, text:'[' + t + ' ms] humidity = 51.2 %'});
+        else evs.push({t:t, text:'[' + t + ' ms] analogRead(' + (+v.pin || 15) + ') → ' + (/光敏/.test(v.kind) ? '812' : '436')});
+      } else if (b.type === 'screen'){
+        evs.push({t:t, text:'[' + t + ' ms] 屏幕显示 "' + String(v.text || '') + '"'});
+      } else if (b.type === 'serial'){
+        evs.push({t:t, text:'[' + t + ' ms] 串口: "' + String(v.text || '') + '"'});
+      } else if (b.type === 'delay'){
+        t += Math.max(0, +v.ms || 0);
+        evs.push({t:t, text:'[' + t + ' ms] … 等待 ' + (+v.ms || 0) + ' ms'});
+      }
+    });
+    evs.push({t:t, text:'[' + t + ' ms] 一轮 loop() 执行完成 · 仿真结束'});
+    var last = 0, acc = 0;
+    evs.forEach(function(e, i){
+      acc += (e.t - last) * .3; last = e.t;
+      var tm = setTimeout(function(){
+        if (token !== HWB_SIM.token) return;
+        var isLast = i === evs.length - 1;
+        hwbLog(e.text, isLast ? 'ok' : '');
+        if (isLast){
+          HWB_SIM.running = false;
+          var st2 = $('#hwbSimState'); if (st2) st2.textContent = '完成 ✓';
+        }
+      }, acc);
+      HWB_SIM.timers.push(tm);
+    });
+  }
+  function hwbFallbackCopy(code){
+    var ta = document.createElement('textarea'); ta.value = code;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('积木生成的 C++ 已复制'); }
+    catch(e){ toast('复制失败，请手动选择'); }
+    ta.remove();
+  }
+  function bindBlocksStudio(){
+    var run = $('#hwbRun'), stop = $('#hwbStop'), demo = $('#hwbDemo'), clear = $('#hwbClear'), copy = $('#hwbCopy'), open = $('#hwbOpenIde');
+    if (run) run.addEventListener('click', hwbRun);
+    if (stop) stop.addEventListener('click', function(){ hwbStop(); var st = $('#hwbSimState'); if (st) st.textContent = '已停止'; });
+    if (demo) demo.addEventListener('click', function(){
+      hwbStop(); HWB.blocks = hwbDemoBlocks(); renderHwbStack(); hwbUpdateCode(); hwbSave(); toast('已载入硬件积木示例');
+    });
+    if (clear) clear.addEventListener('click', function(){
+      hwbStop(); HWB.blocks = []; renderHwbStack(); hwbUpdateCode(); hwbSave();
+    });
+    if (copy) copy.addEventListener('click', function(){
+      var code = hwbCodeText();
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(function(){ toast('积木生成的 C++ 已复制'); }, function(){ hwbFallbackCopy(code); });
+      } else hwbFallbackCopy(code);
+    });
+    if (open) open.addEventListener('click', function(){
+      if (window.openWorkbench) window.openWorkbench('block');
+      setTimeout(function(){ if (window.CPP_BLOCKS && window.CPP_BLOCKS.hwDemo) window.CPP_BLOCKS.hwDemo(); }, 140);
+    });
+  }
+  function renderBlockCards(){
+    if (HWB.loadedFor === D) return;
+    HWB.loadedFor = D;
+    var saved = Array.isArray(D.hwb) ? D.hwb : [];
+    var list = saved.filter(function(b){ return b && HWB_DEFS[b.type]; }).map(function(b){
+      var o = hwbMake(b.type, b.vals || {});
+      return o;
+    });
+    HWB.blocks = list.length ? list : hwbDemoBlocks();
+    renderBlockPalette();
+    renderHwbStack();
+    hwbUpdateCode();
+    hwbStop();
+    var st = $('#hwbSimState'); if (st) st.textContent = '待运行';
+    var con = $('#hwbConsole'); if (con) con.innerHTML = '<p class="hwb-dim">点「仿真运行」查看串口输出和引脚变化</p>';
+    bindBlocksStudio();
   }
 
   /* ---------- 标签 / 动作 ---------- */
@@ -14124,6 +14558,7 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
     else if (name === 'blocks') renderBlockCards();
     else if (name === 'space3d') {
       T3=T3P;
+      T3P.viewed=false; T3P.panX=0; T3P.panZ=0; T3P.focusId=null; T3P.zoom=1.16;
       t3resize(); t3updateStats();
       if (sp && sp.checked) t3setSpin(true);
     }
@@ -14229,16 +14664,6 @@ window.CPP_TRY = {"q61": {"c": "#include <bits/stdc++.h>\nusing namespace std;\n
           }, 80);
         }
       });
-    });
-    $('#hwOpenBlocks').addEventListener('click', function(){
-      if (window.openWorkbench) window.openWorkbench('block');
-      setTimeout(function(){ if (window.CPP_BLOCKS && window.CPP_BLOCKS.focusHw) window.CPP_BLOCKS.focusHw(); }, 120);
-    });
-    $('#hwBlockDemo').addEventListener('click', function(){
-      if (window.openWorkbench) window.openWorkbench('block');
-      setTimeout(function(){
-        if (window.CPP_BLOCKS && window.CPP_BLOCKS.hwDemo) window.CPP_BLOCKS.hwDemo();
-      }, 140);
     });
     var file = $('#hwImportFile');
     if (file) file.addEventListener('change', function(){ importJSON(file.files[0]); file.value = ''; });
